@@ -38,7 +38,7 @@ public final class OhmegaClientCommandNodes {
      * @param namespace usually your mod ID
      * @return the newly created {@link OhmegaCommandNodes.Builder} instance
      */
-    public static Builder of(String namespace) {
+    public static Builder of(@NonNull String namespace) {
         return new Builder(namespace);
     }
 
@@ -61,6 +61,8 @@ public final class OhmegaClientCommandNodes {
                 } else {
                     node = LiteralArgumentBuilder.literal(nodeKey);
                 }
+
+                entry.getValue().define(context, node, helper);
 
                 if (nodeKey != null) {
                     root.then(node);

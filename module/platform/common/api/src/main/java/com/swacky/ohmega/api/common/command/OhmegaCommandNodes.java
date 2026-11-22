@@ -38,7 +38,7 @@ public final class OhmegaCommandNodes {
      * @param namespace usually your mod ID
      * @return the newly created {@link Builder} instance
      */
-    public static Builder of(String namespace) {
+    public static Builder of(@NonNull String namespace) {
         return new Builder(namespace);
     }
 

@@ -12,7 +12,7 @@ If you know another language and have some free time, [consider helping to trans
 ------------
 ### Features
 
-The following table describes features and the mod's version requirement in which they can be used. I am very open to feature requests, simply [join the Discord](https://discord.gg/B9669WDmZk) and leave a message detailing what you would like to see added/changed, or create an issue report on the [GitHub issue tracker](https://github.com/Swackyy/Ohmega/issues).
+The following table describes features and the mod's version requirement in which they can be used. I am very open to feature requests, simply [join the Discord](https://discord.novatores.net) and leave a message detailing what you would like to see added/changed, or create an issue report on the [GitHub issue tracker](https://github.com/Swackyy/Ohmega/issues).
 
 | Feature             | Version | Support / detail        | Documentation |
 |---------------------|---------|-------------------------|---------------|
@@ -34,4 +34,4 @@ The following table describes features and the mod's version requirement in whic
 
 ### For developers
 
-Read [the wiki](https://github.com/Swackyy/Ohmega/wiki) to learn how to mod with Ohmega, and create your own functional accessories. If you have any questions or need support, [join the Discord](https://discord.gg/B9669WDmZk) and leave a message with what you would like to know or need guidance with
+Read [the wiki](https://github.com/Swackyy/Ohmega/wiki) to learn how to mod with Ohmega, and create your own functional accessories. If you have any questions or need support, [join the Discord](https://discord.novatores.net) and leave a message with what you would like to know or need guidance with

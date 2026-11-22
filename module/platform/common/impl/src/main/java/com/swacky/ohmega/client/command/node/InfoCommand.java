@@ -53,7 +53,7 @@ public final class InfoCommand {
 
     private static int discord(ICommonCommandSource source) {
         source.sendSuccess(() -> Component.translatable(DISCORD_FEEDBACK).withStyle(ChatFormatting.UNDERLINE).withStyle(
-                createClickable("https://discord.gg/B9669WDmZk")));
+                createClickable("https://discord.novatores.net")));
         return Command.SINGLE_SUCCESS;
     }
 
