@@ -26,7 +26,7 @@ interface RRVExtendedContainerScreenMixin {
             method = "extractOverlay",
             at = @At(
                     value = "HEAD"))
-    private static void updateSlots(CallbackInfo ci) {
+    private static void extractOverlay(CallbackInfo ci) {
         if (ItemViewOverlay.INSTANCE.isEnabled() && AccessoryScreens.getEffectiveScreen() instanceof AbstractContainerScreen<?> screen) {
             OverlayManager manager = OverlayManager.INSTANCE;
             List<Rect2i> rects = ExclusionZoneProvider.getExclusionZones(screen);

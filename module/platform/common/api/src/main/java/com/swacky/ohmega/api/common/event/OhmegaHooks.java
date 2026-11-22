@@ -20,7 +20,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Map;
 
 public final class OhmegaHooks {
-    private static final Service IMPL = Ohmega.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
     public static void bootstrap() {}
 

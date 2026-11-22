@@ -16,10 +16,11 @@ import com.swacky.ohmega.client.command.node.ExtensionsCommand;
 import com.swacky.ohmega.client.command.node.InfoCommand;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import com.swacky.ohmega.common.command.node.ClearCommand;
-import com.swacky.ohmega.common.command.node.DebugCommandBase;
-import com.swacky.ohmega.common.command.node.ItemCommand;
-import com.swacky.ohmega.common.command.node.ItemCommandBase;
 import com.swacky.ohmega.common.command.node.ItemsCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
+import com.swacky.ohmega.common.command.node.ItemCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractHelpCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
 import com.swacky.ohmega.common.init.OhmegaItems;
@@ -61,6 +62,9 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         helper.addType(KEY_ACCESSORY_TYPE_UTILITY, "Useful");
         helper.addType(KEY_ACCESSORY_TYPE_SPECIAL, "Shiny");
 
+        // Advancements
+        builder.add(KEY_ADVANCEMENT_SLOT_REWARDS, "Grants th' followin' doubloon slots: %s");
+
         // Commands
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(look)");
@@ -74,26 +78,35 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         builder.add(ClearCommand.ROOT_EXCEPTION_SINGLE, "No matching treasures were found in lubber %s's doubloon chest");
         builder.add(ClearCommand.ROOT_FEEDBACK_MULTIPLE, "Took %s treasure(s) from %s lubbers' doubloon chests");
         builder.add(ClearCommand.ROOT_FEEDBACK_SINGLE, "Took %s treasure(s) from lubber %s's doubloon chest");
+        helper.addServerHelpNode(ClearCommand.ELEMENT_ROOT, "Takes treasures from lubbers' doubloon chests");
         // Debug
-        builder.add(DebugCommandBase.DATA_FEEDBACK, "Lubber %s has th' followin' doubloon scroll: %s");
-        builder.add(DebugCommandBase.DATA_FEEDBACK_INDEX, "Lubber %s has th' followin' doubloon scroll entry in index %s: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK, "Lubber %s has th' followin' doubloon scroll: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK_INDEX, "Lubber %s has th' followin' doubloon scroll entry in index %s: %s");
+        helper.addCommonHelpNode(AbstractDebugCommand.ELEMENT_ROOT, "Shows important stuff good fer in fixin' th' magic jar");
         // Extensions
         builder.add(ExtensionsCommand.ROOT_FEEDBACK, "Ohmega knows these %s doubloon quart'r(s): %s");
+        helper.addClientHelpNode(ExtensionsCommand.ELEMENT_ROOT, "Shows th' doubloon quart'rs thar Ohmega knows");
+        // Help
+        helper.addClientHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Shows a summary on command nodes thar follow '/ohmegac'");
+        helper.addServerHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Shows a summary on command nodes thar follow '/ohmega'");
         // Info
-        builder.add(InfoCommand.CROWDIN_FEEDBACK, "Consider translating Ohmega on Crowdin by clicking this message!");
+        builder.add(InfoCommand.CROWDIN_FEEDBACK, "Consider translatin' Ohmega on Crowdin by clickin' on this message!");
         builder.add(InfoCommand.DISCORD_FEEDBACK, "If ye need help with th' API or want t' send messages in bottles, click this message t' board Ohmega's Discord voyage");
         builder.add(InfoCommand.REPORT_FEEDBACK, "Cheers fer using Ohmega, if you want t' report a leak, click this message t' open our issue tracker");
         builder.add(InfoCommand.WIKI_FEEDBACK, "Want t' make a magic jar with Ohmega? Click this message t' open th' Ohmega wiki t' learn how");
+        helper.addClientHelpNode(InfoCommand.ELEMENT_ROOT, "Shows stuff about th' magic jar -- th' Discord voyage invite, where t' report leaks, etc.");
         // Item
         builder.add(ItemCommand.ARGUMENT_INDEX_EXCEPTION, "Index %s be off th' ship! Must be below %s");
         builder.add(ItemCommand.GET_FEEDBACK, "Lubber %s has %s in index %s o' their doubloon chest");
         builder.add(ItemCommand.SET_FEEDBACK_MULTIPLE, "Set stack in index %s o' %s lubbers' doubloon chests t' %s %s");
         builder.add(ItemCommand.SET_FEEDBACK_SINGLE, "Set stack in index %s o' lubber %s's doubloon chest t' %s %s");
-        builder.add(ItemCommandBase.TYPE_FEEDBACK, "Treasure '%s' has effectiv' doubloon type '%s'");
+        builder.add(AbstractItemCommand.TYPE_FEEDBACK, "Treasure '%s' has effectiv' doubloon type '%s'");
+        helper.addCommonHelpNode(AbstractItemCommand.ELEMENT_ROOT, "Allows fer gettin' or settin' treasures in lubbers' doubloon chests");
         // Items
-        builder.add(ItemsCommand.ROOT_FEEDBACK, "Lubber %s has th' following treasures in their doubloon chest: %s");
+        builder.add(ItemsCommand.ROOT_FEEDBACK, "Lubber %s has th' followin' treasures in their doubloon chest: %s");
         builder.add(ItemsCommand.ROOT_FEEDBACK_EMPTY, "Lubber %s has no treasures in their doubloon chest");
-        // Slots
+        helper.addServerHelpNode(ItemsCommand.ELEMENT_ROOT, "Shows treasures in a lubber's doubloon chest");
+        // Slots\
         builder.add(SlotsCommand.ADD_FEEDBACK_MULTIPLE, "Added %s doubloon slot(s) o' type '%s' t' %s lubbers' doubloon chests");
         builder.add(SlotsCommand.ADD_FEEDBACK_SINGLE, "Added %s doubloon slot(s) o' type '%s' t' lubber %s's doubloon chest");
         builder.add(SlotsCommand.CLEAR_EXCEPTION_MULTIPLE, "No doubloon slots were found on %s lubbers");
@@ -122,9 +135,11 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.TRACKING_FEEDBACK_NONE, "Lubber %s be not tracking any other doubloon slots");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_MULTIPLE, "Untracked %s lubbers' doubloon slots");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_SINGLE, "Untracked lubber %s's doubloon slots");
+        helper.addServerHelpNode(SlotsCommand.ELEMENT_ROOT, "Perform operations or query many things to do with lubbers' doubloon slots");
         // Type
         builder.add(TypesCommand.LIST_FEEDBACK, "Thar be %s doubloon type(s) recognised atop this land: %s");
         builder.add(TypesCommand.QUERY_FEEDBACK, "Doubloon type '%s' has th' followin' manifest scribbles: %s");
+        helper.addCommonHelpNode(TypesCommand.ELEMENT_ROOT, "Query stuff to do with th' doubloon types thar Ohmega knows");
 
         // Config
         internalHelper.addConfigTitle("Ohmega Ship Logs");

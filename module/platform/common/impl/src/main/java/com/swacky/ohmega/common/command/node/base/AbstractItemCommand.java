@@ -1,17 +1,17 @@
-package com.swacky.ohmega.common.command.node;
+package com.swacky.ohmega.common.command.node.base;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
-import com.swacky.ohmega.api.common.command.CommandUtils;
-import com.swacky.ohmega.api.common.command.ICommonCommandSource;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
+import com.swacky.ohmega.api.common.command.CommandSuccessReference;
 import com.swacky.ohmega.api.common.item.Accessories;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 
-public abstract class ItemCommandBase implements ICommandNode {
+public abstract class AbstractItemCommand {
     public static final String ELEMENT_ROOT = "item";
     public static final String ELEMENT_GET = "get";
     public static final String ELEMENT_SET = "set";
@@ -19,12 +19,12 @@ public abstract class ItemCommandBase implements ICommandNode {
 
     protected static final String ARGUMENT_ITEM = "item";
 
-    public static final String TYPE_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_TYPE).feedback();
+    public static final String TYPE_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_TYPE).feedback();
 
-    protected static int type(CommandContext<?> context, ICommonCommandSource.SuccessReference successReference) {
+    protected static int type(CommandContext<?> context, CommandSuccessReference successReference) {
         Item item = ItemArgument.getItem(context, ARGUMENT_ITEM).item().value();
 
-        successReference.send(() -> Component.translatable(TYPE_FEEDBACK,
+        successReference.sendSuccess(() -> Component.translatable(TYPE_FEEDBACK,
                 Component.literal(item.toString()).withStyle(ChatFormatting.GREEN),
                 Component.literal(Accessories.getType(null, item).toString()).withStyle(ChatFormatting.GREEN)
         ), false);

@@ -3,9 +3,10 @@ package com.swacky.ohmega.api.common.init;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.advancement.trigger.AccessoryChangeTrigger;
 import com.swacky.ohmega.api.util.LoaderService;
+import org.jspecify.annotations.NonNull;
 
 public final class OhmegaCriteriaTriggers {
-    private static final Service IMPL = Ohmega.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
     public static void bootstrap() {}
 

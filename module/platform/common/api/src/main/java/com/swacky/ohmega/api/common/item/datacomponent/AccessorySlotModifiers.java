@@ -47,7 +47,7 @@ public final class AccessorySlotModifiers {
         return passiveModifiers;
     }
 
-    public static class Builder {
+    public static final class Builder {
         private ItemAttributeModifiers.@NonNull Builder activeModifiers = ItemAttributeModifiers.builder();
         private ItemAttributeModifiers.@NonNull Builder passiveModifiers = ItemAttributeModifiers.builder();
 

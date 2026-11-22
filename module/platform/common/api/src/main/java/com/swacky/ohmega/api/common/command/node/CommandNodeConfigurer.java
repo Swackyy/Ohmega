@@ -1,0 +1,25 @@
+package com.swacky.ohmega.api.common.command.node;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.swacky.ohmega.api.client.command.OhmegaClientCommandNodes;
+import com.swacky.ohmega.api.common.command.CommonCommandHelper;
+import com.swacky.ohmega.api.common.command.OhmegaCommandNodes;
+import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SharedSuggestionProvider;
+import org.jspecify.annotations.NonNull;
+
+/**
+ * Represents an extra node to add to the {@code /ohmega} command.
+ * Use {@link OhmegaCommandNodes} and {@link OhmegaClientCommandNodes} to register your command nodes
+ */
+public final class CommandNodeConfigurer {
+    public interface Common {
+        <T extends SharedSuggestionProvider> void define(
+                @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> builder, @NonNull CommonCommandHelper<T> helper);
+    }
+
+    public interface Server {
+        void define(@NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> builder);
+    }
+}

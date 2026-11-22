@@ -3,13 +3,13 @@ package com.swacky.ohmega.common.command.node;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
-import com.swacky.ohmega.api.common.command.CommandHelper;
-import com.swacky.ohmega.api.common.command.CommandUtils;
-import com.swacky.ohmega.api.common.command.argument.AccessoryTypeArgument;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
+import com.swacky.ohmega.api.common.command.CommonCommandHelper;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
+import com.swacky.ohmega.api.common.command.argument.AccessoryTypeArgument;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -23,17 +23,18 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public final class TypesCommand implements ICommandNode {
+public final class TypesCommand {
     public static final String ELEMENT_ROOT = "types";
     public static final String ELEMENT_LIST = "list";
     public static final String ELEMENT_QUERY = "query";
 
     private static final String ARGUMENT_TYPE = "type";
 
-    public static final String LIST_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_LIST).feedback();
-    public static final String QUERY_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_QUERY).feedback();
+    public static final String LIST_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_LIST).feedback();
+    public static final String QUERY_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_QUERY).feedback();
 
-    public <T extends SharedSuggestionProvider> TypesCommand(CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommandHelper<T> helper) {
+    public static <T extends SharedSuggestionProvider> void define(
+            CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommonCommandHelper<T> helper) {
         builder
                 .then(helper.literal(ELEMENT_LIST)
                         .executes(helper.executor(TypesCommand::list)))

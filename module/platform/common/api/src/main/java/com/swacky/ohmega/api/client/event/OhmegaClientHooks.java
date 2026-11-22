@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.jspecify.annotations.NonNull;
 
 public class OhmegaClientHooks {
-    private static final Service IMPL = OhmegaClient.loadService(Service.class);
+    private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
 
     public static void bootstrap() {}
 

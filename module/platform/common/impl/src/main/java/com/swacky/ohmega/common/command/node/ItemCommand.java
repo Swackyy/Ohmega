@@ -7,10 +7,13 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
 import com.swacky.ohmega.api.common.command.CommandUtils;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -28,17 +31,17 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
-public final class ItemCommand extends ItemCommandBase {
+public final class ItemCommand extends AbstractItemCommand {
     private static final String ARGUMENT_TARGET = "target";
     private static final String ARGUMENT_INDEX = "index";
     private static final String ARGUMENT_TARGETS = "targets";
     private static final String ARGUMENT_COUNT = "count";
 
-    public static final String ARGUMENT_INDEX_EXCEPTION = CommandUtils.command(ARGUMENT_INDEX).exception();
+    public static final String ARGUMENT_INDEX_EXCEPTION = CommandKeyBuilder.command(Ohmega.MODID, ARGUMENT_INDEX).exception();
 
-    public static final String GET_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_GET).feedback();
-    public static final String SET_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("multiple");
-    public static final String SET_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("single");
+    public static final String GET_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_GET).feedback();
+    public static final String SET_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("multiple");
+    public static final String SET_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("single");
 
     @SuppressWarnings("unchecked")
     private static final DynamicCommandExceptionType INDEX_EXCEPTION = new DynamicCommandExceptionType(object -> {
@@ -50,7 +53,7 @@ public final class ItemCommand extends ItemCommandBase {
                 pair.getRight());
     });
 
-    public ItemCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder
                 .then(Commands.literal(ELEMENT_GET)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -75,7 +78,7 @@ public final class ItemCommand extends ItemCommandBase {
         int index = IntegerArgumentType.getInteger(context, ARGUMENT_INDEX);
 
         ItemStack stack;
-        AccessoryData data = OhmegaDataAttachments.getData(CommandUtils.convertLiving(target));
+        AccessoryData data = OhmegaDataAttachments.getData(CommandUtils.castLiving(target));
 
         if (index >= 0 && index < data.size()) {
             stack = data.getEntry(index).getStack();
@@ -94,7 +97,7 @@ public final class ItemCommand extends ItemCommandBase {
     }
 
     private static int doSet(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, int index, Holder<Item> item, int count) throws CommandSyntaxException {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         for (LivingEntity target : targets) {
             AccessoryData data = OhmegaDataAttachments.getData(target);

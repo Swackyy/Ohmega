@@ -3,10 +3,10 @@ package com.swacky.ohmega.client.command.node;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.swacky.ohmega.api.client.ui.AccessoryExtensions;
-import com.swacky.ohmega.api.common.command.CommandHelper;
-import com.swacky.ohmega.api.common.command.CommandUtils;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
+import com.swacky.ohmega.api.common.command.CommonCommandHelper;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -18,13 +18,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public final class ExtensionsCommand implements ICommandNode {
+public final class ExtensionsCommand {
     public static final String ELEMENT_ROOT = "extensions";
 
-    public static final String ROOT_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).feedback();
+    public static final String ROOT_FEEDBACK = CommandKeyBuilder.clientCommand(Ohmega.MODID, ELEMENT_ROOT).feedback();
 
-    public <T extends SharedSuggestionProvider> ExtensionsCommand(
-            CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommandHelper<T> helper) {
+    public static <T extends SharedSuggestionProvider> void define(
+            CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommonCommandHelper<T> helper) {
         builder.executes(helper.executor(ExtensionsCommand::extensions));
     }
 

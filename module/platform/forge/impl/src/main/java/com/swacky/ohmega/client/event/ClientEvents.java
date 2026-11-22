@@ -143,13 +143,13 @@ public final class ClientEvents {
             }
 
             @Override
-            public void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier) {
-                source.sendSuccess(messageSupplier, false);
+            public void sendFailure(@NonNull Component message) {
+                source.sendFailure(message);
             }
 
             @Override
-            public void sendFailure(@NonNull Component message) {
-                source.sendFailure(message);
+            public void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast) {
+                source.sendSuccess(messageSupplier, false);
             }
         });
     }

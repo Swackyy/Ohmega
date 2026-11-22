@@ -15,7 +15,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
-import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.CompletableFuture;
 
@@ -26,7 +25,7 @@ import java.util.concurrent.CompletableFuture;
  */
 public final class OhmegaSplashProvider implements DataProvider {
     private final FabricPackOutput output;
-    private final Set<String> data = new TreeSet<>();
+    private final TreeSet<String> data = new TreeSet<>();
 
     public OhmegaSplashProvider(FabricPackOutput output) {
         this.output = output;
@@ -40,6 +39,7 @@ public final class OhmegaSplashProvider implements DataProvider {
         add("All hail " + ChatFormatting.BOLD + "Zero Two");
         add("All hail " + ChatFormatting.BOLD + "Mai Sakurajima");
         add("All hail " + ChatFormatting.BOLD + "Mashiro Shiina");
+        add("All hail " + ChatFormatting.BOLD + "Eatsuki Nakano");
         add("Ohmega alone is the " + ChatFormatting.GOLD + "honoured one");
         add("Ohmega NOT vibecoded");
         add("Same brainlength fr");
@@ -57,10 +57,7 @@ public final class OhmegaSplashProvider implements DataProvider {
         addSplashes();
 
         if (!data.isEmpty()) {
-            Path path = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
-                    .resolve(Identifier.DEFAULT_NAMESPACE)
-                    .resolve("texts")
-                    .resolve("splashes.txt");
+            Path path = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Identifier.DEFAULT_NAMESPACE, "texts", "splashes.txt");
 
             return CompletableFuture.supplyAsync(() -> {
                 StringBuilder builder = new StringBuilder();

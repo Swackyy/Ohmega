@@ -15,21 +15,21 @@ public interface IMixinAccessoryScreen extends IAccessoryScreen {
     @Override
     @Nullable
     default AccessoryScreenExtension getAccessoryExtension() {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
     default void setAccessoryExtension(@NonNull AccessoryScreenExtension extension) {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
     default @NonNull LazyPosition getAccessoryExtensionPosition() {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
     default @NonNull LazyPosition getAccessoryExtensionToggleButtonPosition(ButtonStyle style) {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 }

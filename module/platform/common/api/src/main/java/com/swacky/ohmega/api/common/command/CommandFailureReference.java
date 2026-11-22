@@ -1,0 +1,11 @@
+package com.swacky.ohmega.api.common.command;
+
+import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
+
+/**
+ * Utility to capture a reference to a command source's {@code sendFailure}
+ */
+public interface CommandFailureReference {
+    void sendFailure(@NonNull Component message);
+}

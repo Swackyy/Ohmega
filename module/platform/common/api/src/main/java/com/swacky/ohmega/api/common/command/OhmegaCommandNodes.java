@@ -1,14 +1,20 @@
 package com.swacky.ohmega.api.common.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.command.OhmegaClientCommandNodes;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.node.CommandNodeConfigurer;
+import com.swacky.ohmega.api.util.CommonService;
+import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
@@ -17,76 +23,50 @@ import java.util.Map;
  * @apiNote Custom commands should most likely only be used if you are creating an addon for the mod itself, or if you are me :p
  */
 public final class OhmegaCommandNodes {
-    private static final @NonNull Map<@Nullable String, ICommandNode.@NonNull CommonFactory> COMMON_NODES = new IdentityHashMap<>();
-    private static final @NonNull Map<@Nullable String, ICommandNode.@NonNull ServerFactory> SERVER_NODES = new IdentityHashMap<>();
+    private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
+    private static final @NonNull ArrayList<@NonNull Builder> BUILDERS = new ArrayList<>();
+    private static final @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> HELP_NODES = new ArrayList<>();
 
-    /**
-     * Register a command node (common)
-     * @param key the root element key that immediately follows {@code /ohmega}
-     * @param factory a function reference, usually to your {@link ICommandNode} constructor
-     * @return {@code true} if registered successfully, {@code false} otherwise
-     * @apiNote
-     * <ul>
-     *     <li>
-     *         This only registers the common node on the {@code /ohmega} command so it can be run on the server.
-     *         You should additionally call {@link OhmegaClientCommandNodes#register(String, ICommandNode.CommonFactory)}
-     *         in a suitable location within your project with the same command
-     *     </li>
-     *     <li>
-     *         Using a {@code null} key is not recommended and should only be done if you have good reason.
-     *         If two commands are registered with the same key, including {@code null}, the last invocation will take priority
-     *     </li>
-     * </ul>
-     */
-    public static boolean registerCommon(@Nullable String key, ICommandNode.@NonNull CommonFactory factory) {
-        if (!COMMON_NODES.containsKey(key)) {
-            COMMON_NODES.put(key, factory);
-            return true;
-        }
+    public static void bootstrap() {}
 
-        return false;
+    public static @NonNull String getHelpCommandFeedbackKey() {
+        return IMPL.getHelpCommandFeedbackKey();
     }
 
     /**
-     * Register a command node (server only)
-     * @param key the root element key that immediately follows {@code /ohmega}
-     * @param factory a function reference, usually to your {@link ICommandNode} constructor
-     * @return {@code true} if registered successfully, {@code false} otherwise
-     * @apiNote Using a {@code null} key is not recommended and should only be done if you have good reason.
-     * If two commands are registered with the same key, including {@code null}, the last invocation will take priority
+     * Constructs a new builder to add nodes upon
+     * @param namespace usually your mod ID
+     * @return the newly created {@link Builder} instance
      */
-    public static boolean registerServer(@Nullable String key, ICommandNode.@NonNull ServerFactory factory) {
-        if (!SERVER_NODES.containsKey(key)) {
-            SERVER_NODES.put(key, factory);
-            return true;
-        }
-
-        return false;
+    public static Builder of(String namespace) {
+        return new Builder(namespace);
     }
 
     /**
      * Used to register command nodes, called internally, do not call this
      * @param context build context supplied by command registration
-     * @param builder the root {@code /ohmega} literal to build on
+     * @param root the root {@code /ohmega} literal to build on
      */
     public static <T extends SharedSuggestionProvider> void registerCommonNodes(
-            @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> builder, ICommonCommandSource.@NonNull Factory<T> sourceFactory) {
-        CommandHelper<T> helper = new CommandHelper<>(sourceFactory);
+            @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> root, ICommonCommandSource.@NonNull Factory<T> sourceFactory) {
+        CommonCommandHelper<T> helper = new CommonCommandHelper<>(sourceFactory);
 
-        for (Map.Entry<@Nullable String, ICommandNode.@NonNull CommonFactory> entry : COMMON_NODES.entrySet()) {
-            String key = entry.getKey();
-            LiteralArgumentBuilder<T> node;
+        for (Builder builder : BUILDERS) {
+            for (Map.Entry<@Nullable String, CommandNodeConfigurer.@NonNull Common> entry : builder.commonNodes.entrySet()) {
+                String nodeKey = entry.getKey();
+                LiteralArgumentBuilder<T> node;
 
-            if (key == null) {
-                node = builder;
-            } else {
-                node = LiteralArgumentBuilder.literal(key);
-            }
+                if (nodeKey == null) {
+                    node = root;
+                } else {
+                    node = LiteralArgumentBuilder.literal(nodeKey);
+                }
 
-            entry.getValue().construct(context, node, helper);
+                entry.getValue().define(context, node, helper);
 
-            if (key != null) {
-                builder.then(node);
+                if (nodeKey != null) {
+                    root.then(node);
+                }
             }
         }
     }
@@ -94,24 +74,134 @@ public final class OhmegaCommandNodes {
     /**
      * Used to register command nodes, called internally, do not call this
      * @param context build context supplied by command registration
-     * @param builder the root {@code /ohmega} literal to build on
+     * @param root the root {@code /ohmega} literal to build on
      */
-    public static void registerServerNodes(@NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> builder) {
-        for (Map.Entry<@Nullable String, ICommandNode.@NonNull ServerFactory> entry : SERVER_NODES.entrySet()) {
-            String key = entry.getKey();
-            LiteralArgumentBuilder<CommandSourceStack> node;
+    public static void registerServerNodes(@NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> root) {
+        for (Builder builder : BUILDERS) {
+            for (Map.Entry<@Nullable String, CommandNodeConfigurer.@NonNull Server> entry : builder.serverNodes.entrySet()) {
+                String nodeKey = entry.getKey();
+                LiteralArgumentBuilder<CommandSourceStack> node;
 
-            if (key == null) {
-                node = builder;
-            } else {
-                node = LiteralArgumentBuilder.literal(key);
-            }
+                if (nodeKey == null) {
+                    node = root;
+                } else {
+                    node = LiteralArgumentBuilder.literal(nodeKey);
+                }
 
-            entry.getValue().construct(context, node);
+                entry.getValue().define(context, node);
 
-            if (key != null) {
-                builder.then(node);
+                if (nodeKey != null) {
+                    root.then(node);
+                }
             }
         }
+
+        String nodeKey = "help";
+
+        HELP_NODES.add(Pair.of(Ohmega.MODID, nodeKey));
+
+        LiteralArgumentBuilder<CommandSourceStack> helpNode = Commands.literal(nodeKey);
+
+        IMPL.getHelpCommandNodeConfigurer().define(context, helpNode, HELP_NODES);
+        root.then(helpNode);
+    }
+
+    /**
+     * Builder class to hold a string namespace along with all nodes registered to it
+     */
+    public static final class Builder {
+        private final @NonNull IdentityHashMap<@Nullable String, CommandNodeConfigurer.@NonNull Common> commonNodes = new IdentityHashMap<>();
+        private final @NonNull IdentityHashMap<@Nullable String, CommandNodeConfigurer.@NonNull Server> serverNodes = new IdentityHashMap<>();
+        private final @NonNull String namespace;
+
+        private boolean built = false;
+
+        /**
+         * Constructs a new builder with the provided namespace, called internally
+         * @param namespace usually your mod ID
+         */
+        private Builder(@NonNull String namespace) {
+            this.namespace = namespace;
+        }
+
+        /**
+         * Register a command node (common)
+         * @param key the root element key that immediately follows {@code /ohmega}
+         * @param configurer a function reference to define the command node, see {@link CommandNodeConfigurer.Common}
+         * @return {@code true} if registered successfully, {@code false} otherwise
+         * @apiNote
+         * <ul>
+         *     <li>
+         *         This only registers the common node on the {@code /ohmega} command so it can be run on the server.
+         *         You should additionally call {@link OhmegaClientCommandNodes.Builder#client(String, CommandNodeConfigurer.Common, boolean)}
+         *         in a suitable location within your project with the same command
+         *     </li>
+         *     <li>
+         *         Using a {@code null} key is not recommended and should only be done if you have good reason.
+         *         If two commands are registered with the same key, including {@code null}, the last invocation will take priority
+         *     </li>
+         * </ul>
+         */
+        public Builder common(@Nullable String key, CommandNodeConfigurer.@NonNull Common configurer, boolean hasHelpNode) {
+            if (!built) {
+                if (!commonNodes.containsKey(key)) {
+                    commonNodes.put(key, configurer);
+                }
+
+                if (hasHelpNode) {
+                    HELP_NODES.add(Pair.of(namespace, key));
+                }
+
+                return this;
+            }
+
+            throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_BUILDER_BUILT);
+        }
+
+        /**
+         * Register a command node (server only)
+         * @param key the root element key that immediately follows {@code /ohmega}
+         * @param configurer a function reference to define the command node, see {@link CommandNodeConfigurer.Server}
+         * @return {@code true} if registered successfully, {@code false} otherwise
+         * @apiNote Using a {@code null} key is not recommended and should only be done if you have good reason.
+         * If two commands are registered with the same key, including {@code null}, the last invocation will take priority
+         */
+        public Builder server(@Nullable String key, CommandNodeConfigurer.@NonNull Server configurer, boolean hasHelpNode) {
+            if (!built) {
+                if (!serverNodes.containsKey(key)) {
+                    serverNodes.put(key, configurer);
+                }
+
+                if (hasHelpNode) {
+                    HELP_NODES.add(Pair.of(namespace, key));
+                }
+
+                return this;
+            }
+
+            throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_BUILDER_BUILT);
+        }
+
+        /**
+         * Locks the builder and registers it, should always be called after adding all of your nodes
+         */
+        public void buildAndRegister() {
+            built = true;
+
+            BUILDERS.add(this);
+        }
+    }
+
+    public interface HelpNodeConfigurer {
+        void define(
+                @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> builder,
+                @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> helpNodes);
+    }
+
+    @CommonService
+    public interface Service {
+        @NonNull String getHelpCommandFeedbackKey();
+
+        @NonNull HelpNodeConfigurer getHelpCommandNodeConfigurer();
     }
 }

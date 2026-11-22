@@ -36,10 +36,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.NonNull;
 
 // todo: split nested classes here into dedicated files
 public final class OhmegaNetworking {
-    private static final Service IMPL = Ohmega.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
     public static void bootstrap() {}
 

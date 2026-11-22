@@ -19,7 +19,8 @@ import java.util.function.Consumer;
 public final class Ohmega {
     public static final String MODID = "ohmega";
     public static final Logger LOGGER = LogManager.getLogger();
-    public static final String MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE = "This duck method was called without a defined functional method body." +
+    public static final String EXCEPTION_MESSAGE_BUILDER_BUILT = "Cannot register command nodes after the builder has been built";
+    public static final String EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK = "This duck method was called without a defined functional method body." +
             "It should be implemented by the injecting Mixin";
 
     private static boolean bootstrapped = false;

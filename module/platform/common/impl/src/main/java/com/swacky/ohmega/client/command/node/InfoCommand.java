@@ -2,10 +2,10 @@ package com.swacky.ohmega.client.command.node;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.swacky.ohmega.api.common.command.CommandHelper;
-import com.swacky.ohmega.api.common.command.CommandUtils;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
+import com.swacky.ohmega.api.common.command.CommonCommandHelper;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -16,19 +16,20 @@ import net.minecraft.network.chat.Style;
 import java.net.URI;
 import java.util.function.UnaryOperator;
 
-public final class InfoCommand implements ICommandNode {
+public final class InfoCommand {
     public static final String ELEMENT_ROOT = "info";
     public static final String ELEMENT_CROWDIN = "crowdin";
     public static final String ELEMENT_DISCORD = "discord";
     public static final String ELEMENT_REPORT = "report";
     public static final String ELEMENT_WIKI = "wiki";
 
-    public static final String CROWDIN_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_CROWDIN).feedback();
-    public static final String DISCORD_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_DISCORD).feedback();
-    public static final String REPORT_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_REPORT).feedback();
-    public static final String WIKI_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_WIKI).feedback();
+    public static final String CROWDIN_FEEDBACK = CommandKeyBuilder.clientCommand(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_CROWDIN).feedback();
+    public static final String DISCORD_FEEDBACK = CommandKeyBuilder.clientCommand(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_DISCORD).feedback();
+    public static final String REPORT_FEEDBACK = CommandKeyBuilder.clientCommand(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_REPORT).feedback();
+    public static final String WIKI_FEEDBACK = CommandKeyBuilder.clientCommand(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_WIKI).feedback();
 
-    public <T extends SharedSuggestionProvider> InfoCommand(CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommandHelper<T> helper) {
+    public static <T extends SharedSuggestionProvider> void define(
+            CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommonCommandHelper<T> helper) {
         builder
                 .then(helper.literal(ELEMENT_CROWDIN)
                         .executes(helper.executor(InfoCommand::crowdin)))

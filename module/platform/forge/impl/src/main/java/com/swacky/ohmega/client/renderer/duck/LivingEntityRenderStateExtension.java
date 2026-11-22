@@ -7,10 +7,10 @@ import org.jspecify.annotations.Nullable;
 
 public interface LivingEntityRenderStateExtension {
     default <T> @Nullable T ohmega$getData(@NonNull RenderStateDataKey<T> key) {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     default <T> void ohmega$setData(@NonNull RenderStateDataKey<T> key, @NonNull T value) {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 }

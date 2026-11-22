@@ -5,8 +5,9 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
 import com.swacky.ohmega.api.common.command.CommandUtils;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryDataEntry;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
@@ -24,16 +25,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public final class ItemsCommand implements ICommandNode {
+public final class ItemsCommand {
     public static final String ELEMENT_ROOT = "items";
 
     private static final String ARGUMENT_TARGET = "target";
     private static final String ARGUMENT_INCLUDE_AIR = "includeAir";
 
-    public static final String ROOT_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).feedback();
-    public static final String ROOT_FEEDBACK_EMPTY = CommandUtils.command(ELEMENT_ROOT).feedback("empty");
+    public static final String ROOT_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).feedback();
+    public static final String ROOT_FEEDBACK_EMPTY = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).feedback("empty");
 
-    public ItemsCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(ItemsCommand::items)
@@ -44,7 +45,7 @@ public final class ItemsCommand implements ICommandNode {
     }
 
     private static int doItems(CommandContext<CommandSourceStack> context, Entity entity, boolean includeAir, boolean broadcast) throws CommandSyntaxException {
-        LivingEntity target = CommandUtils.convertLiving(entity);
+        LivingEntity target = CommandUtils.castLiving(entity);
         AccessoryData data = OhmegaDataAttachments.getData(target);
         List<Component> components = new ArrayList<>(data.size());
         CommandSourceStack source = context.getSource();

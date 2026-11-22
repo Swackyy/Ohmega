@@ -16,12 +16,13 @@ import com.swacky.ohmega.client.command.node.ExtensionsCommand;
 import com.swacky.ohmega.client.command.node.InfoCommand;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import com.swacky.ohmega.common.command.node.ClearCommand;
-import com.swacky.ohmega.common.command.node.DebugCommandBase;
 import com.swacky.ohmega.common.command.node.ItemCommand;
-import com.swacky.ohmega.common.command.node.ItemCommandBase;
 import com.swacky.ohmega.common.command.node.ItemsCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractHelpCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import com.swacky.ohmega.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
@@ -61,6 +62,9 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         helper.addType(KEY_ACCESSORY_TYPE_UTILITY, "SCRATCHEZ");
         helper.addType(KEY_ACCESSORY_TYPE_SPECIAL, "Sparkel");
 
+        // Advancements
+        builder.add(KEY_ADVANCEMENT_SLOT_REWARDS, "Givz deez kit-cat slotz: %s");
+
         // Commands
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(meow)");
@@ -74,25 +78,34 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         builder.add(ClearCommand.ROOT_EXCEPTION_SINGLE, "No findz dat in cat %s'z kit-cat inventori");
         builder.add(ClearCommand.ROOT_FEEDBACK_MULTIPLE, "SWIPD %s fing(z) fwom %s catz' kit-cat inventoriz");
         builder.add(ClearCommand.ROOT_FEEDBACK_SINGLE, "SWIPD %s fing(z) from cat %s'z kit-cat inventori");
+        helper.addServerHelpNode(ClearCommand.ELEMENT_ROOT, "SWIPZ fingz from catz' kit-cat inventoriz");
         // Debug
-        builder.add(DebugCommandBase.DATA_FEEDBACK, "Cat %s haz diz kit-cat data: %s");
-        builder.add(DebugCommandBase.DATA_FEEDBACK_INDEX, "Cat %s haz diz kit-cat data in place %s: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK, "Cat %s haz diz kit-cat data: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK_INDEX, "Cat %s haz diz kit-cat data in place %s: %s");
+        helper.addCommonHelpNode(AbstractDebugCommand.ELEMENT_ROOT, "Showz tasty fingz fer fixining Ohmegawd");
         // Extensions
         builder.add(ExtensionsCommand.ROOT_FEEDBACK, "Ohmegawd knowz deez %s kit-cat box(z): %s");
+        helper.addClientHelpNode(ExtensionsCommand.ELEMENT_ROOT, "Showz der kit-cat boxz dat Ohmegawd knowz");
+        // Help
+        helper.addClientHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Showz stuf 2 do wif comand nodez followin '/ohmegac'");
+        helper.addServerHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Showz stuf 2 do wif comand nodez followin '/ohmega'");
         // Info
         builder.add(InfoCommand.CROWDIN_FEEDBACK, "Fink abowt tranzlating Ohmegawd on Crowdin by pokin diz meowsage!");
-        builder.add(InfoCommand.DISCORD_FEEDBACK, "If yu needz helpz wif teh API (???) or want to giv feedbak, pok diz meowsage to get in Ohmegawd's Discord servr");
-        builder.add(InfoCommand.REPORT_FEEDBACK, "Thankz 4 uzing Ohmegawd, iv yu wantz to report a mous, pok diz meowsage to open owr mous trackerr");
-        builder.add(InfoCommand.WIKI_FEEDBACK, "Wantz to make an Ohmegawd fing? Pok diz meowsage to open teh Ohmegawd wiki to learn how");
+        builder.add(InfoCommand.DISCORD_FEEDBACK, "If yu needz helpz wif teh API (???) or want 2 giv feedbak, pok diz meowsage 2 get in Ohmegawd's Discord servr");
+        builder.add(InfoCommand.REPORT_FEEDBACK, "Thankz 4 uzing Ohmegawd, iv yu wantz 2 report a mous, pok diz meowsage 2 open owr mous trackerr");
+        builder.add(InfoCommand.WIKI_FEEDBACK, "Wantz 2 make an Ohmegawd fing? Pok diz meowsage 2 open teh Ohmegawd wiki 2 learn how");
+        helper.addClientHelpNode(InfoCommand.ELEMENT_ROOT, "Showz stuf about Ohmegawd -- the Discord server invit, wher 2 report mousez, etc.......");
         // Item
         builder.add(ItemCommand.ARGUMENT_INDEX_EXCEPTION, "Dat %s doezn't work! Haz 2 be below %s");
         builder.add(ItemCommand.GET_FEEDBACK, "Cat %s haz %s in place %s ov der kit-cat inventori");
-        builder.add(ItemCommand.SET_FEEDBACK_MULTIPLE, "Maded item in place %s ov %s catz' kit-cat inventoriz to %s %s");
-        builder.add(ItemCommand.SET_FEEDBACK_SINGLE, "Maded stack in place %s ov cat %s'z kit-cat inventori to %s %s");
-        builder.add(ItemCommandBase.TYPE_FEEDBACK, "Fing '%s' haz efektiv kit-cat flavr '%s'");
+        builder.add(ItemCommand.SET_FEEDBACK_MULTIPLE, "Maded item in place %s ov %s catz' kit-cat inventoriz 2 %s %s");
+        builder.add(ItemCommand.SET_FEEDBACK_SINGLE, "Maded stack in place %s ov cat %s'z kit-cat inventori 2 %s %s");
+        builder.add(AbstractItemCommand.TYPE_FEEDBACK, "Fing '%s' haz efektiv kit-cat flavr '%s'");
+        helper.addCommonHelpNode(AbstractItemCommand.ELEMENT_ROOT, "Letz u get or set itemz in placez ov catz' kit-cat inventoriz");
         // Items
         builder.add(ItemsCommand.ROOT_FEEDBACK, "Cat %s haz teh following fingz in der kit-cat inventori: %s");
         builder.add(ItemsCommand.ROOT_FEEDBACK_EMPTY, "Cat %s haz no fingz in der kit-cat inventori");
+        helper.addServerHelpNode(ItemsCommand.ELEMENT_ROOT, "Showz itemz in a cat's kit-cat inventori");
         // Slots
         builder.add(SlotsCommand.ADD_FEEDBACK_MULTIPLE, "Put %s kit-cat slot(z) ov flavr '%s' in %s catz' kit-cat inventoriz");
         builder.add(SlotsCommand.ADD_FEEDBACK_SINGLE, "Put %s kit-cat slot(z) ov flavr '%s' in cat %s'z kit-cat inventori");
@@ -100,13 +113,13 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.CLEAR_EXCEPTION_SINGLE, "No kit-cat slotz wuz findz on cat %s");
         builder.add(SlotsCommand.CLEAR_FEEDBACK_MULTIPLE, "SWIPD %s kit-cat slot(z) from %s catz");
         builder.add(SlotsCommand.CLEAR_FEEDBACK_SINGLE, "SWIPD %s kit-cat slot(z) from cat %s");
-        builder.add(SlotsCommand.DEFAULT_FEEDBACK_MULTIPLE, "Maded %s catz' kit-cat slotz to defolt");
-        builder.add(SlotsCommand.DEFAULT_FEEDBACK_SINGLE, "Maded cat %s'z kit-cat slotz to defolt");
+        builder.add(SlotsCommand.DEFAULT_FEEDBACK_MULTIPLE, "Maded %s catz' kit-cat slotz 2 defolt");
+        builder.add(SlotsCommand.DEFAULT_FEEDBACK_SINGLE, "Maded cat %s'z kit-cat slotz 2 defolt");
         builder.add(SlotsCommand.GET_FEEDBACK_RANGED, "Cat %s haz %s kit-cat slotz wif deez kit-cat flavrz: %s");
         builder.add(SlotsCommand.GET_FEEDBACK, "Slot wif place %s in cat %s'z kit-cat inventori iz ov flavr '%s'");
         builder.add(SlotsCommand.INHERIT_FEEDBACK_MULTIPLE, "Cat %s'z kit-cat slotz iz now %s othr catz' kit-cat slotz");
-        builder.add(SlotsCommand.INHERIT_FEEDBACK_RANGED_MULTIPLE, "Cat %s'z kit-cat slotz iz now %s other catz' kit-cat slotz fer placez %s to %s");
-        builder.add(SlotsCommand.INHERIT_FEEDBACK_RANGED_SINGLE, "Cat %s'z kit-cat slotz iz now cat %s'z kit-cat slotz fer placez %s to %s");
+        builder.add(SlotsCommand.INHERIT_FEEDBACK_RANGED_MULTIPLE, "Cat %s'z kit-cat slotz iz now %s other catz' kit-cat slotz fer placez %s 2 %s");
+        builder.add(SlotsCommand.INHERIT_FEEDBACK_RANGED_SINGLE, "Cat %s'z kit-cat slotz iz now cat %s'z kit-cat slotz fer placez %s 2 %s");
         builder.add(SlotsCommand.INHERIT_FEEDBACK_SINGLE, "Cat %s'z kit-cat slotz is now cat %s'z kit-cat slotz");
         builder.add(SlotsCommand.INSERT_FEEDBACK_MULTIPLE, "Putted in %s kit-cat slot(z) ov flavr '%s' at place %s in %s catz' kit-cat inventoriz");
         builder.add(SlotsCommand.INSERT_FEEDBACK_SINGLE, "Putted in %s kit-cat slot(z) ov flavr '%s' at place %s in cat %s'z kit-cat inventori");
@@ -114,17 +127,19 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.REMOVE_FEEDBACK_SINGLE, "SWIPD %s kit-cat slot(z) from cat %s");
         builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_ARGUMENT, "Fing '%s' dat iz %s iz out ov bounds, shud be bigr or samez as fing '%s'");
         builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_SLOTS, "Fing '%s' ov dat iz %s iz out ov bounds, shud be smolr or samez as cat %s'z numbr ov kit-cat slotz");
-        builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Maded kit-cat slot wif place %s in %s catz' kit-cat inventoriz to flavr '%s'");
-        builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Maded kit-cat slotz wif placez %s to %s in %s catz' kit-cat inventoriz to flavr '%s'");
-        builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Maded kit-cat slotz wif placez %s to %s in cat %s'z kit-cat inventori to flavr '%s'");
-        builder.add(SlotsCommand.SET_FEEDBACK_SINGLE, "Maded kit-cat slot wif place %s in cat %s'z kit-cat inventori to flavr '%s'");
+        builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Maded kit-cat slot wif place %s in %s catz' kit-cat inventoriz 2 flavr '%s'");
+        builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Maded kit-cat slotz wif placez %s 2 %s in %s catz' kit-cat inventoriz 2 flavr '%s'");
+        builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Maded kit-cat slotz wif placez %s 2 %s in cat %s'z kit-cat inventori 2 flavr '%s'");
+        builder.add(SlotsCommand.SET_FEEDBACK_SINGLE, "Maded kit-cat slot wif place %s in cat %s'z kit-cat inventori 2 flavr '%s'");
         builder.add(SlotsCommand.TRACKING_FEEDBACK_DEFAULT, "Cat %s iz spyin' on teh defolt kit-cat slotz");
         builder.add(SlotsCommand.TRACKING_FEEDBACK_NONE, "Cat %s izn't spyin' on any other kit-cat slotz");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_MULTIPLE, "Maded %s catz' kit-cat slotz loneleh");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_SINGLE, "Maded cat %s'z kit-cat slotz loneleh");
+        helper.addServerHelpNode(SlotsCommand.ELEMENT_ROOT, "Do fingz or aks many fingz to do wif catz' kit-cat slotz");
         // Type
         builder.add(TypesCommand.LIST_FEEDBACK, "Der iz %s kit-cat flavr(z) dat we know ov: %s");
         builder.add(TypesCommand.QUERY_FEEDBACK, "Kit-cat flavr '%s' haz deez pwoperteez: %s");
+        helper.addCommonHelpNode(TypesCommand.ELEMENT_ROOT, "Akz fingz to do wif der kit-cat flavrz dat Ohmegawd knowz ov");
 
         // Config
         internalHelper.addConfigTitle("Ohmegawd Setinz");
@@ -140,15 +155,15 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 OhmegaClientConfig.Service.SHOW_TRANSLATION_TOAST_KEY,
                 "Makez Tranzlation Fing Show",
                 """
-                        If yiss, will fly a flag bearin' to Ohmegawd Crowdin translations on sailing a sea.
-                        Diz be automatically maded to naw after teh first pop-up, so it only show once""");
+                        If yiss, will fly a flag bearin' 2 Ohmegawd Crowdin translations on sailing a sea.
+                        Diz be automatically maded 2 naw after teh first pop-up, so it only show once""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.TOGGLE_EXTENSION_BUTTON_STYLE_KEY,
                 "Kit-cat Box Buton Style",
                 """
                         Style ov teh kit-cat inventori buton
                         DEFAULT: Teh bestst Ohmegawd buton style
-                        LEGACY: A Curios/Baubles inspird buton dat apeerz next to teh cat model in teh inventori
+                        LEGACY: A Curios/Baubles inspird buton dat apeerz next 2 teh cat model in teh inventori
                         TAG_LEFT: A smol tag-lik buton dat iz appearin' just off teh top left corner ov teh inventori
                         TAG_RIGHT: A smol tag-like buton appearing just off teh top right corner ov teh inventori
                         HIDDEN: Itz not ther""");
@@ -156,7 +171,7 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 OhmegaClientConfig.Service.ACCESSORY_EXTENSION_ID_KEY,
                 "Kit-cat Box Flavr",
                 """
-                        Teh kit-cat inventori flavr to use, other fings can add der own kit-cat inventoriz, which can be putz here""");
+                        Teh kit-cat inventori flavr 2 use, other fings can add der own kit-cat inventoriz, which can be putz here""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.FILL_DIRECTION_KEY,
                 "Putter Direcshon",
@@ -204,7 +219,7 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 OhmegaClientConfig.Service.MAGNETICS_STRENGTH_KEY,
                 "Fridj Strength",
                 """
-                        How much cat needz to poke at a fridj fing to nock it off""");
+                        How much cat needz 2 poke at a fridj fing 2 nock it off""");
         // Positions
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SECTION_TOGGLE_EXTENSION_BUTTON,
@@ -335,7 +350,7 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 OhmegaServerConfig.Service.DEFAULT_SLOT_TYPES_KEY,
                 "Defolt Slot Flavrz",
                 """
-                        Makez teh flavrz and numbr ov slotz to defolt to fer teh kit-cat inventori""");
+                        Makez teh flavrz and numbr ov slotz 2 defolt 2 fer teh kit-cat inventori""");
         internalHelper.addConfigButton(OhmegaServerConfig.Service.DEFAULT_SLOT_TYPES_KEY, "Claw");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.SHRINK_DEFAULT_SLOT_TYPES_KEY,
@@ -366,22 +381,22 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 OhmegaServerConfig.Service.ALLOW_HIDE_ACCESSORIES_KEY,
                 "Make Alow Hide Kit-catz",
                 """
-                        If naw will make catz no abl to hide kit-catz""");
+                        If naw will make catz no abl 2 hide kit-catz""");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.INJECT_VANILLA_CLEAR_KEY,
                 "SCRATCH Vanilla Clear",
                 """
-                        Scratchez teh kit-cat clearingz to teh vanilla inventori clearingz""");
+                        Scratchez teh kit-cat clearingz 2 teh vanilla inventori clearingz""");
 
         // Datapack
         internalHelper.addDataPackDescription(Ohmega.MODID, "Fing fingz fer Ohmegawd");
-        internalHelper.addDataPackDescription(OhmegaClient.PACK_DARK_ID, "Tabi cat mod fer Ohmegawd");
+        internalHelper.addDataPackDescription(OhmegaClient.PACK_DARK_ID, "Tabi cat fing fer Ohmegawd");
 
         // Item
         helper.addKeyboundItem(OhmegaItems.getAngelRing(),
                 "GOD CAT RING",
                 "Makes teh cat go wheeeeeeee",
-                "Tap %s to yiss or naw wheeeeeeee");
+                "Tap %s 2 yiss or naw wheeeeeeee");
         builder.add(KEY_ITEM_MODIFIERS_ACCESSORY_ACTIVE, "Wen meow:");
 
         // Key-binds (type binds handled in OhmegaLangHelper)

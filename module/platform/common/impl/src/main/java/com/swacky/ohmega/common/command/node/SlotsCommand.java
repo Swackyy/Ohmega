@@ -5,11 +5,12 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
 import com.swacky.ohmega.api.common.command.CommandUtils;
 import com.swacky.ohmega.api.common.command.argument.AccessoryTypeArgument;
 import com.swacky.ohmega.api.common.command.argument.AccessoryTypePredicateArgument;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
@@ -31,7 +32,7 @@ import java.util.Objects;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
-public final class SlotsCommand implements ICommandNode {
+public final class SlotsCommand {
     public static final String ELEMENT_ROOT = "slots";
     public static final String ELEMENT_ADD = "add";
     public static final String ELEMENT_CLEAR = "clear";
@@ -54,36 +55,36 @@ public final class SlotsCommand implements ICommandNode {
     private static final String ARGUMENT_MIN = "min";
     private static final String ARGUMENT_MAX = "max";
 
-    public static final String ADD_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_ADD).feedback("multiple");
-    public static final String ADD_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_ADD).feedback("single");
-    public static final String CLEAR_EXCEPTION_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_CLEAR).exception("multiple");
-    public static final String CLEAR_EXCEPTION_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_CLEAR).exception("single");
-    public static final String CLEAR_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_CLEAR).feedback("multiple");
-    public static final String CLEAR_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_CLEAR).feedback("single");
-    public static final String DEFAULT_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_DEFAULT).feedback("multiple");
-    public static final String DEFAULT_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_DEFAULT).feedback("single");
-    public static final String GET_FEEDBACK_RANGED = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_GET).feedback("ranged");
-    public static final String GET_FEEDBACK = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_GET).feedback();
-    public static final String INHERIT_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("multiple");
-    public static final String INHERIT_FEEDBACK_RANGED_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("ranged_multiple");
-    public static final String INHERIT_FEEDBACK_RANGED_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("ranged_single");
-    public static final String INHERIT_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("single");
-    public static final String INSERT_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INSERT).feedback("multiple");
-    public static final String INSERT_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_INSERT).feedback("single");
-    public static final String REMOVE_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("multiple");
-    public static final String REMOVE_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("single");
-    public static final String ROOT_EXCEPTION_BOUNDS_ARGUMENT = CommandUtils.command(ELEMENT_ROOT).exception("bounds_argument");
-    public static final String ROOT_EXCEPTION_BOUNDS_SLOTS = CommandUtils.command(ELEMENT_ROOT).exception("bounds_slots");
-    public static final String SET_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("multiple");
-    public static final String SET_FEEDBACK_RANGED_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_multiple");
-    public static final String SET_FEEDBACK_RANGED_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_single");
-    public static final String SET_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_SET).feedback("single");
-    public static final String TRACKING_FEEDBACK_DEFAULT = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_TRACKING).feedback("default");
-    public static final String TRACKING_FEEDBACK_NONE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_TRACKING).feedback("none");
-    public static final String UNTRACK_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_UNTRACK).feedback("multiple");
-    public static final String UNTRACK_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).add(ELEMENT_UNTRACK).feedback("single");
+    public static final String ADD_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_ADD).feedback("multiple");
+    public static final String ADD_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_ADD).feedback("single");
+    public static final String CLEAR_EXCEPTION_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_CLEAR).exception("multiple");
+    public static final String CLEAR_EXCEPTION_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_CLEAR).exception("single");
+    public static final String CLEAR_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_CLEAR).feedback("multiple");
+    public static final String CLEAR_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_CLEAR).feedback("single");
+    public static final String DEFAULT_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_DEFAULT).feedback("multiple");
+    public static final String DEFAULT_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_DEFAULT).feedback("single");
+    public static final String GET_FEEDBACK_RANGED = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_GET).feedback("ranged");
+    public static final String GET_FEEDBACK = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_GET).feedback();
+    public static final String INHERIT_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("multiple");
+    public static final String INHERIT_FEEDBACK_RANGED_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("ranged_multiple");
+    public static final String INHERIT_FEEDBACK_RANGED_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("ranged_single");
+    public static final String INHERIT_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INHERIT).feedback("single");
+    public static final String INSERT_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INSERT).feedback("multiple");
+    public static final String INSERT_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INSERT).feedback("single");
+    public static final String REMOVE_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("multiple");
+    public static final String REMOVE_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("single");
+    public static final String ROOT_EXCEPTION_BOUNDS_ARGUMENT = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("bounds_argument");
+    public static final String ROOT_EXCEPTION_BOUNDS_SLOTS = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("bounds_slots");
+    public static final String SET_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("multiple");
+    public static final String SET_FEEDBACK_RANGED_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_multiple");
+    public static final String SET_FEEDBACK_RANGED_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_single");
+    public static final String SET_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("single");
+    public static final String TRACKING_FEEDBACK_DEFAULT = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_TRACKING).feedback("default");
+    public static final String TRACKING_FEEDBACK_NONE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_TRACKING).feedback("none");
+    public static final String UNTRACK_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_UNTRACK).feedback("multiple");
+    public static final String UNTRACK_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_UNTRACK).feedback("single");
 
-    public SlotsCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal(ELEMENT_ADD)
@@ -152,7 +153,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doAdd(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, AccessoryType type, int amount) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         for (LivingEntity target : targets) {
             OhmegaDataAttachments.getData(target).addSlots(target, type, amount, AccessoryContext.COMMAND);
@@ -193,7 +194,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doClear(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, Predicate<AccessoryType> filter, int max) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
         int[] count = {0};
 
         for (LivingEntity target : targets) {
@@ -269,7 +270,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doDefault(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         for (LivingEntity target : targets) {
             OhmegaDataAttachments.getData(target).defaultSlots(target, AccessoryContext.COMMAND);
@@ -308,7 +309,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doGet(CommandContext<CommandSourceStack> context, Entity entity, int index, boolean broadcast) throws CommandSyntaxException {
-        LivingEntity target = CommandUtils.convertLiving(entity);
+        LivingEntity target = CommandUtils.castLiving(entity);
         AccessoryData data = OhmegaDataAttachments.getData(target);
         int size = data.size();
         CommandSourceStack source = context.getSource();
@@ -368,8 +369,8 @@ public final class SlotsCommand implements ICommandNode {
         CommandSourceStack source = context.getSource();
 
         if (min <= max || max < 0) {
-            List<LivingEntity> targets = CommandUtils.convertLiving(entities);
-            LivingEntity otherTarget = CommandUtils.convertLiving(other);
+            List<LivingEntity> targets = CommandUtils.castLiving(entities);
+            LivingEntity otherTarget = CommandUtils.castLiving(other);
             int size = targets.size();
 
             if (size == 1) {
@@ -461,7 +462,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doInsert(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, int index, AccessoryType type, int amount) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         int size = targets.size();
         CommandSourceStack source = context.getSource();
@@ -520,7 +521,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doRemove(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, int index, int amount, Predicate<AccessoryType> filter) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         int size = targets.size();
         CommandSourceStack source = context.getSource();
@@ -588,7 +589,7 @@ public final class SlotsCommand implements ICommandNode {
         CommandSourceStack source = context.getSource();
 
         if (index <= max) {
-            List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+            List<LivingEntity> targets = CommandUtils.castLiving(entities);
             int size = targets.size();
 
             if (size == 1) {
@@ -669,7 +670,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doTracking(CommandContext<CommandSourceStack> context, Entity entity, boolean broadcast) throws CommandSyntaxException {
-        LivingEntity target = CommandUtils.convertLiving(entity);
+        LivingEntity target = CommandUtils.castLiving(entity);
         AccessoryData data = OhmegaDataAttachments.getData(target);
         CommandSourceStack source = context.getSource();
         Component name = target.getName();
@@ -704,7 +705,7 @@ public final class SlotsCommand implements ICommandNode {
     }
 
     private static int doUntrack(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities) {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
 
         for (LivingEntity target : targets) {
             OhmegaDataAttachments.getData(target).untrackDefault(target);

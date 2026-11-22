@@ -5,6 +5,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.swacky.ohmega.api.common.command.CommandUtils;
+import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -14,10 +15,10 @@ import net.minecraft.world.entity.LivingEntity;
 
 import java.util.Objects;
 
-public final class DebugCommand extends DebugCommandBase {
+public final class DebugCommand extends AbstractDebugCommand {
     private static final String ARGUMENT_TARGET = "target";
 
-    public DebugCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder
                 .then(Commands.literal(ELEMENT_DATA)
                         .executes(DebugCommand::data)
@@ -43,7 +44,7 @@ public final class DebugCommand extends DebugCommandBase {
 
     private static int dataWithEntityIndex(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        LivingEntity target = CommandUtils.convertLiving(EntityArgument.getEntity(context, ARGUMENT_TARGET));
+        LivingEntity target = CommandUtils.castLiving(EntityArgument.getEntity(context, ARGUMENT_TARGET));
         int index = IntegerArgumentType.getInteger(context, ARGUMENT_INDEX);
 
         return doData(source::sendSuccess, target, index, !Objects.equals(source.getEntity(), target));

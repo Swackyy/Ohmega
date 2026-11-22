@@ -42,9 +42,6 @@
     ],
     "rei_client": [
       "com.swacky.ohmega.compat.rei.client.OhmegaReiClientMain"
-    ],
-    "rrv_client": [
-      "com.swacky.ohmega.compat.rrv.client.OhmegaRrvClientMain"
     ]
   },
   "mixins": [

@@ -6,10 +6,11 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.swacky.ohmega.api.common.Ohmega;
+import com.swacky.ohmega.api.common.command.CommandKeyBuilder;
 import com.swacky.ohmega.api.common.command.CommandUtils;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
-import com.swacky.ohmega.api.common.item.AccessoryContext;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
+import com.swacky.ohmega.api.common.item.AccessoryContext;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -24,23 +25,23 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 
-public final class ClearCommand implements ICommandNode {
+public final class ClearCommand {
     public static final String ELEMENT_ROOT = "clear";
 
     private static final String ARGUMENT_TARGETS = "targets";
     private static final String ARGUMENT_FILTER = "filter";
     private static final String ARGUMENT_MAX = "max";
 
-    public static final String ROOT_EXCEPTION_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).exception("multiple");
-    public static final String ROOT_EXCEPTION_SINGLE = CommandUtils.command(ELEMENT_ROOT).exception("single");
+    public static final String ROOT_EXCEPTION_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("multiple");
+    public static final String ROOT_EXCEPTION_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("single");
 
-    public static final String ROOT_FEEDBACK_MULTIPLE = CommandUtils.command(ELEMENT_ROOT).feedback("multiple");
-    public static final String ROOT_FEEDBACK_SINGLE = CommandUtils.command(ELEMENT_ROOT).feedback("single");
+    public static final String ROOT_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).feedback("multiple");
+    public static final String ROOT_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).feedback("single");
 
     private static final DynamicCommandExceptionType EXCEPTION_MULTIPLE = new DynamicCommandExceptionType((count) -> Component.translatable(ROOT_EXCEPTION_MULTIPLE, count));
     private static final DynamicCommandExceptionType EXCEPTION_SINGLE = new DynamicCommandExceptionType(name -> Component.translatable(ROOT_EXCEPTION_SINGLE, name));
 
-    public ClearCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .executes(ClearCommand::clear)
@@ -53,7 +54,7 @@ public final class ClearCommand implements ICommandNode {
     }
 
     private static int doClear(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities, Predicate<ItemStack> filter, int max) throws CommandSyntaxException {
-        List<LivingEntity> targets = CommandUtils.convertLiving(entities);
+        List<LivingEntity> targets = CommandUtils.castLiving(entities);
         int[] count = {0};
 
         for (LivingEntity target : targets) {

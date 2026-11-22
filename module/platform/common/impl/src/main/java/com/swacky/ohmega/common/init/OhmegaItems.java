@@ -8,9 +8,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import org.jspecify.annotations.NonNull;
 
 public final class OhmegaItems {
-    private static final Service IMPL = Ohmega.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
     public static void bootstrap() {}
 

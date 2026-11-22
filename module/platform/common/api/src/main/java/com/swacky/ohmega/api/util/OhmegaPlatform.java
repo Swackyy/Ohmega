@@ -4,7 +4,7 @@ import com.swacky.ohmega.api.common.Ohmega;
 import org.jspecify.annotations.NonNull;
 
 public final class OhmegaPlatform {
-    private static final Service IMPL = Ohmega.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
     public static void bootstrap() {}
 

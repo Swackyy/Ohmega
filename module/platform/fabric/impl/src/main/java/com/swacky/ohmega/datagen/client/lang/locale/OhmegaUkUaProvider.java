@@ -17,10 +17,10 @@ import com.swacky.ohmega.client.command.node.InfoCommand;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import com.swacky.ohmega.common.command.node.ClearCommand;
 import com.swacky.ohmega.common.command.node.ItemCommand;
-import com.swacky.ohmega.common.command.node.ItemCommandBase;
 import com.swacky.ohmega.common.command.node.ItemsCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import com.swacky.ohmega.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
@@ -60,6 +60,9 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         helper.addType(KEY_ACCESSORY_TYPE_UTILITY, "Приладдя");
         helper.addType(KEY_ACCESSORY_TYPE_SPECIAL, "Спеціальний");
 
+        // Advancements
+        //builder.add(KEY_ADVANCEMENT_SLOT_REWARDS, "Grants the following accessory slots: %s");
+
         // Commands
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(наведення)");
@@ -73,25 +76,34 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         builder.add(ClearCommand.ROOT_EXCEPTION_SINGLE, "В інвентарі аксесуарів %s не знайдено відповідних предметів");
         builder.add(ClearCommand.ROOT_FEEDBACK_MULTIPLE, "Вилучено %s предметів з інвентарю аксесуарів %s сутностей");
         builder.add(ClearCommand.ROOT_FEEDBACK_SINGLE, "Вилучено %s предметів з інвентарю аксесуарів %s");
+        //helper.addServerHelpNode(ClearCommand.ELEMENT_ROOT, "Clears items from entities' accessory inventories");
         // Debug
         //builder.add(DataCommand.ROOT_FEEDBACK, "Entity %s has the following attached accessory data: %s");
         //builder.add(DataCommand.ROOT_FEEDBACK_INDEX, "Entity %s has the following attached accessory data in index %s: %s");
+        //helper.addCommonHelpNode(AbstractDebugCommand.ELEMENT_ROOT, "Displays crucial information useful in debugging the mod");
         // Extensions
         builder.add(ExtensionsCommand.ROOT_FEEDBACK, "Ohmega розпізнає такі розширення аксесуарів %s: %s");
+        //helper.addClientHelpNode(ExtensionsCommand.ELEMENT_ROOT, "Displays the accessory extension types that Ohmega is aware of");
+        // Help
+        //helper.addClientHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Displays a summary on command nodes following '/ohmegac'");
+        //helper.addServerHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Displays a summary on command nodes following '/ohmega'");
         // Info
         builder.add(InfoCommand.CROWDIN_FEEDBACK, "Подумайте про переклад Ohmega на Crowdin, натиснувши по цьому повідомленні!");
         builder.add(InfoCommand.DISCORD_FEEDBACK, "Якщо вам потрібна допомога з API або ви хочете надіслати відгук, натисніть по цьому повідомленні, щоб приєднатися до сервера Discord Ohmega");
         builder.add(InfoCommand.REPORT_FEEDBACK, "Дякуємо за використання Ohmega, якщо ви хочете звітувати помилку, натисніть по цьому повідомленні, щоб відкрити наш засіб відстеження проблем");
         builder.add(InfoCommand.WIKI_FEEDBACK, "Хочете створити мод за допомогою Ohmega? Натисніть по цьому повідомленні, щоб відкрити вікі Ohmega, щоб дізнатися, як");
+        //helper.addClientHelpNode(InfoCommand.ELEMENT_ROOT, "Displays information about the mod -- the Discord server invite, where to report issues, etc.");
         // Item
         builder.add(ItemCommand.ARGUMENT_INDEX_EXCEPTION, "Індекс %s виходить за межі допустимого діапазону! Має бути меншим за %s");
         builder.add(ItemCommand.GET_FEEDBACK, "Сутність %s має %s в індексі %s свого інвентарю аксесуарів");
         builder.add(ItemCommand.SET_FEEDBACK_MULTIPLE, "Установлено стіс в індексі %s інвентарю аксесуарів %s сутностей на %s %s");
         builder.add(ItemCommand.SET_FEEDBACK_SINGLE, "Установлено стіс в індексі %s інвентарю %s на %s %s");
-        builder.add(ItemCommandBase.TYPE_FEEDBACK, "Предмет «%s» має усталений тип аксесуара «%s»");
+        builder.add(AbstractItemCommand.TYPE_FEEDBACK, "Предмет «%s» має усталений тип аксесуара «%s»");
+        //helper.addCommonHelpNode(AbstractItemCommand.ELEMENT_ROOT, "Allows for getting or setting items in entities' accessory inventories");
         // Items
         builder.add(ItemsCommand.ROOT_FEEDBACK, "%s має такі предмети у своєму інвентарі аксесуарів: %s");
         builder.add(ItemsCommand.ROOT_FEEDBACK_EMPTY, "%s не має предметів у своєму інвентарі аксесуарів");
+        //helper.addServerHelpNode(ItemsCommand.ELEMENT_ROOT, "Displays items in an entity's accessory inventory");
         // Slots
         builder.add(SlotsCommand.ADD_FEEDBACK_MULTIPLE, "Додано %s слотів для аксесуарів типу «%s» до інвентарів аксесуарів %s сутностей");
         builder.add(SlotsCommand.ADD_FEEDBACK_SINGLE, "Додано %s слотів для аксесуарів типу «%s» до інвентарю аксесуарів %s");
@@ -121,9 +133,11 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.TRACKING_FEEDBACK_NONE, "%s не відстежує будь-які інші слоти для аксесуарів");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_MULTIPLE, "Не відстежуються слоти для аксесуарів %s сутностей");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_SINGLE, "Не відстежуються слоти для аксесуарів %s");
+        //helper.addServerHelpNode(SlotsCommand.ELEMENT_ROOT, "Perform operations or query many things associated with entities' accessory slots");
         // Type
         builder.add(TypesCommand.LIST_FEEDBACK, "У цьому світі розпізнано %s типів аксесуарів: %s");
         builder.add(TypesCommand.QUERY_FEEDBACK, "Тип аксесуара «%s» має такі властивості: %s");
+        //helper.addCommonHelpNode(TypesCommand.ELEMENT_ROOT, "Query information on the accessory types known to Ohmega");
 
         // Config
         internalHelper.addConfigTitle("Налаштування Ohmega");

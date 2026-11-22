@@ -11,12 +11,12 @@ import com.swacky.ohmega.api.network.OhmegaNetworking;
 import com.swacky.ohmega.api.util.OhmegaPlatform;
 import com.swacky.ohmega.common.command.node.ClearCommand;
 import com.swacky.ohmega.common.command.node.DebugCommand;
-import com.swacky.ohmega.common.command.node.DebugCommandBase;
 import com.swacky.ohmega.common.command.node.ItemCommand;
-import com.swacky.ohmega.common.command.node.ItemCommandBase;
 import com.swacky.ohmega.common.command.node.ItemsCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import com.swacky.ohmega.common.init.OhmegaItems;
 
 public final class OhmegaBootstrap {
@@ -45,14 +45,16 @@ public final class OhmegaBootstrap {
             Ohmega.lock();
 
             // Register command nodes
-            // Common
-            OhmegaCommandNodes.registerCommon(TypesCommand.ELEMENT_ROOT, TypesCommand::new);
-            // Server
-            OhmegaCommandNodes.registerServer(ClearCommand.ELEMENT_ROOT, ClearCommand::new);
-            OhmegaCommandNodes.registerServer(DebugCommandBase.ELEMENT_ROOT, DebugCommand::new);
-            OhmegaCommandNodes.registerServer(ItemCommandBase.ELEMENT_ROOT, ItemCommand::new);
-            OhmegaCommandNodes.registerServer(ItemsCommand.ELEMENT_ROOT, ItemsCommand::new);
-            OhmegaCommandNodes.registerServer(SlotsCommand.ELEMENT_ROOT, SlotsCommand::new);
+            OhmegaCommandNodes.of(Ohmega.MODID)
+                    // Common
+                    .common(TypesCommand.ELEMENT_ROOT, TypesCommand::define, true)
+                    // Server
+                    .server(ClearCommand.ELEMENT_ROOT, ClearCommand::define, true)
+                    .server(AbstractDebugCommand.ELEMENT_ROOT, DebugCommand::define, true)
+                    .server(AbstractItemCommand.ELEMENT_ROOT, ItemCommand::define, true)
+                    .server(ItemsCommand.ELEMENT_ROOT, ItemsCommand::define, true)
+                    .server(SlotsCommand.ELEMENT_ROOT, SlotsCommand::define, true)
+                    .buildAndRegister();
         } else {
             throw new IllegalStateException("Attempted to bootstrap " + OhmegaBootstrap.class + " multiple times");
         }

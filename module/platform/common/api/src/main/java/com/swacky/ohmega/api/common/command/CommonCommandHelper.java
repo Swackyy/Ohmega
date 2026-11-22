@@ -10,19 +10,10 @@ import net.minecraft.commands.SharedSuggestionProvider;
 
 /**
  * A helper class for <strong>common</strong> commands specifically, removing bulky generic specification on function calls and wrapping executors cleanly
+ * @param sourceFactory
  * @param <T> specified internally, type will depend on mod-loader
  */
-public final class CommandHelper<T extends SharedSuggestionProvider> {
-    private final ICommonCommandSource.Factory<T> sourceFactory;
-
-    /**
-     * Creates a helper instance, called internally
-     * @param sourceFactory a factory method to converting loader and logical side specific command sources to a unified {@link ICommonCommandSource}
-     */
-    public CommandHelper(ICommonCommandSource.Factory<T> sourceFactory) {
-        this.sourceFactory = sourceFactory;
-    }
-
+public record CommonCommandHelper<T extends SharedSuggestionProvider>(ICommonCommandSource.Factory<T> sourceFactory) {
     /**
      * Wraps a command invoker accepting a {@link CommandContext}{@code <?>} and an {@link ICommonCommandSource} to a {@link Command}
      * @param executor function reference to wrap

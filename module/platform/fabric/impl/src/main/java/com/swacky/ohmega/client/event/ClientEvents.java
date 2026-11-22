@@ -118,13 +118,13 @@ public final class ClientEvents {
             }
 
             @Override
-            public void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast) {
-                source.sendFeedback(messageSupplier.get());
+            public void sendFailure(@NonNull Component message) {
+                source.sendError(message);
             }
 
             @Override
-            public void sendFailure(@NonNull Component message) {
-                source.sendError(message);
+            public void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast) {
+                source.sendFeedback(messageSupplier.get());
             }
         });
     }

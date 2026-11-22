@@ -15,12 +15,13 @@ import com.swacky.ohmega.client.command.node.ExtensionsCommand;
 import com.swacky.ohmega.client.command.node.InfoCommand;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import com.swacky.ohmega.common.command.node.ClearCommand;
-import com.swacky.ohmega.common.command.node.DebugCommandBase;
 import com.swacky.ohmega.common.command.node.ItemCommand;
-import com.swacky.ohmega.common.command.node.ItemCommandBase;
 import com.swacky.ohmega.common.command.node.ItemsCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractHelpCommand;
+import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
 import com.swacky.ohmega.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
@@ -65,25 +66,34 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         builder.add(ClearCommand.ROOT_EXCEPTION_SINGLE, "No matching items were found in entity %s's accessory inventory");
         builder.add(ClearCommand.ROOT_FEEDBACK_MULTIPLE, "Removed %s item(s) from %s entities' accessory inventories");
         builder.add(ClearCommand.ROOT_FEEDBACK_SINGLE, "Removed %s item(s) from entity %s's accessory inventory");
+        helper.addServerHelpNode(ClearCommand.ELEMENT_ROOT, "Clears items from entities' accessory inventories");
         // Debug
-        builder.add(DebugCommandBase.DATA_FEEDBACK, "Entity %s has the following attached accessory data: %s");
-        builder.add(DebugCommandBase.DATA_FEEDBACK_INDEX, "Entity %s has the following attached accessory data in index %s: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK, "Entity %s has the following attached accessory data: %s");
+        builder.add(AbstractDebugCommand.DATA_FEEDBACK_INDEX, "Entity %s has the following attached accessory data in index %s: %s");
+        helper.addCommonHelpNode(AbstractDebugCommand.ELEMENT_ROOT, "Displays crucial information useful in debugging the mod");
         // Extensions
         builder.add(ExtensionsCommand.ROOT_FEEDBACK, "Ohmega recognises the following %s accessory extension(s): %s");
+        helper.addClientHelpNode(ExtensionsCommand.ELEMENT_ROOT, "Displays the accessory extension types that Ohmega is aware of");
+        // Help
+        helper.addClientHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Displays a summary on command nodes following '/ohmegac'");
+        helper.addServerHelpNode(AbstractHelpCommand.ELEMENT_ROOT, "Displays a summary on command nodes following '/ohmega'");
         // Info
         builder.add(InfoCommand.CROWDIN_FEEDBACK, "Consider translating Ohmega on Crowdin by clicking this message!");
         builder.add(InfoCommand.DISCORD_FEEDBACK, "If you need help with the API or want to send feedback, click this message to join Ohmega's Discord server");
         builder.add(InfoCommand.REPORT_FEEDBACK, "Thanks for using Ohmega, if you want to report a bug, click this message to open our issue tracker");
         builder.add(InfoCommand.WIKI_FEEDBACK, "Want to make a mod with Ohmega? Click this message to open the Ohmega wiki to learn how");
+        helper.addClientHelpNode(InfoCommand.ELEMENT_ROOT, "Displays information about the mod -- the Discord server invite, where to report issues, etc.");
         // Item
         builder.add(ItemCommand.ARGUMENT_INDEX_EXCEPTION, "Index %s is out of bounds! Must be below %s");
         builder.add(ItemCommand.GET_FEEDBACK, "Entity %s has %s in index %s of their accessory inventory");
         builder.add(ItemCommand.SET_FEEDBACK_MULTIPLE, "Set stack in index %s of %s entities' accessory inventories to %s %s");
         builder.add(ItemCommand.SET_FEEDBACK_SINGLE, "Set stack in index %s of entity %s's accessory inventory to %s %s");
-        builder.add(ItemCommandBase.TYPE_FEEDBACK, "Item '%s' has effective accessory type '%s'");
+        builder.add(AbstractItemCommand.TYPE_FEEDBACK, "Item '%s' has effective accessory type '%s'");
+        helper.addCommonHelpNode(AbstractItemCommand.ELEMENT_ROOT, "Allows for getting or setting items in entities' accessory inventories");
         // Items
         builder.add(ItemsCommand.ROOT_FEEDBACK, "Entity %s has the following items in their accessory inventory: %s");
         builder.add(ItemsCommand.ROOT_FEEDBACK_EMPTY, "Entity %s has no items in their accessory inventory");
+        helper.addServerHelpNode(ItemsCommand.ELEMENT_ROOT, "Displays items in an entity's accessory inventory");
         // Slots
         builder.add(SlotsCommand.ADD_FEEDBACK_MULTIPLE, "Added %s accessory slot(s) of type '%s' to %s entities' accessory inventories");
         builder.add(SlotsCommand.ADD_FEEDBACK_SINGLE, "Added %s accessory slot(s) of type '%s' to entity %s's accessory inventory");
@@ -113,9 +123,11 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.TRACKING_FEEDBACK_NONE, "Entity %s is not tracking any other accessory slots");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_MULTIPLE, "Untracked %s entities' accessory slots");
         builder.add(SlotsCommand.UNTRACK_FEEDBACK_SINGLE, "Untracked entity %s's accessory slots");
+        helper.addServerHelpNode(SlotsCommand.ELEMENT_ROOT, "Perform operations or query many things associated with entities' accessory slots");
         // Type
         builder.add(TypesCommand.LIST_FEEDBACK, "There are %s accessory type(s) recognised on this world: %s");
         builder.add(TypesCommand.QUERY_FEEDBACK, "Accessory type '%s' has the following properties: %s");
+        helper.addCommonHelpNode(TypesCommand.ELEMENT_ROOT, "Query information on the accessory types known to Ohmega");
 
         // Config
         internalHelper.addConfigTitle("Ohmega Config");

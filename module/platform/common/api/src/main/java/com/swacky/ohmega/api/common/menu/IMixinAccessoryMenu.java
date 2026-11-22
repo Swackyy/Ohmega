@@ -14,11 +14,11 @@ public interface IMixinAccessoryMenu extends IAccessoryMenu {
     @Override
     @Nullable
     default AccessoryMenuExtension getAccessoryExtension() {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
     default void setAccessoryExtension(@NonNull AccessoryMenuExtension extension) {
-        throw new IllegalStateException(Ohmega.MIXIN_UNIMPLEMENTED_EXCEPTION_MESSAGE);
+        throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 }

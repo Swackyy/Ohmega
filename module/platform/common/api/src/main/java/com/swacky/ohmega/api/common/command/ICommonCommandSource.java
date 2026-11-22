@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 /**
  * Loader and side agnostic command source to use in common commands' {@link CommandContext} parameters
  */
-public interface ICommonCommandSource {
+public interface ICommonCommandSource extends CommandFailureReference, CommandSuccessReference {
     /**
      * Retrieve the player who executed the command, or {@code null} if it was not executed by a player (server only)
      * @return the (nullable) {@link Player} caller
@@ -20,17 +20,17 @@ public interface ICommonCommandSource {
     @Nullable Player getPlayer();
 
     /**
+     * Sends a failure message to the command source
+     * @param message failure feedback message {@link Component}
+     */
+    void sendFailure(@NonNull Component message);
+
+    /**
      * Sends a success message to the command source
      * @param messageSupplier a supplier for the success feedback message {@link Component}
      * @param broadcast {@code true} if the execution should be logged to the server and its administrators, {@code false} otherwise
      */
     void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast);
-
-    /**
-     * Sends a failure message to the command source
-     * @param message failure feedback message {@link Component}
-     */
-    void sendFailure(@NonNull Component message);
 
     /**
      * Retrieve the player who executed the command, or {@code throw} if the caller was {@code null} (server only)
@@ -52,20 +52,6 @@ public interface ICommonCommandSource {
      */
     default void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier) {
         sendSuccess(messageSupplier, false);
-    }
-
-    /**
-     * Utility to capture a reference to {@link #sendSuccess(Supplier, boolean)} or equivalent
-     */
-    interface SuccessReference {
-        void send(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast);
-    }
-
-    /**
-     * Utility to capture a reference to {@link #sendFailure(Component)} or equivalent
-     */
-    interface FailureReference {
-        void send(@NonNull Component message);
     }
 
     interface Factory<T extends SharedSuggestionProvider> {

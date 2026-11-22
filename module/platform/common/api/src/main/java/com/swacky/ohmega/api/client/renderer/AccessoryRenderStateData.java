@@ -18,7 +18,7 @@ import java.util.ArrayList;
  *                passed to the {@link IAccessoryRenderer}s
  */
 public record AccessoryRenderStateData(ArrayList<AccessoryDataEntry> entries) {
-    private static final Service IMPL = OhmegaClient.loadService(Service.class);
+    private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
 
     public static void bootstrap() {}
 
