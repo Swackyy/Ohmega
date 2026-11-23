@@ -19,6 +19,6 @@ public class ItemClientCommand extends AbstractItemCommand {
     }
 
     private static int type(CommandContext<?> context, ICommonCommandSource source) {
-        return type(context, source);
+        return AbstractItemCommand.type(context, source);
     }
 }
