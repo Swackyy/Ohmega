@@ -56,11 +56,6 @@ public final class BooleanArgumentSerialiser<T extends ArgumentType<?>> implemen
         private final @NonNull BooleanArgumentSerialiser<T> serialiser;
         private final boolean flag;
 
-        /**
-         * Template constructor, used in {@link BooleanArgumentSerialiser} internally
-         * @param serialiser parent {@link BooleanArgumentSerialiser} instance
-         * @param flag {@code boolean} flag data state
-         */
         private Template(@NonNull BooleanArgumentSerialiser<T> serialiser, boolean flag) {
             this.serialiser = serialiser;
             this.flag = flag;

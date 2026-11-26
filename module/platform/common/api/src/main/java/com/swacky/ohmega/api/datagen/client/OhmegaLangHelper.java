@@ -10,7 +10,7 @@ import java.util.function.BiConsumer;
 
 /**
  * Use this to easily add translations for your own accessory types in data generation.
- * <i>Abstracts away the magic strings for you and maintains them</i>
+ * <i>Abstracts away and maintains the validity of the magic strings for you</i>
  */
 public final class OhmegaLangHelper {
     private final @NonNull BiConsumer<String, String> adder;
@@ -45,12 +45,6 @@ public final class OhmegaLangHelper {
         addServerHelpNode(nodeKey, translation);
     }
 
-    /**
-     * Internal function to be used for adding help node translations
-     * @param feedbackKey prefix key to use for the command feedback translation
-     * @param nodeKey the key for the command node
-     * @param translation the translation for the command feedback to be sent when using {@code /ohmega(c) help <nodeKey>}
-     */
     private void addHelpNode(@NonNull String feedbackKey, @NonNull String nodeKey, @NonNull String translation) {
         adder.accept(feedbackKey + '.' + namespace + '.' + nodeKey, translation);
     }

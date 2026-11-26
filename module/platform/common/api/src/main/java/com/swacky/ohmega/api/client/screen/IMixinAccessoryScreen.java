@@ -29,7 +29,7 @@ public interface IMixinAccessoryScreen extends IAccessoryScreen {
     }
 
     @Override
-    default @NonNull LazyPosition getAccessoryExtensionToggleButtonPosition(ButtonStyle style) {
+    default @Nullable LazyPosition getAccessoryExtensionToggleButtonPosition(@NonNull ButtonStyle style) {
         throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 }

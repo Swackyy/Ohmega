@@ -27,18 +27,8 @@ public enum AccessoryContext implements StringRepresentable {
 
     private static final AccessoryContext[] VALUES = values();
 
-    /**
-     * Simple {@link Codec} to serialise an instance of this enum to persistent data
-     * @apiNote For persistent data storage, a {@link String} is used to represent the stored value,
-     * as to avoid creating undefined behaviour on changing API version
-     */
-    public static final @NonNull Codec<AccessoryContext> CODEC = StringRepresentable.fromEnum(AccessoryContext::values);
+    public static final @NonNull Codec<AccessoryContext> CODEC = StringRepresentable.fromEnum(() -> VALUES);
 
-    /**
-     * Simple {@link StreamCodec} to send an instance of this enum over a network
-     * @apiNote For immediate data storage, an {@code int} representation is used (see {@link Enum#ordinal()} to represent the stored value,
-     * as it is safe to assume that ordinals will match across client and server as a mismatched major version will already be inherently incompatible
-     */
     public static final @NonNull StreamCodec<ByteBuf, AccessoryContext> STREAM_CODEC = ByteBufCodecs.idMapper(
             ordinal -> VALUES[ordinal],
             AccessoryContext::ordinal);
@@ -51,8 +41,6 @@ public enum AccessoryContext implements StringRepresentable {
         this.mutateSafe = mutateSafe;
     }
 
-
-
     /**
      * Whether modification of changes with this context is safe
      * @return {@code true} if modifying changes with this context is probably safe, {@code false} otherwise
@@ -62,7 +50,7 @@ public enum AccessoryContext implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return name;
     }
 }

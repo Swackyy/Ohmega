@@ -1,6 +1,6 @@
 package com.swacky.ohmega.mixin;
 
-import com.swacky.ohmega.api.network.S2C.SyncTypesPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
 import net.minecraft.network.Connection;
 import net.minecraft.network.TickablePacketListener;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;

@@ -6,11 +6,20 @@ import com.swacky.ohmega.api.client.renderer.AccessoryRenderContext;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
-public class OhmegaClientHooks {
+/**
+ * Client event postings, mostly used internally, however you may find invoking them yourself useful in certain scenarios
+ * @apiNote Currently the event postings are not documented, but this may change in the future.
+ * The names should, however, be informative enough to use them
+ */
+public final class OhmegaClientHooks {
     private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
 
+    private OhmegaClientHooks() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
     public static void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
@@ -33,11 +42,11 @@ public class OhmegaClientHooks {
         return IMPL.renderAccessoryLayer(state, stack);
     }
 
-    public static void renderAccessoryPost(AccessoryRenderContext<?, ?> context) {
+    public static void renderAccessoryPost(AccessoryRenderContext context) {
         IMPL.renderAccessoryPost(context);
     }
 
-    public static boolean renderAccessoryPre(AccessoryRenderContext<?, ?> context) {
+    public static boolean renderAccessoryPre(AccessoryRenderContext context) {
         return IMPL.renderAccessoryPre(context);
     }
 
@@ -52,8 +61,8 @@ public class OhmegaClientHooks {
 
         boolean renderAccessoryLayer(@NonNull LivingEntityRenderState state, PoseStack stack);
 
-        void renderAccessoryPost(@NonNull AccessoryRenderContext<?, ?> context);
+        void renderAccessoryPost(@NonNull AccessoryRenderContext context);
 
-        boolean renderAccessoryPre(@NonNull AccessoryRenderContext<?, ?> context);
+        boolean renderAccessoryPre(@NonNull AccessoryRenderContext context);
     }
 }

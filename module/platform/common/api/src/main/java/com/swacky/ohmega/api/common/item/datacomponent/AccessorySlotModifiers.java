@@ -39,10 +39,22 @@ public final class AccessorySlotModifiers {
         this.passiveModifiers = passiveModifiers;
     }
 
+    /**
+     * Retrieve the active slot modifiers which will only be applied when the accessory item within a slot of the accessory type associated
+     * with this slot modifier instance is active
+     * @return the accessory active modifiers to apply when the item held within a slot of the accessory type associated
+     * with this slot modifier instance is active
+     * @apiNote See {@link OhmegaDataComponents#isActive(ItemStack)}
+     */
     public @NonNull ItemAttributeModifiers getActive() {
         return activeModifiers;
     }
 
+    /**
+     * Retrieve the passive slot modifiers which will only be applied when an accessory item is held within a slot of the accessory type associated
+     * with this slot modifier instance
+     * @return the accessory active modifiers to apply when an item is held within a slot of the accessory type associated with this slot modifier instance
+     */
     public @NonNull ItemAttributeModifiers getPassive() {
         return passiveModifiers;
     }
@@ -96,8 +108,8 @@ public final class AccessorySlotModifiers {
         }
 
         /**
-         * Called internally
-         * @return the built {@link AccessorySlotModifiers}
+         * Locks the builder and constructs it into a completed {@link AccessorySlotModifiers} instance
+         * @return the built {@link AccessorySlotModifiers} instance
          */
         public @NonNull AccessorySlotModifiers build() {
             return new AccessorySlotModifiers(activeModifiers.build(), passiveModifiers.build());

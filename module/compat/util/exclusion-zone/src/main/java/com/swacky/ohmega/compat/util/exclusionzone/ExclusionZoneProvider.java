@@ -3,13 +3,17 @@ package com.swacky.ohmega.compat.util.exclusionzone;
 import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
+import com.swacky.ohmega.api.client.screen.AccessoryScreens;
 import com.swacky.ohmega.api.client.screen.IAccessoryScreen;
 import com.swacky.ohmega.api.client.screen.LazyPosition;
+import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.effect.MobEffectInstance;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -56,13 +60,22 @@ public final class ExclusionZoneProvider {
                 ButtonStyle buttonStyle = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObject();
 
                 if (buttonStyle != null && buttonStyle != ButtonStyle.HIDDEN) {
-                    LazyPosition buttonPosition = accessoryScreen.getAccessoryExtensionToggleButtonPosition(buttonStyle);
+                    Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
+                            accessoryScreen, buttonStyle);
+                    buttonStyle = pair.first();
 
-                    rects.add(new Rect2i(
-                            screen.leftPos + buttonPosition.x().get(),
-                            screen.topPos + buttonPosition.y().get(),
-                            buttonStyle.width,
-                            buttonStyle.height));
+                    if (buttonStyle != ButtonStyle.HIDDEN) {
+                        LazyPosition buttonPosition = pair.second();
+
+                        if (buttonPosition != null) {
+
+                            rects.add(new Rect2i(
+                                    screen.leftPos + buttonPosition.x().get(),
+                                    screen.topPos + buttonPosition.y().get(),
+                                    buttonStyle.width,
+                                    buttonStyle.height));
+                        }
+                    }
                 }
 
                 LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();

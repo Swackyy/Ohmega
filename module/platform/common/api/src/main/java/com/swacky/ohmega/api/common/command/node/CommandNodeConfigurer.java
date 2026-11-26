@@ -14,11 +14,15 @@ import org.jspecify.annotations.NonNull;
  * Use {@link OhmegaCommandNodes} and {@link OhmegaClientCommandNodes} to register your command nodes
  */
 public final class CommandNodeConfigurer {
+    private CommandNodeConfigurer() {}
+
+    @FunctionalInterface
     public interface Common {
         <T extends SharedSuggestionProvider> void define(
                 @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> builder, @NonNull CommonCommandHelper<T> helper);
     }
 
+    @FunctionalInterface
     public interface Server {
         void define(@NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> builder);
     }

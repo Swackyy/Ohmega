@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 /**
  * Utility to capture a reference to a command source's {@code sendSuccess}
  */
+@FunctionalInterface
 public interface CommandSuccessReference {
     void sendSuccess(@NonNull Supplier<@NonNull Component> messageSupplier, boolean broadcast);
 }

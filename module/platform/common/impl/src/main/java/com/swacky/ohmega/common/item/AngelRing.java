@@ -1,6 +1,6 @@
 package com.swacky.ohmega.common.item;
 
-import com.swacky.ohmega.api.client.item.AccessoryHelper;
+import com.swacky.ohmega.api.client.util.OhmegaClientUtil;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.init.OhmegaDataComponents;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
@@ -34,7 +34,7 @@ public class AngelRing extends Item implements IAccessory {
     @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext context, @NonNull TooltipDisplay tooltipDisplay, Consumer<Component> tooltip, @NonNull TooltipFlag flag) {
-        tooltip.accept(AccessoryHelper.getBindTooltip(stack));
+        tooltip.accept(OhmegaClientUtil.getBindTooltip(stack));
     }
 
     // Activates the accessory upon equipping

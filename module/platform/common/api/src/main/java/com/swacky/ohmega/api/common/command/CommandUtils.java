@@ -22,6 +22,8 @@ public final class CommandUtils {
     public static final @NonNull SimpleCommandExceptionType EXCEPTION_NO_LIVING = new SimpleCommandExceptionType(
             Component.translatable(EXCEPTION_ARGUMENT_LIVING));
 
+    private CommandUtils() {}
+
     /**
      * Casts a {@link Entity} to a {@link LivingEntity} if possible, and throws an exception otherwise
      * @param target conversion target

@@ -1,14 +1,20 @@
 package com.swacky.ohmega.api.client.renderer;
 
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import org.jspecify.annotations.NonNull;
 
 /**
- * The base class for rendering accessories on entities, you shouldn't be using this directly, instead you'll want to use either:
- * <ul>
- *     <li>{@link IHumanoidAccessoryRenderer} for humanoid entities</li>
- *     <li>{@link ILivingAccessoryRenderer} for other generic living entities</li>
- * </ul>
+ * The accessory rendering interface, for rendering accessories on entities
  */
-public interface IAccessoryRenderer<T extends AccessoryRenderContext<?, ?>> {
-    void submit(@NonNull T context);
+public interface IAccessoryRenderer {
+    /**
+     * Submit an accessory for rendering
+     * @param context {@link AccessoryRenderContext} containing contextual fields and helper methods to use in your rendering
+     */
+    void submit(@NonNull AccessoryRenderContext context);
+
+    @FunctionalInterface
+    interface Factory {
+        @NonNull IAccessoryRenderer construct(EntityRendererProvider.@NonNull Context context);
+    }
 }

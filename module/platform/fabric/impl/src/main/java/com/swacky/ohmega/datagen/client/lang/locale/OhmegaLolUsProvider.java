@@ -3,9 +3,9 @@ package com.swacky.ohmega.datagen.client.lang.locale;
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
-import com.swacky.ohmega.api.client.screen.widget.FlipEntityButton;
-import com.swacky.ohmega.api.client.screen.widget.ToggleExtensionButton;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
+import com.swacky.ohmega.client.screen.widget.FlipEntityButton;
+import com.swacky.ohmega.client.screen.widget.ToggleExtensionButton;
 import com.swacky.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.command.CommandUtils;
@@ -23,7 +23,7 @@ import com.swacky.ohmega.common.command.node.TypesCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractHelpCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -401,18 +401,18 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
 
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
-        internalHelper.add(OhmegaBinds.CATEGORY_MAIN, "Ohmegawd");
-        internalHelper.add(OhmegaBinds.CATEGORY_ACCESSORY_TYPES, "Ohmegawd - Kit-cat flavrz");
-        internalHelper.add(OhmegaBinds.EDIT_MAGNETICS, "Kit-cat Box Pokinz Fridj");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_DOWN, "Kit-cat Box Pokinz Nudge Less Dis Way");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_LEFT, "Kit-cat Box Pokinz Nudge Less Dat Way");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_RIGHT, "Kit-cat Box Pokinz Nudge More Dat Way");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_UP, "Kit-cat Box Pokinz Nudge More Dis Way");
-        internalHelper.add(OhmegaBinds.EDIT_REDO, "Kit-cat Box Pokinz Repoke");
-        internalHelper.add(OhmegaBinds.EDIT_SHOW_LINES, "Kit-cat Box Pokinz Show Stringz");
-        internalHelper.add(OhmegaBinds.EDIT_UNDO, "Kit-cat Box Pokinz Unpoke");
-        internalHelper.add(OhmegaBinds.OPEN_ACCESSORY_INVENTORY, "Yiss/Naw Kit-cat Box");
-        internalHelper.add(OhmegaBinds.OPEN_EDIT_UI, "Yiss/Naw Kit-cat Box Pokinz");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmegawd");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmegawd - Kit-cat flavrz");
+        internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Kit-cat Box Pokinz Fridj");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Kit-cat Box Pokinz Nudge Less Dis Way");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Kit-cat Box Pokinz Nudge Less Dat Way");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_RIGHT, "Kit-cat Box Pokinz Nudge More Dat Way");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_UP, "Kit-cat Box Pokinz Nudge More Dis Way");
+        internalHelper.add(OhmegaKeyMappings.EDIT_REDO, "Kit-cat Box Pokinz Repoke");
+        internalHelper.add(OhmegaKeyMappings.EDIT_SHOW_LINES, "Kit-cat Box Pokinz Show Stringz");
+        internalHelper.add(OhmegaKeyMappings.EDIT_UNDO, "Kit-cat Box Pokinz Unpoke");
+        internalHelper.add(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY, "Yiss/Naw Kit-cat Box");
+        internalHelper.add(OhmegaKeyMappings.OPEN_EDIT_UI, "Yiss/Naw Kit-cat Box Pokinz");
 
         // Toast
         internalHelper.addToast(KEY_TOAST_TRANSLATION_TITLE, "Ohmegawd tranzlatingz");

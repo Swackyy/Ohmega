@@ -6,7 +6,7 @@ import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
 import com.swacky.ohmega.api.common.item.SoundData;
 import com.swacky.ohmega.api.common.menu.IAccessoryMenu;
-import com.swacky.ohmega.api.util.LoaderService;
+import com.swacky.ohmega.api.common.util.LoaderService;
 import it.unimi.dsi.fastutil.booleans.BooleanBooleanPair;
 import it.unimi.dsi.fastutil.booleans.BooleanObjectPair;
 import net.minecraft.resources.Identifier;
@@ -15,13 +15,22 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
 
+/**
+ * Common event postings, mostly used internally, however you may find invoking them yourself useful in certain scenarios
+ * @apiNote Currently the event postings are not documented, but this may change in the future.
+ * The names should, however, be informative enough to use them
+ */
 public final class OhmegaHooks {
     private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
+    private OhmegaHooks() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
     public static void accessoryBind() {

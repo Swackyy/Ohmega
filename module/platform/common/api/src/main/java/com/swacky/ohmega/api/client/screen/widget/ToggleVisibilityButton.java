@@ -1,11 +1,11 @@
 package com.swacky.ohmega.api.client.screen.widget;
 
-import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.screen.LazyPosition;
+import com.swacky.ohmega.api.client.util.OhmegaClientUtil;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
-import com.swacky.ohmega.api.util.struct.IntLazySavedValue;
+import com.swacky.ohmega.api.common.util.struct.IntLazySavedValue;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
@@ -18,7 +18,7 @@ import org.jspecify.annotations.NonNull;
  */
 public final class ToggleVisibilityButton extends ExtensionRelativeButton {
     private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/toggle_visibility_button.png");
-    public static final String TRANSLATION_KEY = OhmegaClient.widgetTranslationKey("toggle_visibility");
+    public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("toggle_visibility");
 
     private final Player player;
     private final AccessoryData data;

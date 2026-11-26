@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("unused")
-public class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
+public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
     public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
         NeoForge.EVENT_BUS.post(new AccessoryExtensionExtractEvent.Post(gui, extension));
@@ -41,12 +41,12 @@ public class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     }
 
     @Override
-    public void renderAccessoryPost(@NonNull AccessoryRenderContext<?, ?> context) {
+    public void renderAccessoryPost(@NonNull AccessoryRenderContext context) {
         NeoForge.EVENT_BUS.post(new AccessoryRenderEvent.Post(context));
     }
 
     @Override
-    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext<?, ?> context) {
+    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext context) {
         return NeoForge.EVENT_BUS.post(new AccessoryRenderEvent.Pre(context)).isCanceled();
     }
 }

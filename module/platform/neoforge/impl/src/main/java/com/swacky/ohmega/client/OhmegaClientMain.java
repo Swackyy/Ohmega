@@ -1,7 +1,7 @@
 package com.swacky.ohmega.client;
 
 import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.api.util.LogicalSide;
+import com.swacky.ohmega.api.common.util.LogicalSide;
 import com.swacky.ohmega.client.config.OhmegaClientConfigImpl;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import net.neoforged.fml.ModContainer;

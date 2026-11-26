@@ -1,6 +1,6 @@
 package com.swacky.ohmega.mixin.client;
 
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
+import com.swacky.ohmega.client.event.ClientCallbacks;
 import com.swacky.ohmega.client.renderer.AccessoryRenderStateDataImpl;
 import com.swacky.ohmega.client.renderer.duck.LivingEntityRenderStateExtension;
 import net.minecraft.client.model.EntityModel;

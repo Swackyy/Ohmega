@@ -1,0 +1,147 @@
+package com.swacky.ohmega.client.network;
+
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
+import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
+import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
+import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
+import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
+import com.swacky.ohmega.api.common.item.Accessories;
+import com.swacky.ohmega.api.common.item.Accessory;
+import com.swacky.ohmega.api.common.item.AccessoryContext;
+import com.swacky.ohmega.api.common.menu.AccessoryMenuExtension;
+import com.swacky.ohmega.api.common.menu.AccessoryMenus;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import io.netty.buffer.Unpooled;
+import it.unimi.dsi.fastutil.ints.IntArrays;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
+
+public final class OhmegaClientPacketHandlers {
+    public static void handleSyncData(SyncDataPacket packet) {
+        Minecraft mc = Minecraft.getInstance();
+        ClientLevel level = mc.level;
+
+        if (level != null && level.getEntity(packet.entityId()) instanceof LivingEntity entity) {
+            AccessoryData data = packet.data();
+
+            OhmegaDataAttachments.setData(entity, data);
+
+            if (entity instanceof LocalPlayer player) {
+                InventoryMenu menu = player.inventoryMenu;
+                AccessoryMenuExtension extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtension();
+
+                if (extension != null) {
+                    extension.setSlots(AccessoryMenus.createSlots(menu, player, extension::createSlot, menu::addSlot));
+                }
+
+                OhmegaKeyMappings.reloadRegisteredKeybinds(mc.options::load);
+            }
+        }
+    }
+
+    public static void handleSyncHidden(SyncHiddenPacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+
+        if (level != null) {
+            int[] indexes = packet.indexes();
+
+            if (indexes.length == 0) {
+                return;
+            }
+
+            if (level.getEntity(packet.entityId()) instanceof LivingEntity entity) {
+                int size = indexes.length;
+                AccessoryData data = OhmegaDataAttachments.getData(entity);
+
+                for (int i = 0; i < size; i++) {
+                    int index = indexes[i];
+
+                    if (index < data.size()) {
+                        data.getEntry(index).setHidden(packet.values()[i]);
+                    }
+                }
+            }
+        }
+    }
+
+    public static void handleSyncKeybindUse(SyncKeybindUsePacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+
+        if (level != null && level.getEntity(packet.entityId()) instanceof AbstractClientPlayer player) {
+            ItemStack stack = OhmegaDataAttachments.getData(player).getEntry(packet.index()).getStack();
+            Accessory accessory = Accessories.get(stack.getItem());
+
+            if (accessory != null) {
+                accessory.onKeybindUse(player, stack);
+            }
+        }
+    }
+
+    public static void handleSyncSlots(SyncSlotsPacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+
+        if (level != null && level.getEntity(packet.entityId()) instanceof LivingEntity entity) {
+            AccessoryData data = OhmegaDataAttachments.getData(entity);
+            AccessoryContext context = packet.context();
+
+            switch (packet.action()) {
+                case CLEAR -> data.clearSlots(entity, null, packet.data()[0], context);
+                case CLEAR_ALL -> data.clearSlots(entity, null, -1, context);
+                case DEFAULT -> data.defaultSlots(entity, context);
+                case INHERIT -> {
+                    int[] packetData = packet.data();
+
+                    if (level.getEntity(packetData[0]) instanceof LivingEntity other) {
+                        data.inheritSlots(entity, other, packetData[1], packetData[2], context);
+                    }
+                }
+                case INSERT -> {
+                    int[] packetData = packet.data();
+
+                    data.insertSlots(entity, packetData[0], packet.accessoryType().orElseThrow(), packetData[1], context);
+                }
+                case REMOVE -> data.removeSlots(entity, IntArrays.reverse(packet.data()), context);
+                case SET -> {
+                    int[] packetData = packet.data();
+
+                    data.setSlots(entity, packetData[0], packet.accessoryType().orElseThrow(), packetData[1], context);
+                }
+            }
+        }
+    }
+
+    public static void handleSyncStacks(SyncStacksPacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+
+        if (level != null) {
+            int[] indexes = packet.indexes();
+
+            if (indexes.length == 0) {
+                return;
+            }
+
+            if (level.getEntity(packet.entityId()) instanceof LivingEntity entity) {
+                OhmegaDataAttachments.getData(entity).setStacks(entity, packet.indexes(), packet.stacks(), AccessoryContext.SYNC, packet.forceOnEquip());
+            }
+        }
+    }
+
+    public static void handleSyncTypes(SyncTypesPacket packet, RegistryAccess lookup) {
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), lookup);
+
+        buf.writeBytes(packet.data());
+        AccessoryTypeManager.apply(AccessoryType.LIST_INITIALISER_STREAM_CODEC.decode(buf));
+    }
+}

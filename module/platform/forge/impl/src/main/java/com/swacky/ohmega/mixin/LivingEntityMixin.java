@@ -1,6 +1,6 @@
 package com.swacky.ohmega.mixin;
 
-import com.swacky.ohmega.api.common.event.CommonCallbacks;
+import com.swacky.ohmega.common.event.CommonCallbacks;
 import com.swacky.ohmega.common.init.OhmegaDataAttachmentsImpl;
 import net.minecraft.world.entity.Attackable;
 import net.minecraft.world.entity.Entity;

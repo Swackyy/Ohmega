@@ -17,7 +17,9 @@ import java.util.Set;
  * A unified registration and data holder for accessory extension menus and screens, and some common related methods
  */
 public final class AccessoryExtensions {
-    private static final @NonNull Map<Identifier, Pair<AccessoryMenuExtension.Factory, AccessoryScreenExtension.Factory>> EXTENSIONS = new HashMap<>();
+    private static final @NonNull Map<@NonNull Identifier, @NonNull Pair<AccessoryMenuExtension.@NonNull Factory, AccessoryScreenExtension.@NonNull Factory>> EXTENSIONS = new HashMap<>();
+
+    private AccessoryExtensions() {}
 
     /**
      * Use this to register an extension type, this will then be an available option to choose from in the client config,
@@ -26,7 +28,8 @@ public final class AccessoryExtensions {
      * @param menuFactory factory for the menu extension, will be constructed later
      * @param screenFactory factory for the screen extension, will be constructed later
      */
-    public static void registerExtension(@NonNull Identifier id, AccessoryMenuExtension.@NonNull Factory menuFactory, AccessoryScreenExtension.@NonNull Factory screenFactory) {
+    public static void registerExtension(
+            @NonNull Identifier id, AccessoryMenuExtension.@NonNull Factory menuFactory, AccessoryScreenExtension.@NonNull Factory screenFactory) {
         if (!EXTENSIONS.containsKey(id)) {
             EXTENSIONS.put(id, Pair.of(menuFactory, screenFactory));
         }
@@ -36,7 +39,7 @@ public final class AccessoryExtensions {
      * Get a set of known extensions through their {@link Identifier} keys
      * @return the extensions map keyset
      */
-    public static @NonNull Set<Identifier> getExtensionKeys() {
+    public static @NonNull Set<@NonNull Identifier> getExtensionKeys() {
         return EXTENSIONS.keySet();
     }
 

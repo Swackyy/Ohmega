@@ -4,11 +4,12 @@ import com.swacky.ohmega.api.common.Ohmega;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.ServiceLoader;
 
 /**
- * Contains some client-specific common code used throughout the mod that isn't enough to deserve a single dedicated class, so it instead got lumped in here
+ * Contains some common, client-specific functions and fields used throughout the mod
  */
 public final class OhmegaClient {
     public static final Logger LOGGER = LogManager.getLogger();
@@ -21,6 +22,9 @@ public final class OhmegaClient {
     private static int servicesCount = 0;
     private static boolean locked = false;
 
+    private OhmegaClient() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {
         if (!bootstrapped) {
             bootstrapped = true;
@@ -29,6 +33,7 @@ public final class OhmegaClient {
         }
     }
 
+    @ApiStatus.Internal
     public static void lock() {
         locked = true;
 
@@ -39,6 +44,7 @@ public final class OhmegaClient {
         }
     }
 
+    @ApiStatus.Internal
     public static <T> T loadService(Class<T> clazz) {
         String serviceName = clazz.getName();
 
@@ -60,9 +66,5 @@ public final class OhmegaClient {
         } else {
             throw new IllegalStateException("Cannot load service '" + serviceName + "' after " + OhmegaClient.class + " has been locked");
         }
-    }
-
-    public static String widgetTranslationKey(String key) {
-        return "widget." + Ohmega.MODID + '.' + key;
     }
 }

@@ -62,25 +62,25 @@ public final class OhmegaFiguraClientEvents {
         return false;
     }
 
-    private static void onAccessoryRenderPost(AccessoryRenderContext<?, ?> context) {
-        Avatar avatar = AvatarManager.getAvatar(context.state);
+    private static void onAccessoryRenderPost(AccessoryRenderContext context) {
+        Avatar avatar = AvatarManager.getAvatar(context.state());
 
         if (avatar != null) {
             avatar.run(
                    OhmegaFiguraClientEventsAPI.ACCESSORY_RENDER_POST,
                    ACCESSORY_RENDER_INST.post(),
-                   ItemStackAPI.verify(context.stack));
+                   ItemStackAPI.verify(context.stack()));
         }
     }
 
-    private static boolean onAccessoryRenderPre(AccessoryRenderContext<?, ?> context) {
-        Avatar avatar = AvatarManager.getAvatar(context.state);
+    private static boolean onAccessoryRenderPre(AccessoryRenderContext context) {
+        Avatar avatar = AvatarManager.getAvatar(context.state());
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_RENDER_PRE,
                     ACCESSORY_RENDER_INST,
-                    ItemStackAPI.verify(context.stack)));
+                    ItemStackAPI.verify(context.stack())));
         }
 
         return false;

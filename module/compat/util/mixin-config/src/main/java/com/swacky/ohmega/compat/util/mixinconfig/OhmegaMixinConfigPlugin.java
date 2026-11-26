@@ -1,6 +1,6 @@
 package com.swacky.ohmega.compat.util.mixinconfig;
 
-import com.swacky.ohmega.api.util.OhmegaPlatform;
+import com.swacky.ohmega.api.common.util.OhmegaPlatform;
 import org.jspecify.annotations.NonNull;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -8,8 +8,6 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 import java.util.List;
 import java.util.Set;
-
-// todo: implement some platform util thing (serviced) that allows checking if a mod is loaded bc this be very broken
 
 /**
  * Implements default method bodies to reduce clutter and adds

@@ -52,10 +52,6 @@ public final class AccessoryTypeArgument implements ArgumentType<AccessoryType> 
 
     private final boolean referenceableOnly;
 
-    /**
-     * Internal constructor, use {@link #any()} and {@link #referenceable()}
-     * @param referenceableOnly controls whether we should allow parsing and validation for types marked with {@link AccessoryType#allowReference()}
-     */
     private AccessoryTypeArgument(boolean referenceableOnly) {
         this.referenceableOnly = referenceableOnly;
     }
@@ -77,7 +73,7 @@ public final class AccessoryTypeArgument implements ArgumentType<AccessoryType> 
     }
 
     /**
-     * Retrieves the {@link AccessoryType} from the command via named lookup
+     * Retrieve the {@link AccessoryType} from the command via named lookup
      * @param context provided with {@link ArgumentBuilder#executes(Command)}
      * @param name key for the type in the command
      * @return the type present in the command, {@link NonNull} as it will simply throw if an instance with the given {@code name} is not found

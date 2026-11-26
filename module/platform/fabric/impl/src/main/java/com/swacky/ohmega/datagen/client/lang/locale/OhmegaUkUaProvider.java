@@ -3,9 +3,9 @@ package com.swacky.ohmega.datagen.client.lang.locale;
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
-import com.swacky.ohmega.api.client.screen.widget.FlipEntityButton;
-import com.swacky.ohmega.api.client.screen.widget.ToggleExtensionButton;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
+import com.swacky.ohmega.client.screen.widget.FlipEntityButton;
+import com.swacky.ohmega.client.screen.widget.ToggleExtensionButton;
 import com.swacky.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.command.CommandUtils;
@@ -21,7 +21,7 @@ import com.swacky.ohmega.common.command.node.ItemsCommand;
 import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -441,18 +441,18 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
 
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
-        internalHelper.add(OhmegaBinds.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaBinds.CATEGORY_ACCESSORY_TYPES, "Ohmega — Типи аксесуарів");
-        internalHelper.add(OhmegaBinds.EDIT_MAGNETICS, "Редагувати інтерфейс Magnetics");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_DOWN, "Змістити вниз");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_LEFT, "Змістити вліво");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_RIGHT, "Змістити вправо");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_UP, "Змістити вгору");
-        internalHelper.add(OhmegaBinds.EDIT_REDO, "Повторити");
-        internalHelper.add(OhmegaBinds.EDIT_SHOW_LINES, "Показати лінії відстані");
-        internalHelper.add(OhmegaBinds.EDIT_UNDO, "Скасувати");
-        internalHelper.add(OhmegaBinds.OPEN_ACCESSORY_INVENTORY, "Відкрити інвентар аксесуарів");
-        internalHelper.add(OhmegaBinds.OPEN_EDIT_UI, "Відкрити інтерфейс розширення");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmega — Типи аксесуарів");
+        internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Редагувати інтерфейс Magnetics");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Змістити вниз");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Змістити вліво");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_RIGHT, "Змістити вправо");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_UP, "Змістити вгору");
+        internalHelper.add(OhmegaKeyMappings.EDIT_REDO, "Повторити");
+        internalHelper.add(OhmegaKeyMappings.EDIT_SHOW_LINES, "Показати лінії відстані");
+        internalHelper.add(OhmegaKeyMappings.EDIT_UNDO, "Скасувати");
+        internalHelper.add(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY, "Відкрити інвентар аксесуарів");
+        internalHelper.add(OhmegaKeyMappings.OPEN_EDIT_UI, "Відкрити інтерфейс розширення");
 
         // Toast
         internalHelper.addToast(KEY_TOAST_TRANSLATION_TITLE, "Перекладіть Ohmega");

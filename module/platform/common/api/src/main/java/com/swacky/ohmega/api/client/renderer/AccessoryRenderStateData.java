@@ -3,10 +3,11 @@ package com.swacky.ohmega.api.client.renderer;
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryDataEntry;
-import com.swacky.ohmega.api.util.LoaderService;
+import com.swacky.ohmega.api.common.util.LoaderService;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 public record AccessoryRenderStateData(ArrayList<AccessoryDataEntry> entries) {
     private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
 
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
     /**

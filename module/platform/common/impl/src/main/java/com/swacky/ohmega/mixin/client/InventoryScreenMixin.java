@@ -59,7 +59,7 @@ abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMe
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @NonNull LazyPosition getAccessoryExtensionToggleButtonPosition(ButtonStyle style) {
+    public @Nullable LazyPosition getAccessoryExtensionToggleButtonPosition(@NonNull ButtonStyle style) {
         OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
 
         return switch (style) {
@@ -67,7 +67,7 @@ abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMe
             case LEGACY -> new LazyPosition(data.survivalToggleExtensionButtonLegacyX(), data.survivalToggleExtensionButtonLegacyY());
             case TAG_LEFT -> new LazyPosition(data.survivalToggleExtensionButtonTagLeftX(), data.survivalToggleExtensionButtonTagLeftY());
             case TAG_RIGHT -> new LazyPosition(data.survivalToggleExtensionButtonTagRightX(), data.survivalToggleExtensionButtonTagRightY());
-            default -> throw new IllegalStateException("Unexpected value: " + style);
+            default -> null;
         };
     }
 

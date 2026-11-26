@@ -4,7 +4,8 @@ import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.command.OhmegaClientCommandNodes;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.event.OhmegaClientHooks;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
+import com.swacky.ohmega.api.client.network.OhmegaClientNetworking;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderStateData;
 import com.swacky.ohmega.api.client.ui.AccessoryExtensions;
 import com.swacky.ohmega.api.common.Ohmega;
@@ -30,10 +31,11 @@ public final class OhmegaClientBootstrap {
 
             // Bootstrap services
             AccessoryRenderStateData.bootstrap();
-            OhmegaBinds.bootstrap();
             OhmegaClientCommandNodes.bootstrap();
             OhmegaClientConfig.bootstrap();
             OhmegaClientHooks.bootstrap();
+            OhmegaClientNetworking.bootstrap();
+            OhmegaKeyMappings.bootstrap();
 
             // Lock service loading
             OhmegaClient.lock();

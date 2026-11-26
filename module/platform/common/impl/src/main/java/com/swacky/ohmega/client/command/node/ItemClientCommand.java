@@ -9,7 +9,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.item.ItemArgument;
 
-public class ItemClientCommand extends AbstractItemCommand {
+public final class ItemClientCommand extends AbstractItemCommand {
     public static <T extends SharedSuggestionProvider> void define(
             CommandBuildContext context, LiteralArgumentBuilder<T> builder, CommonCommandHelper<T> helper) {
         builder

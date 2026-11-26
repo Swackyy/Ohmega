@@ -2,6 +2,7 @@ package com.swacky.ohmega.api.client.renderer;
 
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -12,6 +13,7 @@ public final class SubmitNodeCollectorWrapper {
     private final @NonNull SubmitNodeCollector collector;
     private int order = 1; // Begin at 1 instead of 0 to avoid vanilla rendering
 
+    @ApiStatus.Internal
     public SubmitNodeCollectorWrapper(@NonNull SubmitNodeCollector collector) {
         this.collector = collector;
     }

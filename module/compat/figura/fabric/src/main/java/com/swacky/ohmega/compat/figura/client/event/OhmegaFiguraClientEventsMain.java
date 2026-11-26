@@ -9,7 +9,7 @@ import org.figuramc.figura.lua.api.event.LuaEvent;
 import java.util.Collection;
 
 @LuaWhitelist
-public class OhmegaFiguraClientEventsMain implements FiguraEvent {
+public final class OhmegaFiguraClientEventsMain implements FiguraEvent {
     @Override
     public String getID() {
         return OhmegaFiguraClientEventsAPI.getID();

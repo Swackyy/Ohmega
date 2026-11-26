@@ -8,11 +8,12 @@ import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.Accessories;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
-import com.swacky.ohmega.api.util.LoaderService;
-import com.swacky.ohmega.api.util.struct.BooleanLazySavedValue;
-import com.swacky.ohmega.api.util.struct.LazySavedValue;
+import com.swacky.ohmega.api.common.util.LoaderService;
+import com.swacky.ohmega.api.common.util.struct.BooleanLazySavedValue;
+import com.swacky.ohmega.api.common.util.struct.LazySavedValue;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -26,16 +27,28 @@ public final class OhmegaServerConfig {
     private static @NonNull List<AccessoryType> defaultSlotTypes = List.of();
     private static @NonNull ImmutableSet<AccessoryType> keyboundSlotTypes = ImmutableSet.of();
 
+    private OhmegaServerConfig() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
+    /**
+     * Retrieve the bundled server config values
+     * @return the held record instance of the server config values
+     */
     public static @NonNull Data getData() {
         return IMPL.getData();
     }
 
+    /**
+     * Checks whether the server config is loaded
+     * @return {@code true} if the config is loaded, meaning the config values via {@link #getData()} are safe to touch, {@code false} otherwise
+     */
     public static boolean isLoaded() {
         return IMPL.isLoaded();
     }
 
+    @ApiStatus.Internal
     public static void revalidateCached() {
         Data data = getData();
         List<? extends String> slotTypes = data.defaultSlotTypes().getObject();
@@ -85,10 +98,18 @@ public final class OhmegaServerConfig {
         }
     }
 
+    /**
+     * Get the ordered list of default {@link AccessoryType} slot types
+     * @return the ordered list of default slot types to use
+     */
     public static @NonNull List<AccessoryType> getDefaultSlotTypes() {
         return defaultSlotTypes;
     }
 
+    /**
+     * Get the set of the {@link AccessoryType}s which should be granted dynamic key-bindings
+     * @return the set of accessory types with key-bindings associated with them
+     */
     public static @NonNull ImmutableSet<AccessoryType> getKeyboundSlotTypes() {
         return keyboundSlotTypes;
     }
@@ -102,6 +123,7 @@ public final class OhmegaServerConfig {
             @NonNull BooleanLazySavedValue allowHideAccessories,
             @NonNull BooleanLazySavedValue injectVanillaClear) {
 
+        @ApiStatus.Internal
         public void pull() {
             defaultSlotTypes.pull();
             shrinkDefaultSlotTypes.pull();

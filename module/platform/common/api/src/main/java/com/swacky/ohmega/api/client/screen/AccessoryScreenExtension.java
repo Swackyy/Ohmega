@@ -18,14 +18,12 @@ import java.util.function.Consumer;
 /**
  * A way to add extra slots and functionality to the default inventory.
  * This does not override any vanilla behaviour such as inventory slots, it is purely an extension
- * <p>
- * Ohmega uses this to provide the default accessory extension implementation packaged with the mod
  */
 public abstract class AccessoryScreenExtension implements IEditUiElement {
     private final @NonNull AbstractContainerScreen<?> screen;
     private final @NonNull IAccessoryScreen accessoryScreen;
     private final @NonNull AccessoryMenuExtension menuExtension;
-    private final @NonNull List<AbstractWidget> overlayWidgets = new ArrayList<>();
+    private final @NonNull ArrayList<@NonNull AbstractWidget> overlayWidgets = new ArrayList<>();
 
     /**
      * Constructs an instance of this screen extension, called internally by Ohmega.
@@ -69,7 +67,7 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
      * These are added through {@link #initExtension(WidgetAdder)} by calling {@link WidgetAdder#addOverlay(AbstractWidget)}
      * @return list of widgets to render after most other things
      */
-    public final @NonNull List<AbstractWidget> getOverlayWidgets() {
+    public final @NonNull ArrayList<@NonNull AbstractWidget> getOverlayWidgets() {
         return overlayWidgets;
     }
 
@@ -149,7 +147,7 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
      * Get the actual width added with the extension
      * @return total width that lies over the current screen's boundaries
      */
-    // todo: some references to this are wrong
+    // todo: some references to this are wrong (may still be true, idk)
     public final int getExtraWidth() {
         return getExtraWidthLeft() + getExtraWidthRight();
     }
@@ -158,7 +156,7 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
      * Get the actual height added with the extension
      * @return total height that lies over the current screen's boundaries
      */
-    // todo: some references to this are wrong
+    // todo: some references to this are wrong (may still be true, idk)
     public final int getExtraHeight() {
         return getExtraHeightTop() + getExtraHeightBottom();
     }
@@ -173,16 +171,10 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
     }
 
     /**
-     * A defaulted empty method that is called after {@link #setVisible(boolean)} is invoked
-     * @param value {@code true} if the extension has been set to visible, {@code false} if it has been hidden
-     */
-    protected void onSetVisible(boolean value) {}
-
-    /**
      * Change the visibility of the accessory extension
      * @param value {@code true} to make the extension visible, {@code false} to hide it
      */
-    public final void setVisible(boolean value) {
+    public void setVisible(boolean value) {
         if (OhmegaClientConfig.getData().compatibilityMode().get() && menuExtension.getAccessoryMenu().isAccessoryExtensionVisible() != value) {
             if (value) {
                 screen.imageWidth += getExtraWidth();
@@ -196,7 +188,6 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
         }
 
         menuExtension.getAccessoryMenu().setAccessoryExtensionVisible(value);
-        onSetVisible(value);
     }
 
     /**
@@ -222,15 +213,15 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
      * A helper class to easily add widgets to the parent screen of the extension
      */
     public static final class WidgetAdder {
-        private final @NonNull Consumer<AbstractWidget> consumer;
-        private final @NonNull List<AbstractWidget> overlayWidgets;
+        private final @NonNull Consumer<@NonNull AbstractWidget> consumer;
+        private final @NonNull List<@NonNull AbstractWidget> overlayWidgets;
 
         /**
          * Creates a new instance, called internally
          * @param consumer a callback to add widgets
          * @param overlayWidgets a list of widgets that should be added, being rendered over the top of other widgets and most other rendering
          */
-        public WidgetAdder(@NonNull Consumer<AbstractWidget> consumer, @NonNull List<AbstractWidget> overlayWidgets) {
+        public WidgetAdder(@NonNull Consumer<@NonNull AbstractWidget> consumer, @NonNull List<@NonNull AbstractWidget> overlayWidgets) {
             this.consumer = consumer;
             this.overlayWidgets = overlayWidgets;
         }
@@ -252,6 +243,7 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
         }
     }
 
+    @FunctionalInterface
     public interface Factory {
         @NonNull AccessoryScreenExtension construct(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryMenuExtension menuExtension);
     }

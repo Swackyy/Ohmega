@@ -3,6 +3,7 @@ package com.swacky.ohmega.api.common.advancement.trigger;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryDataEntry;
+import com.swacky.ohmega.api.common.init.OhmegaCriteriaTriggers;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.advancements.predicates.ContextAwarePredicate;
@@ -18,6 +19,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -25,7 +27,16 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+/**
+ * A trigger instance for changing items in accessory slots
+ * @apiNote Get the trigger's instance from {@link OhmegaCriteriaTriggers#getAccessoryChange()}
+ */
 public final class AccessoryChangeTrigger extends SimpleCriterionTrigger<AccessoryChangeTrigger.TriggerInstance> {
+    public static final AccessoryChangeTrigger INSTANCE = new AccessoryChangeTrigger();
+
+    private AccessoryChangeTrigger() {}
+
+    @ApiStatus.Internal
     public void trigger(ServerPlayer player, ItemStack changed) {
         ArrayList<AccessoryDataEntry> entries = OhmegaDataAttachments.getData(player).getEntries();
         int[] slotsFull = {0};

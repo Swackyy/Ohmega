@@ -12,7 +12,7 @@ import org.figuramc.figura.lua.docs.LuaTypeDoc;
 @LuaTypeDoc(
         name = "AccessoryDataEntry",
         value = "accessory_data_entry")
-public class FiguraAccessoryDataEntry {
+public final class FiguraAccessoryDataEntry {
     private final AccessoryDataEntry entry;
 
     public FiguraAccessoryDataEntry(AccessoryDataEntry entry) {

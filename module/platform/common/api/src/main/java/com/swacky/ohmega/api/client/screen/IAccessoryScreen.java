@@ -1,7 +1,6 @@
 package com.swacky.ohmega.api.client.screen;
 
 import com.swacky.ohmega.api.client.config.ButtonStyle;
-import com.swacky.ohmega.api.client.screen.widget.ToggleExtensionButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -37,20 +36,20 @@ public interface IAccessoryScreen {
 
     /**
      * The position, relative to {@link AbstractContainerScreen#leftPos}, where the extension will be placed.
-     * This is implemented as a {@link LazyPosition} as to allow for changing this value via the {@link EditUiScreen}
+     * This is implemented as a {@link LazyPosition} as to allow for changing this value via the edit UI screen
      * @return relative position to place the extension
      */
     @NonNull LazyPosition getAccessoryExtensionPosition();
 
     /**
-     * The (x, y) position the {@link ToggleExtensionButton} will be added.
+     * The (x, y) position the toggle extension button will be added.
      * You should use a {@code switch} statement to handle the case for each style (handling {@link ButtonStyle#HIDDEN} is not needed,
      * and you should instead use a {@code case default} to finish)
      * @param style the button style currently in use
-     * @return the position to add the {@link ToggleExtensionButton}
+     * @return the position to add the toggle extension button, {@code default} branches should return {@code null}
      * @apiNote Relative to {@link AbstractContainerScreen#leftPos} and {@link AbstractContainerScreen#topPos}
      */
-    @NonNull LazyPosition getAccessoryExtensionToggleButtonPosition(ButtonStyle style);
+    @Nullable LazyPosition getAccessoryExtensionToggleButtonPosition(@NonNull ButtonStyle style);
 
     /**
      * A per-screen function that determines whether the extension should be shown.

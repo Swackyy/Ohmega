@@ -5,12 +5,13 @@ import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.command.OhmegaClientCommandNodes;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.command.node.CommandNodeConfigurer;
-import com.swacky.ohmega.api.util.CommonService;
+import com.swacky.ohmega.api.common.util.CommonService;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -27,6 +28,9 @@ public final class OhmegaCommandNodes {
     private static final @NonNull ArrayList<@NonNull Builder> BUILDERS = new ArrayList<>();
     private static final @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> HELP_NODES = new ArrayList<>();
 
+    private OhmegaCommandNodes() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
     public static @NonNull String getHelpCommandFeedbackKey() {
@@ -42,11 +46,7 @@ public final class OhmegaCommandNodes {
         return new Builder(namespace);
     }
 
-    /**
-     * Used to register command nodes, called internally, do not call this
-     * @param context build context supplied by command registration
-     * @param root the root {@code /ohmega} literal to build on
-     */
+    @ApiStatus.Internal
     public static <T extends SharedSuggestionProvider> void registerCommonNodes(
             @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> root, ICommonCommandSource.@NonNull Factory<T> sourceFactory) {
         CommonCommandHelper<T> helper = new CommonCommandHelper<>(sourceFactory);
@@ -71,11 +71,7 @@ public final class OhmegaCommandNodes {
         }
     }
 
-    /**
-     * Used to register command nodes, called internally, do not call this
-     * @param context build context supplied by command registration
-     * @param root the root {@code /ohmega} literal to build on
-     */
+    @ApiStatus.Internal
     public static void registerServerNodes(@NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> root) {
         for (Builder builder : BUILDERS) {
             for (Map.Entry<@Nullable String, CommandNodeConfigurer.@NonNull Server> entry : builder.serverNodes.entrySet()) {
@@ -116,16 +112,12 @@ public final class OhmegaCommandNodes {
 
         private boolean built = false;
 
-        /**
-         * Constructs a new builder with the provided namespace, called internally
-         * @param namespace usually your mod ID
-         */
         private Builder(@NonNull String namespace) {
             this.namespace = namespace;
         }
 
         /**
-         * Register a command node (common)
+         * Registers a common command node
          * @param key the root element key that immediately follows {@code /ohmega}
          * @param configurer a function reference to define the command node, see {@link CommandNodeConfigurer.Common}
          * @return {@code true} if registered successfully, {@code false} otherwise
@@ -148,7 +140,7 @@ public final class OhmegaCommandNodes {
                     commonNodes.put(key, configurer);
                 }
 
-                if (hasHelpNode) {
+                if (hasHelpNode && key != null) {
                     HELP_NODES.add(Pair.of(namespace, key));
                 }
 
@@ -159,7 +151,7 @@ public final class OhmegaCommandNodes {
         }
 
         /**
-         * Register a command node (server only)
+         * Registers a server-only command node
          * @param key the root element key that immediately follows {@code /ohmega}
          * @param configurer a function reference to define the command node, see {@link CommandNodeConfigurer.Server}
          * @return {@code true} if registered successfully, {@code false} otherwise
@@ -172,7 +164,7 @@ public final class OhmegaCommandNodes {
                     serverNodes.put(key, configurer);
                 }
 
-                if (hasHelpNode) {
+                if (hasHelpNode && key != null) {
                     HELP_NODES.add(Pair.of(namespace, key));
                 }
 
@@ -192,6 +184,7 @@ public final class OhmegaCommandNodes {
         }
     }
 
+    @FunctionalInterface
     public interface HelpNodeConfigurer {
         void define(
                 @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<CommandSourceStack> builder,

@@ -12,41 +12,30 @@ import java.util.List;
 public final class CommandKeyBuilder {
     private final @NonNull List<String> components = new ArrayList<>();
 
-    /**
-     * Internally constructs a new {@link CommandKeyBuilder}
-     *
-     * @return the newly constructed builder
-     */
-    private static @NonNull CommandKeyBuilder of(String namespace) {
-        return new CommandKeyBuilder().addAll(
-                "command",
-                Ohmega.MODID,
-                namespace);
+    private CommandKeyBuilder(String namespace) {
+        addAll("command", Ohmega.MODID, namespace);
     }
 
     /**
      * Creates a key for a general top-level contextual hint with the provided string specifier as the key suffix
-     *
      * @param suffix a final suffix to end the key with
      * @return the full string key for the context
      */
     public static @NonNull String context(@NonNull String namespace, @NonNull String suffix) {
-        return of(namespace).add("context").add(suffix).toString();
+        return new CommandKeyBuilder(namespace).add("context").add(suffix).toString();
     }
 
     /**
      * Creates a key for a general top-level exception with the provided string specifier as the key suffix
-     *
      * @param suffix a final suffix to end the key with
      * @return the full string key for the exception
      */
     public static @NonNull String exception(@NonNull String namespace, @NonNull String suffix) {
-        return of(namespace).add("exception").add(suffix).toString();
+        return new CommandKeyBuilder(namespace).add("exception").add(suffix).toString();
     }
 
     /**
      * Performs the same thing as {@link #exception(String, String)} but is for command arguments specifically
-     *
      * @param suffix a final suffix to end the key with
      * @return the full string key for the exception
      */
@@ -61,7 +50,7 @@ public final class CommandKeyBuilder {
      * @apiNote This should be used for both common and server only command nodes
      */
     public static @NonNull CommandKeyBuilder command(@NonNull String namespace, @NonNull String command) {
-        return of(namespace).add(command);
+        return new CommandKeyBuilder(namespace).add(command);
     }
 
     /**
@@ -76,7 +65,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Adds some general string to the output
-     *
      * @param component string to add
      * @return this builder instance
      */
@@ -87,7 +75,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Adds some general string to the output
-     *
      * @param components string to add
      * @return this builder instance
      */
@@ -98,7 +85,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Finishes the builder with a feedback key given a suffix
-     *
      * @param suffix a final suffix to end the key with
      * @return the final key for this feedback message
      */
@@ -108,7 +94,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Finishes the builder with a feedback key
-     *
      * @return the final key for this feedback message
      */
     public @NonNull String feedback() {
@@ -117,7 +102,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Finishes the builder with an exception key given a suffix
-     *
      * @param suffix a final suffix to end the key with
      * @return the final key for this exception message
      */
@@ -127,7 +111,6 @@ public final class CommandKeyBuilder {
 
     /**
      * Finishes the builder with an exception key
-     *
      * @return the final key for this exception message
      */
     public @NonNull String exception() {

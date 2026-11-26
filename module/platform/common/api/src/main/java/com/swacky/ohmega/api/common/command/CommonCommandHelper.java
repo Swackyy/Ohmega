@@ -52,10 +52,12 @@ public record CommonCommandHelper<T extends SharedSuggestionProvider>(ICommonCom
         return RequiredArgumentBuilder.argument(name, type);
     }
 
+    @FunctionalInterface
     public interface ExecutorWithContext {
         int execute(CommandContext<?> context, ICommonCommandSource source) throws CommandSyntaxException;
     }
 
+    @FunctionalInterface
     public interface ExecutorNoContext {
         int execute(ICommonCommandSource source) throws CommandSyntaxException;
     }

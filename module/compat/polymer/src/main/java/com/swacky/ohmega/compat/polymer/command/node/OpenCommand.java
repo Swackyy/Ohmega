@@ -5,15 +5,14 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.swacky.ohmega.api.common.command.node.ICommandNode;
 import com.swacky.ohmega.compat.polymer.AccessorySGui;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 
-public final class OpenCommand implements ICommandNode {
+public final class OpenCommand {
     public static final String ELEMENT_ROOT = "open";
 
-    public OpenCommand(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
+    public static void define(CommandBuildContext context, LiteralArgumentBuilder<CommandSourceStack> builder) {
         builder.executes(OpenCommand::open);
     }
 

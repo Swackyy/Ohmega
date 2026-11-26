@@ -2,6 +2,7 @@ package com.swacky.ohmega.api.common.dataattachment;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.swacky.ohmega.api.client.network.OhmegaClientNetworking;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
 import com.swacky.ohmega.api.common.init.OhmegaCriteriaTriggers;
@@ -12,9 +13,9 @@ import com.swacky.ohmega.api.common.item.Accessory;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
 import com.swacky.ohmega.api.common.item.IAccessory;
 import com.swacky.ohmega.api.common.item.SoundData;
-import com.swacky.ohmega.api.network.C2S.SetHiddenPacket;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.network.S2C.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.OhmegaNetworking;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -67,13 +68,6 @@ public final class AccessoryDataEntry {
     private @NonNull ItemStack stack;
     private boolean hidden;
 
-    /**
-     * Private constructor used in codec deserialisation
-     * @param type the {@link AccessoryType} of the slot corresponding to this instance
-     * @param context the context surrounding adding this entry
-     * @param stack held {@link ItemStack}
-     * @param hidden {@code true} if the accessory equipped in this entry should not be rendered
-     */
     private AccessoryDataEntry(@NonNull AccessoryType type, @NonNull AccessoryContext context, @NonNull ItemStack stack, boolean hidden) {
         this.type = type;
         this.context = context;
@@ -81,13 +75,7 @@ public final class AccessoryDataEntry {
         this.hidden = hidden;
     }
 
-    /**
-     * Public constructor used for adding to {@link AccessoryData}.
-     * Initialises {@link #stack} with {@link ItemStack#EMPTY} and {@link #hidden} with {@code false}
-     * @param type the {@link AccessoryType} of the slot corresponding to this instance
-     * @param context the context surrounding adding this entry
-     */
-    public AccessoryDataEntry(@NonNull AccessoryType type, @NonNull AccessoryContext context) {
+    AccessoryDataEntry(@NonNull AccessoryType type, @NonNull AccessoryContext context) {
         this(type, context, ItemStack.EMPTY, false);
     }
 
@@ -215,7 +203,7 @@ public final class AccessoryDataEntry {
             hidden = !hidden;
 
             if (entity.level().isClientSide()) {
-                OhmegaNetworking.sendC2S(new SetHiddenPacket(index, hidden));
+                OhmegaClientNetworking.sendC2S(new SetHiddenPacket(index, hidden));
             }
         }
     }
@@ -300,15 +288,6 @@ public final class AccessoryDataEntry {
         }
     }
 
-    /**
-     * Perform the actual stack setting and other related operations
-     * @param entity the entity that this entry belongs to
-     * @param stack the {@link ItemStack} to set as in this entry
-     * @param index the slot index of this data entry
-     * @param context the context surrounding this invocation
-     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(LivingEntity, ItemStack, AccessoryContext)} should be force-called, {@code false} otherwise
-     * @param sync {@code true} if this invocation should be synced with clients
-     */
     private void doSetStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean forceOnEquip, boolean sync) {
         if (!ItemStack.matches(this.stack, stack)) {
             doUnequip(entity, context);

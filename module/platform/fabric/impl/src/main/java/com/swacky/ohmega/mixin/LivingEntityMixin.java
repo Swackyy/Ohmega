@@ -2,7 +2,7 @@ package com.swacky.ohmega.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.swacky.ohmega.api.common.event.CommonCallbacks;
+import com.swacky.ohmega.common.event.CommonCallbacks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Attackable;

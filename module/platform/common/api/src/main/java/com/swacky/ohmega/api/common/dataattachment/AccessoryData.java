@@ -16,10 +16,10 @@ import com.swacky.ohmega.api.common.item.IAccessory;
 import com.swacky.ohmega.api.common.menu.AccessoryMenus;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.menu.IAccessoryMenu;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.network.S2C.SyncDataPacket;
-import com.swacky.ohmega.api.network.S2C.SyncSlotsPacket;
-import com.swacky.ohmega.api.network.S2C.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.OhmegaNetworking;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -32,12 +32,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -72,11 +72,7 @@ public final class AccessoryData {
     private long tickIndex = 0;
     private ImmutableList<AccessoryType> typesCache;
 
-    /**
-     * Root constructor, used internally
-     * @param entries a list of data entries containing all related information corresponding to each slot
-     */
-    public AccessoryData(boolean trackingDefault, @NonNull ArrayList<@NonNull AccessoryDataEntry> entries) {
+    private AccessoryData(boolean trackingDefault, @NonNull ArrayList<@NonNull AccessoryDataEntry> entries) {
         this.trackingDefault = new MutableBoolean(trackingDefault);
         this.entries = entries;
 
@@ -89,14 +85,7 @@ public final class AccessoryData {
         this.typesCache = builder.build();
     }
 
-    /**
-     * Publicly exposed constructor, used internally by Ohmega.
-     * All data will be instantiated using their default values, or in more detail:
-     * <ul>
-     *     <li>Tracking default slots</li>
-     *     <li>Default initialised {@link AccessoryDataEntry} entries, with the {@link AccessoryContext#ATTACH} context</li>
-     * </ul>
-     */
+    @ApiStatus.Internal
     public AccessoryData() {
         List<AccessoryType> types = OhmegaServerConfig.getDefaultSlotTypes();
         int size = types.size();
@@ -202,8 +191,9 @@ public final class AccessoryData {
      * Retrieve all of the {@link ItemStack}s in an entity's accessory inventory that match a given filter
      * @param filter A predicate filter to allow or deny elements from the returned list
      * @return every matching {@link ItemStack} in the entity's accessory inventory
-     * @apiNote This operation destroys the CPU caching and annoys the GC which can build up to create a noticeable performance impact if called frequently.
-     * If possible, either do not use this method or cache its result
+     * @apiNote This operation destroys the CPU caching and annoys the GC,
+     * which can build up to create a noticeable performance impact if called frequently.
+     * If possible, either do not use this method, or cache its result and invoke it as few times as possible
      */
     public @NonNull List<ItemStack> getStacksFiltered(@NonNull Predicate<ItemStack> filter) {
         List<ItemStack> filteredStacks = new ArrayList<>(size());
@@ -611,10 +601,7 @@ public final class AccessoryData {
         trackingDefault.setFalse();
     }
 
-    /**
-     * Fixes the {@link OhmegaDataComponents#getSlotIndex()} data component for stored items after they may have been moved
-     */
-    private void resetSlotDataComponents() {
+    private void resetSlotIndexDataComponents() {
         int size = size();
 
         for (int i = 0; i < size; i++) {
@@ -622,10 +609,6 @@ public final class AccessoryData {
         }
     }
 
-    /**
-     * Performs operations needed when slots are changed, including rebuilding caches and UI slots
-     * @param entity the {@link LivingEntity} this data instance is attached to
-     */
     private void onMutateSlots(LivingEntity entity) {
         ImmutableList.Builder<AccessoryType> builder = ImmutableList.builderWithExpectedSize(entries.size());
 
@@ -638,11 +621,6 @@ public final class AccessoryData {
         AccessoryMenus.tryRebuildSlots(entity);
     }
 
-    /**
-     * Sends the given packet to all players on a {@link ServerLevel}
-     * @param level level to retrieve {@link Player} receivers from
-     * @param packet the packet to send to each receiver
-     */
     private void sendPacketToAll(@NonNull ServerLevel level, @NonNull CustomPacketPayload packet) {
         for (ServerPlayer player : level.players()) {
             OhmegaNetworking.sendS2C(player, packet);
@@ -677,8 +655,8 @@ public final class AccessoryData {
                 entries.clear();
 
                 packet = new SyncSlotsPacket(
-                        SyncSlotsPacket.Action.CLEAR_ALL,
                         entity.getId(),
+                        SyncSlotsPacket.Action.CLEAR_ALL,
                         ArrayUtils.EMPTY_INT_ARRAY,
                         Optional.empty(),
                         context);
@@ -691,11 +669,11 @@ public final class AccessoryData {
                     entries.remove(i).moveOrDropStack(entity, context);
                 }
 
-                resetSlotDataComponents();
+                resetSlotIndexDataComponents();
 
                 packet = new SyncSlotsPacket(
-                        SyncSlotsPacket.Action.CLEAR,
                         entity.getId(),
+                        SyncSlotsPacket.Action.CLEAR,
                         new int[]{max},
                         Optional.empty(),
                         context);
@@ -714,11 +692,11 @@ public final class AccessoryData {
                 }
             }
 
-            resetSlotDataComponents();
+            resetSlotIndexDataComponents();
 
             packet = new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.REMOVE,
                     entity.getId(),
+                    SyncSlotsPacket.Action.REMOVE,
                     list.toIntArray(),
                     Optional.empty(),
                     context);
@@ -767,8 +745,8 @@ public final class AccessoryData {
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.DEFAULT,
                     entity.getId(),
+                    SyncSlotsPacket.Action.DEFAULT,
                     ArrayUtils.EMPTY_INT_ARRAY,
                     Optional.empty(),
                     context));
@@ -809,8 +787,8 @@ public final class AccessoryData {
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.INHERIT,
                     entity.getId(),
+                    SyncSlotsPacket.Action.INHERIT,
                     new int[]{other.getId(), min, max},
                     Optional.empty(),
                     context));
@@ -840,15 +818,15 @@ public final class AccessoryData {
         }
 
         if (flag) {
-            resetSlotDataComponents();
+            resetSlotIndexDataComponents();
         }
 
         onMutateSlots(entity);
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.INSERT,
                     entity.getId(),
+                    SyncSlotsPacket.Action.INSERT,
                     new int[]{index, amount},
                     Optional.of(type),
                     context));
@@ -893,13 +871,13 @@ public final class AccessoryData {
             }
         }
 
-        resetSlotDataComponents();
+        resetSlotIndexDataComponents();
         onMutateSlots(entity);
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.REMOVE,
                     entity.getId(),
+                    SyncSlotsPacket.Action.REMOVE,
                     list.toIntArray(),
                     Optional.empty(),
                     context));
@@ -926,13 +904,13 @@ public final class AccessoryData {
             entries.remove(index).moveOrDropStack(entity, context);
         }
 
-        resetSlotDataComponents();
+        resetSlotIndexDataComponents();
         onMutateSlots(entity);
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.REMOVE,
                     entity.getId(),
+                    SyncSlotsPacket.Action.REMOVE,
                     indexes,
                     Optional.empty(),
                     context));
@@ -958,8 +936,8 @@ public final class AccessoryData {
 
         if (entity.level() instanceof ServerLevel level) {
             sendPacketToAll(level, new SyncSlotsPacket(
-                    SyncSlotsPacket.Action.SET,
                     entity.getId(),
+                    SyncSlotsPacket.Action.SET,
                     new int[]{index, max},
                     Optional.of(type),
                     context));

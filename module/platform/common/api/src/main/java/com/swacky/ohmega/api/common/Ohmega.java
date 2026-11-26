@@ -1,11 +1,10 @@
 package com.swacky.ohmega.api.common;
 
-import com.swacky.ohmega.api.IOhmegaEntrypoint;
-import com.swacky.ohmega.api.OhmegaEntrypoint;
-import com.swacky.ohmega.api.util.LogicalSide;
+import com.swacky.ohmega.api.common.util.LogicalSide;
 import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -13,21 +12,23 @@ import java.util.ServiceLoader;
 import java.util.function.Consumer;
 
 /**
- * Contains some common code used throughout the mod that isn't enough to deserve a single dedicated class, so it instead got lumped in here
+ * Contains some common functions and fields used throughout the mod
  */
-// todo: kit out this and other classes moved to api with some clean nullability annotations
 public final class Ohmega {
-    public static final String MODID = "ohmega";
-    public static final Logger LOGGER = LogManager.getLogger();
-    public static final String EXCEPTION_MESSAGE_BUILDER_BUILT = "Cannot register command nodes after the builder has been built";
-    public static final String EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK = "This duck method was called without a defined functional method body." +
-            "It should be implemented by the injecting Mixin";
+    public static final @NonNull String MODID = "ohmega";
+    public static final @NonNull Logger LOGGER = LogManager.getLogger();
+    public static final @NonNull String EXCEPTION_MESSAGE_BUILDER_BUILT = "Cannot register command nodes after the builder has been built";
+    public static final @NonNull String EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK =
+            "This duck method was called without a defined functional method body. It should be implemented by the injecting Mixin";
 
     private static boolean bootstrapped = false;
     private static int nonLinearServicesCount = 0;
     private static int servicesCount = 0;
     private static boolean locked = false;
 
+    private Ohmega() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {
         if (!bootstrapped) {
             bootstrapped = true;
@@ -36,6 +37,7 @@ public final class Ohmega {
         }
     }
 
+    @ApiStatus.Internal
     public static void lock() {
         locked = true;
 
@@ -46,11 +48,8 @@ public final class Ohmega {
         }
     }
 
-    public static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(MODID, path);
-    }
-
-    public static <T> T loadService(Class<T> clazz) {
+    @ApiStatus.Internal
+    public static <T> @NonNull T loadService(@NonNull Class<@NonNull T> clazz) {
         String serviceName = clazz.getName();
 
         if (!locked) {
@@ -73,6 +72,7 @@ public final class Ohmega {
         }
     }
 
+    @ApiStatus.Internal
     public static void invokeEntrypoint(@Nullable LogicalSide metadataSide, @NonNull IOhmegaEntrypoint entrypoint) {
         Class<? extends IOhmegaEntrypoint> clazz = entrypoint.getClass();
         OhmegaEntrypoint annotation;
@@ -96,7 +96,17 @@ public final class Ohmega {
         }
     }
 
-    public static void invokeEntrypointsService(Consumer<IOhmegaEntrypoint> invoker) {
+    @ApiStatus.Internal
+    public static void invokeEntrypointsService(@NonNull Consumer<@NonNull IOhmegaEntrypoint> invoker) {
         ServiceLoader.load(IOhmegaEntrypoint.class).forEach(invoker);
+    }
+
+    /**
+     * Constructs an {@link Identifier} with Ohmega's namespace
+     * @param path identifier path
+     * @return an {@link Identifier} instance of {@code <Ohmega.MODID>:<path>}
+     */
+    public static @NonNull Identifier id(@NonNull String path) {
+        return Identifier.fromNamespaceAndPath(Ohmega.MODID, path);
     }
 }

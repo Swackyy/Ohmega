@@ -1,11 +1,11 @@
 package com.swacky.ohmega.datagen.client.lang.locale;
 
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
 import com.swacky.ohmega.api.datagen.client.OhmegaLangHelper;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -45,8 +45,8 @@ public final class OhmegaEsEsProvider extends OhmegaLangProvider {
 
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
-        internalHelper.add(OhmegaBinds.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaBinds.OPEN_ACCESSORY_INVENTORY, "Abrir/Cerrar Inventario de Accesorios");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
+        internalHelper.add(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY, "Abrir/Cerrar Inventario de Accesorios");
 
         // Config
         internalHelper.addConfigTitle("Configuración de Ohmega");

@@ -2,11 +2,12 @@ package com.swacky.ohmega.api.client.config;
 
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.ui.AccessoryExtensions;
-import com.swacky.ohmega.api.util.struct.BooleanLazySavedValue;
-import com.swacky.ohmega.api.util.struct.IntLazySavedValue;
-import com.swacky.ohmega.api.util.struct.LazySavedValue;
-import com.swacky.ohmega.api.util.LoaderService;
+import com.swacky.ohmega.api.common.util.struct.BooleanLazySavedValue;
+import com.swacky.ohmega.api.common.util.struct.IntLazySavedValue;
+import com.swacky.ohmega.api.common.util.struct.LazySavedValue;
+import com.swacky.ohmega.api.common.util.LoaderService;
 import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Predicate;
@@ -14,16 +15,28 @@ import java.util.function.Predicate;
 public final class OhmegaClientConfig {
     private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
 
+    private OhmegaClientConfig() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
+    /**
+     * Retrieve the bundled client config values
+     * @return the held record instance of the client config values
+     */
     public static @NonNull Data getData() {
         return IMPL.getData();
     }
 
+    /**
+     * Checks whether the client config is loaded
+     * @return {@code true} if the config is loaded, meaning the config values via {@link #getData()} are safe to touch, {@code false} otherwise
+     */
     public static boolean isLoaded() {
         return IMPL.isLoaded();
     }
 
+    @ApiStatus.Internal
     public static @NonNull String createPositionDescription(String template, String coordinate, String... args) {
         Object[] combinedArgs = new Object[args.length + 1];
         combinedArgs[0] = coordinate;
@@ -33,6 +46,7 @@ public final class OhmegaClientConfig {
         return String.format(template, combinedArgs);
     }
 
+    @ApiStatus.Internal
     public static @NonNull String createPositionDescription(String template, boolean isXAxis, String... args) {
         String axis;
 
@@ -83,6 +97,7 @@ public final class OhmegaClientConfig {
             @NonNull IntLazySavedValue creativeFlipEntityButtonX,
             @NonNull IntLazySavedValue creativeFlipEntityButtonY) {
 
+        @ApiStatus.Internal
         public void pull() {
             compatibilityMode.pull();
             showTranslationToast.pull();

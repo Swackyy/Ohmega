@@ -32,26 +32,13 @@ import org.jspecify.annotations.NonNull;
  * Some common variables you can use in your renderers.
  * Also contains a few shortcuts to the most common methods to reduce verbosity
  */
-public abstract sealed class AccessoryRenderContext<T extends LivingEntityRenderState, U extends EntityModel<? super T>> permits
-        HumanoidRenderContext, LivingRenderContext {
-    public final @NonNull PoseStack poseStack;
-    public final @NonNull SubmitNodeCollectorWrapper collector;
-    public final @NonNull ItemStack stack;
-    public final @NonNull T state;
-    public final @NonNull U parentModel;
-    public final @NonNull ModelManager modelManager;
-    public final int packedLight;
-
-    public AccessoryRenderContext(@NonNull PoseStack poseStack, @NonNull SubmitNodeCollectorWrapper collector, @NonNull ItemStack stack, @NonNull T state, @NonNull U parentModel, @NonNull ModelManager modelManager, int packedLight) {
-        this.poseStack = poseStack;
-        this.collector = collector;
-        this.stack = stack;
-        this.state = state;
-        this.parentModel = parentModel;
-        this.modelManager = modelManager;
-        this.packedLight = packedLight;
-    }
-
+public record AccessoryRenderContext(
+        @NonNull PoseStack poseStack,
+        @NonNull SubmitNodeCollectorWrapper collector,
+        @NonNull ItemStack stack, @NonNull LivingEntityRenderState state,
+        @NonNull EntityModel<? super LivingEntityRenderState> parentModel,
+        @NonNull ModelManager modelManager,
+        int packedLight) {
     /**
      * Apply a generic scaling for baby entities.
      * A factor of {@code 4/3} is used as the vanilla one regularly appears too small
@@ -138,12 +125,12 @@ public abstract sealed class AccessoryRenderContext<T extends LivingEntityRender
             float zo = (minZ + maxZ) / 32;
 
             switch (face) {
-                case DOWN  -> poseStack.translate(xo, maxY / 16, zo);
-                case UP    -> poseStack.translate(xo, minY / 16, zo);
+                case DOWN -> poseStack.translate(xo, maxY / 16, zo);
+                case UP -> poseStack.translate(xo, minY / 16, zo);
                 case NORTH -> poseStack.translate(xo, yo, maxZ / 16);
                 case SOUTH -> poseStack.translate(xo, yo, minZ / 16);
-                case WEST  -> poseStack.translate(maxX / 16, yo, zo);
-                case EAST  -> poseStack.translate(minX / 16, yo, zo);
+                case WEST -> poseStack.translate(maxX / 16, yo, zo);
+                case EAST -> poseStack.translate(minX / 16, yo, zo);
             }
         }
     }

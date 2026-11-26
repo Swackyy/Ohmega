@@ -7,10 +7,11 @@ import com.swacky.ohmega.api.common.command.CommonCommandHelper;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
 import com.swacky.ohmega.api.common.command.OhmegaCommandNodes;
 import com.swacky.ohmega.api.common.command.node.CommandNodeConfigurer;
-import com.swacky.ohmega.api.util.CommonService;
+import com.swacky.ohmega.api.common.util.CommonService;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.SharedSuggestionProvider;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -27,6 +28,9 @@ public final class OhmegaClientCommandNodes {
     private static final @NonNull ArrayList<@NonNull Builder> BUILDERS = new ArrayList<>();
     private static final @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> HELP_NODES = new ArrayList<>();
 
+    private OhmegaClientCommandNodes() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
     public static @NonNull String getHelpCommandFeedbackKey() {
@@ -42,11 +46,7 @@ public final class OhmegaClientCommandNodes {
         return new Builder(namespace);
     }
 
-    /**
-     * Used to register client (and common, on client-side) command nodes, called internally, do not call this
-     * @param context build context supplied by command registration
-     * @param root the root {@code /ohmegac} literal to build on
-     */
+    @ApiStatus.Internal
     public static <T extends SharedSuggestionProvider> void registerNodes(
             @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> root, ICommonCommandSource.@NonNull Factory<T> sourceFactory) {
         CommonCommandHelper<T> helper = new CommonCommandHelper<>(sourceFactory);
@@ -89,16 +89,12 @@ public final class OhmegaClientCommandNodes {
 
         private boolean built = false;
 
-        /**
-         * Constructs a new builder with the provided namespace, called internally
-         * @param namespace usually your mod ID
-         */
         private Builder(@NonNull String namespace) {
             this.namespace = namespace;
         }
 
         /**
-         * Register a client command node
+         * Registers a client command node
          * @param key the root element key that immediately follows {@code /ohmegac}
          * @param configurer a function reference to define the command node, see {@link CommandNodeConfigurer.Common}
          * @return {@code true} if registered successfully, {@code false} otherwise
@@ -112,7 +108,7 @@ public final class OhmegaClientCommandNodes {
                     nodes.put(key, configurer);
                 }
 
-                if (hasHelpNode) {
+                if (hasHelpNode && key != null) {
                     HELP_NODES.add(Pair.of(namespace, key));
                 }
 
@@ -132,7 +128,10 @@ public final class OhmegaClientCommandNodes {
         }
     }
 
+    @ApiStatus.Internal
+    @FunctionalInterface
     public interface HelpNodeConfigurer {
+        @ApiStatus.Internal
         <T extends SharedSuggestionProvider> void define(
                 @NonNull CommandBuildContext context, @NonNull LiteralArgumentBuilder<T> builder, @NonNull CommonCommandHelper<T> helper,
                 @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> helpNodes);

@@ -4,6 +4,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -54,6 +55,8 @@ public interface ICommonCommandSource extends CommandFailureReference, CommandSu
         sendSuccess(messageSupplier, false);
     }
 
+    @ApiStatus.Internal
+    @FunctionalInterface
     interface Factory<T extends SharedSuggestionProvider> {
         @NonNull ICommonCommandSource construct(@NonNull T source);
     }

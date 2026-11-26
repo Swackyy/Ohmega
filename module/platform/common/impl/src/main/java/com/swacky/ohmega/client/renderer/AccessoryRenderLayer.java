@@ -3,23 +3,19 @@ package com.swacky.ohmega.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.event.OhmegaClientHooks;
+import com.swacky.ohmega.api.client.renderer.AccessoryRenderContext;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderStateData;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderers;
-import com.swacky.ohmega.api.client.renderer.HumanoidRenderContext;
-import com.swacky.ohmega.api.client.renderer.IHumanoidAccessoryRenderer;
-import com.swacky.ohmega.api.client.renderer.ILivingAccessoryRenderer;
-import com.swacky.ohmega.api.client.renderer.LivingRenderContext;
+import com.swacky.ohmega.api.client.renderer.IAccessoryRenderer;
 import com.swacky.ohmega.api.client.renderer.SubmitNodeCollectorWrapper;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryDataEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,36 +50,15 @@ public final class AccessoryRenderLayer<T extends LivingEntityRenderState, U ext
                     if (!stack.isEmpty() && !(flag && entry.isHidden())) {
                         Item item = stack.getItem();
 
-                        if (state instanceof HumanoidRenderState humanoidState) {
-                            IHumanoidAccessoryRenderer.Factory factory = AccessoryRenderers.getHumanoidFactory(item);
-
-                            if (factory != null) {
-                                HumanoidRenderContext context = new HumanoidRenderContext(
-                                        poseStack,
-                                        wrapper,
-                                        stack,
-                                        humanoidState,
-                                        (HumanoidModel<HumanoidRenderState>) getParentModel(),
-                                        Minecraft.getInstance().getModelManager(),
-                                        packedLight);
-
-                                if (!OhmegaClientHooks.renderAccessoryPre(context)) {
-                                    factory.construct(providerContext).submit(context);
-                                    OhmegaClientHooks.renderAccessoryPost(context);
-                                    continue;
-                                }
-                            }
-                        }
-
-                        ILivingAccessoryRenderer.Factory factory = AccessoryRenderers.getLivingFactory(item);
+                        IAccessoryRenderer.Factory factory = AccessoryRenderers.getFactory(item);
 
                         if (factory != null) {
-                            LivingRenderContext context = new LivingRenderContext(
+                            AccessoryRenderContext context = new AccessoryRenderContext(
                                     poseStack,
                                     wrapper,
                                     stack,
                                     state,
-                                    (EntityModel<LivingEntityRenderState>) getParentModel(),
+                                    (EntityModel<? super LivingEntityRenderState>) getParentModel(),
                                     Minecraft.getInstance().getModelManager(),
                                     packedLight);
 

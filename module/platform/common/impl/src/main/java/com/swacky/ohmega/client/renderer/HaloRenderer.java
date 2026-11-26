@@ -1,8 +1,8 @@
 package com.swacky.ohmega.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.swacky.ohmega.api.client.renderer.ILivingAccessoryRenderer;
-import com.swacky.ohmega.api.client.renderer.LivingRenderContext;
+import com.swacky.ohmega.api.client.renderer.AccessoryRenderContext;
+import com.swacky.ohmega.api.client.renderer.IAccessoryRenderer;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.client.model.HaloModel;
 import com.swacky.ohmega.common.item.AngelRing;
@@ -21,7 +21,7 @@ import org.jspecify.annotations.NonNull;
  * Works fairly well on any living entity with a direct {@code "head"} child part, but does not dilate in account for outer layers,
  * and so will appear closer to the top of the head on a sheep for example
  */
-public final class HaloRenderer implements ILivingAccessoryRenderer {
+public final class HaloRenderer implements IAccessoryRenderer {
     private static final Identifier HALO_LOCATION = Ohmega.id("textures/accessory/halo.png");
 
     private final HaloModel model;
@@ -31,13 +31,14 @@ public final class HaloRenderer implements ILivingAccessoryRenderer {
     }
 
     @Override
-    public void submit(@NonNull LivingRenderContext context) {
-        if (!context.state.isInvisible) {
-            ModelPart root = context.parentModel.root();
+    public void submit(@NonNull AccessoryRenderContext context) {
+        LivingEntityRenderState state = context.state();
+
+        if (!state.isInvisible) {
+            ModelPart root = context.parentModel().root();
 
             if (root.hasChild(PartNames.HEAD)) {
-                PoseStack stack = context.poseStack;
-                LivingEntityRenderState state = context.state;
+                PoseStack stack = context.poseStack();
                 ModelPart head = root.getChild(PartNames.HEAD);
 
                 stack.pushPose();

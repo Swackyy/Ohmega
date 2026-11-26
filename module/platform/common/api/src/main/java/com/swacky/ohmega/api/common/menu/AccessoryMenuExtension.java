@@ -1,8 +1,8 @@
 package com.swacky.ohmega.api.common.menu;
 
+import com.swacky.ohmega.api.client.network.OhmegaClientNetworking;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
-import com.swacky.ohmega.api.network.C2S.SetExtensionVisiblePacket;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetExtensionVisiblePacket;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -14,8 +14,6 @@ import java.util.List;
 /**
  * A way to add extra slots and functionality to the default inventory.
  * This does not override any vanilla behaviour such as inventory slots, it is purely an extension
- * <p>
- * Ohmega uses this to provide the default accessory extension implementation packaged with the mod
  * @apiNote This is effectively a client class, and so you shouldn't assume behaviour will be replicated on the logical server.
  * The only reason this is in the {@code common} package is because Ohmega defines one singular server implementation for internal use
  */
@@ -27,6 +25,11 @@ public abstract class AccessoryMenuExtension {
     private @Nullable List<AccessorySlot> slots = null;
     private boolean visible = false;
 
+    /**
+     * Constructs an accessory menu extension
+     * @param menu parent menu
+     * @param owner owning {@link Player}
+     */
     public AccessoryMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner) {
         this.menu = menu;
         this.accessoryMenu = (IAccessoryMenu) menu;
@@ -94,7 +97,7 @@ public abstract class AccessoryMenuExtension {
         visible = value;
 
         if (owner.level().isClientSide()) {
-            OhmegaNetworking.sendC2S(new SetExtensionVisiblePacket(value));
+            OhmegaClientNetworking.sendC2S(new SetExtensionVisiblePacket(value));
         }
     }
 
@@ -137,6 +140,7 @@ public abstract class AccessoryMenuExtension {
         void add(int index, int x, int y);
     }
 
+    @FunctionalInterface
     public interface Factory {
         @NonNull AccessoryMenuExtension construct(@NonNull AbstractContainerMenu menu, @NonNull Player player);
     }

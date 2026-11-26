@@ -24,7 +24,7 @@ import java.util.List;
 @LuaTypeDoc(
         name = "OhmegaAPI",
         value = Ohmega.MODID)
-public class OhmegaFiguraClientAPIMain implements FiguraAPI {
+public final class OhmegaFiguraClientAPIMain implements FiguraAPI {
     @Override
     public String toString() {
         return "OhmegaAPI";

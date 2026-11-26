@@ -9,7 +9,7 @@ import org.figuramc.figura.lua.docs.LuaTypeDoc;
 @LuaTypeDoc(
         name = "AccessoryContext",
         value = "accessory_context")
-public class AccessoryContextAPI {
+public final class AccessoryContextAPI {
     private final AccessoryContext context;
 
     public AccessoryContextAPI(AccessoryContext context) {

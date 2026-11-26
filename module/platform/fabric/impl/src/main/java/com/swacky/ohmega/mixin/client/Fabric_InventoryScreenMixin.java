@@ -2,7 +2,7 @@ package com.swacky.ohmega.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
+import com.swacky.ohmega.client.event.ClientCallbacks;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;

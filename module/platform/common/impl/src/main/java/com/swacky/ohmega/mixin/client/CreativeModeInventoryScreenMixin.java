@@ -73,7 +73,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @NonNull LazyPosition getAccessoryExtensionToggleButtonPosition(ButtonStyle style) {
+    public @Nullable LazyPosition getAccessoryExtensionToggleButtonPosition(@NonNull ButtonStyle style) {
         OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
 
         return switch (style) {
@@ -81,7 +81,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             case LEGACY -> new LazyPosition(data.creativeToggleExtensionButtonLegacyX(), data.creativeToggleExtensionButtonLegacyY());
             case TAG_LEFT -> new LazyPosition(data.creativeToggleExtensionButtonTagLeftX(), data.creativeToggleExtensionButtonTagLeftY());
             case TAG_RIGHT -> new LazyPosition(data.creativeToggleExtensionButtonTagRightX(), data.creativeToggleExtensionButtonTagRightY());
-            default -> throw new IllegalStateException("Unexpected value: " + style);
+            default -> null;
         };
     }
 

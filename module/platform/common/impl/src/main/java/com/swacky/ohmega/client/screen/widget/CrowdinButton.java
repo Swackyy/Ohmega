@@ -2,6 +2,7 @@ package com.swacky.ohmega.client.screen.widget;
 
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.screen.widget.HoverableButton;
+import com.swacky.ohmega.api.client.util.OhmegaClientUtil;
 import com.swacky.ohmega.api.common.Ohmega;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,7 +16,7 @@ import org.jspecify.annotations.NonNull;
 
 public final class CrowdinButton extends HoverableButton {
     private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/crowdin_button.png");
-    public static final String TRANSLATION_KEY = OhmegaClient.widgetTranslationKey("crowdin");
+    public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("crowdin");
 
     private final Screen parentScreen;
 

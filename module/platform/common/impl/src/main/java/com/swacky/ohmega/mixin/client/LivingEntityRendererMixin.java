@@ -1,7 +1,7 @@
 package com.swacky.ohmega.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
+import com.swacky.ohmega.client.event.ClientCallbacks;
 import com.swacky.ohmega.client.renderer.AccessoryRenderLayer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;

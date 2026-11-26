@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.init.OhmegaTags;
 import com.swacky.ohmega.api.common.item.datacomponent.AccessorySlotModifiers;
-import com.swacky.ohmega.api.util.codec.OhmegaCodecs;
+import com.swacky.ohmega.api.common.util.codec.OhmegaCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -109,23 +109,6 @@ public final class AccessoryType {
     private final int slotPriority;
     private final int typePriority;
 
-    /**
-     * Called internally by Ohmega to construct accessory types from parsed data.
-     * If you wish to create a type in code (for data-generation), use the {@link Builder}
-     * @param id unique identifier for this type
-     * @param advancementSlotRewards numbers of slots to grant of this accessory type when matching advancements are achieved
-     * @param allowFallback allows accessories to default to this as a fallback type
-     * @param allowReference allows this type to be able to be explicitly referenced in most ways in-game
-     * @param attributeModifiers any attribute modifiers to apply along with it
-     * @param defaultSlots the number of slots to suggest to the default accessory slots list of this type
-     * @param displayHoverText whether text should be displayed when hovering over a slot of this type. May be overridden globally by a client config option
-     * @param emptySlotLocation the location of the texture to display when a slot of this type is empty
-     * @param hoverTextColour the colour of the text displayed when hovering. Only for when {@code displayHoverText} is {@code true}
-     * @param slotPriority the priority index for use in the ordering of accessory slots, more specifically, for the default slot types.
-     *                     A lower priority index technically signifies a higher priority
-     * @param typePriority the priority index for this type to use if an item is tagged with multiple different types.
-     *                     A lower priority index technically signifies a higher priority
-     */
     private AccessoryType(
             @NonNull Identifier id,
             @NonNull AdvancementSlotRewards advancementSlotRewards,
@@ -307,6 +290,7 @@ public final class AccessoryType {
     /**
      * Builder class to create accessory types, publicly exposed
      */
+    // todo: add partial apply functionality (if that makes sense for when i reread this later)
     @SuppressWarnings("UnusedReturnValue")
     public static final class Builder {
         private static final @NonNull String LOCATION_PREFIX = "container/slot/"; // Mojang sometimes changes this
@@ -371,6 +355,9 @@ public final class AccessoryType {
             this.typePriority = typePriority;
         }
 
+        /**
+         * Constructs a new empty builder with default values
+         */
         public Builder() {
             this.advancementSlotRewards = ADVANCEMENT_REWARDS_DEFAULT;
             this.allowFallback = ALLOW_FALLBACK_DEFAULT;
@@ -387,7 +374,7 @@ public final class AccessoryType {
         /**
          * Add a number of slots of this type when specified advancements are achieved
          * @param rewards advancement reward map to apply
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder advancementRewards(@NonNull AdvancementSlotRewards rewards) {
             advancementSlotRewards = rewards;
@@ -400,7 +387,7 @@ public final class AccessoryType {
          * Shortcut method to {@link #advancementRewards(AdvancementSlotRewards)}, supplying a builder in to {@link Consumer} method reference
          * @param factory method reference accepting a {@link AdvancementSlotRewards.Builder},
          *                finishing with returning the result of {@link AdvancementSlotRewards.Builder#build()}
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder advancementRewards(@NonNull Function<AdvancementSlotRewards.@NonNull Builder, @NonNull AdvancementSlotRewards> factory) {
             return advancementRewards(factory.apply(new AdvancementSlotRewards.Builder()));
@@ -409,7 +396,7 @@ public final class AccessoryType {
         /**
          * Add some attribute modifiers to apply when an item is in a slot of this type
          * @param modifiers attribute modifiers to apply
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder attributeModifiers(@NonNull AccessorySlotModifiers modifiers) {
             attributeModifiers = modifiers;
@@ -421,7 +408,7 @@ public final class AccessoryType {
          * Add some attribute modifiers to apply when an item is in a slot of this type.
          * @param factory method reference accepting a {@link AccessorySlotModifiers.Builder},
          *                finishing with returning the result of {@link AccessorySlotModifiers.Builder#build()}
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder attributeModifiers(@NonNull Function<AccessorySlotModifiers.@NonNull Builder, @NonNull AccessorySlotModifiers> factory) {
             return attributeModifiers(factory.apply(new AccessorySlotModifiers.Builder()));
@@ -430,7 +417,7 @@ public final class AccessoryType {
         /**
          * Set the number of slots to add to the default slots list
          * @param defaultSlots number of slots to add (by default) of this type
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder defaultSlots(int defaultSlots) {
             this.defaultSlots = defaultSlots;
@@ -441,7 +428,7 @@ public final class AccessoryType {
         /**
          * Set the texture location for the empty slot background
          * @param emptySlotPath texture location relative to {@link #LOCATION_PREFIX}
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder emptySlotPath(@NonNull String emptySlotPath) {
             this.emptySlotPath = emptySlotPath;
@@ -452,7 +439,7 @@ public final class AccessoryType {
         /**
          * Set the texture location for the empty slot background with a different namespace than the assumed one
          * @param location texture location relative to {@link #LOCATION_PREFIX}
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder emptySlotPath(@NonNull Identifier location) {
             this.emptySlotPath = location.toString();
@@ -462,7 +449,7 @@ public final class AccessoryType {
 
         /**
          * Prevent the text shown when hovering over an empty slot of this type from appearing
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder hideHoverText() {
             displayHoverText = false;
@@ -473,7 +460,7 @@ public final class AccessoryType {
         /**
          * Set the colour of the text shown when hovering over an empty slot of this type
          * @param hoverTextColour colour to show as, in decimal format
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder hoverTextColour(int hoverTextColour) {
             this.hoverTextColour = hoverTextColour;
@@ -484,7 +471,7 @@ public final class AccessoryType {
         /**
          * Set the colour of the text shown when hovering over an empty slot of this type
          * @param hoverTextColour colour to show as, in hexadecimal format without any prefix
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder hoverTextColour(@NonNull String hoverTextColour) {
             this.hoverTextColour = HexFormat.fromHexDigits(hoverTextColour);
@@ -494,7 +481,7 @@ public final class AccessoryType {
 
         /**
          * Prevents accessories of this type from falling back to this type
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder preventFallback() {
             allowFallback = false;
@@ -504,7 +491,7 @@ public final class AccessoryType {
 
         /**
          * Check if this type should not be able to be explicitly referenced in most ways in-game
-         * @return the current builder instance
+         * @return this builder instance
          */
         public @NonNull Builder preventReference() {
             this.allowReference = false;
@@ -515,7 +502,7 @@ public final class AccessoryType {
         /**
          * Set the priority for use in the ordering of the default slot types list
          * @param priority index to set as
-         * @return the current builder instance
+         * @return this builder instance
          * @apiNote A lower priority index technically signifies a higher priority
          */
         public @NonNull Builder slotPriority(int priority) {
@@ -527,7 +514,7 @@ public final class AccessoryType {
         /**
          * Set the priority for use in items' accessory type conflicts
          * @param priority index to set as
-         * @return the current builder instance
+         * @return this builder instance
          * @apiNote A lower priority index technically signifies a higher priority
          */
         public @NonNull Builder typePriority(int priority) {

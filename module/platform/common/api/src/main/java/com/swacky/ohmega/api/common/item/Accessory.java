@@ -18,18 +18,15 @@ import org.jspecify.annotations.Nullable;
 public final class Accessory implements IAccessory {
     private final @NonNull IAccessory inner;
 
-    /**
-     * Wrap an {@link IAccessory} instance
-     * @param inner the wrapped instance
-     */
     Accessory(@NonNull IAccessory inner) {
         this.inner = inner;
     }
 
     /**
-     * Do not use this unless you have good reason
+     * Retrieve the internally wrapped raw {@link IAccessory} instance stored within this wrapper
      * @return the wrapped {@link IAccessory} instance stored within this class
-     * @apiNote The decision of exposing the wrapped object instead of simply overriding {@link Object#equals(Object)} was to give developers
+     * @apiNote Do not use this unless you have good reason.
+     * The decision of exposing the wrapped object instead of simply overriding {@link Object#equals(Object)} was to give developers
      * more versatility with the API, such as for checking if other accessories are subclasses of this (wrapped) one
      */
     public @NonNull IAccessory unwrap() {

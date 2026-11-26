@@ -9,7 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 @SuppressWarnings("unused")
 public final class OhmegaCriteriaTriggersImpl implements OhmegaCriteriaTriggers.Service {
-    private static final AccessoryChangeTrigger ACCESSORY_CHANGE = register(ACCESSORY_CHANGE_KEY, new AccessoryChangeTrigger());
+    private static final AccessoryChangeTrigger ACCESSORY_CHANGE = register(ACCESSORY_CHANGE_KEY, AccessoryChangeTrigger.INSTANCE);
 
     private static <T extends CriterionTrigger<?>> T register(String id, T trigger) {
         return Registry.register(BuiltInRegistries.TRIGGER_TYPES, Ohmega.id(id), trigger);

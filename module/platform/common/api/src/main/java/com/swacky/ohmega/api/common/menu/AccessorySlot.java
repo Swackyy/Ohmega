@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -40,6 +41,7 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
     private final int originalY;
     private @Nullable WeakReference<@NonNull Slot> slotWrapperReference = null;
 
+    @ApiStatus.Internal
     public AccessorySlot(@NonNull Player player, int index, int x, int y) {
         super(EMPTY_CONTAINER, index, x, y);
 
@@ -217,10 +219,15 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
         return this;
     }
 
+    /**
+     * Retrieve the accessory type that this slot is and will accept accessories for
+     * @return this slot's {@link AccessoryType}
+     */
     public final @NonNull AccessoryType getType() {
         return handler.getEntry(getContainerSlot()).getType();
     }
 
+    @ApiStatus.Internal
     public final void applyOffset(int xo, int yo) {
         if (slotWrapperReference != null) {
             Slot wrapperReference = slotWrapperReference.get();
@@ -235,10 +242,12 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
         y = originalY + yo;
     }
 
+    @ApiStatus.Internal
     public final void setWrapperReference(@NonNull Slot slot) {
         slotWrapperReference = new WeakReference<>(slot);
     }
 
+    @FunctionalInterface
     public interface Factory {
         @NonNull AccessorySlot construct(int index, int x, int y);
     }

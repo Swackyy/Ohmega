@@ -1,8 +1,7 @@
 package com.swacky.ohmega.client.event;
 
 import com.swacky.ohmega.api.client.OhmegaClient;
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderers;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
@@ -10,7 +9,7 @@ import com.swacky.ohmega.api.common.command.ICommonCommandSource;
 import com.swacky.ohmega.client.config.OhmegaClientConfigImpl;
 import com.swacky.ohmega.client.renderer.HaloRenderer;
 import com.swacky.ohmega.common.config.OhmegaServerConfigImpl;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -72,7 +71,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> AccessoryRenderers.registerLiving(OhmegaItems.getAngelRing(), HaloRenderer::new));
+        event.enqueueWork(() -> AccessoryRenderers.register(OhmegaItems.getAngelRing(), HaloRenderer::new));
     }
 
     @SubscribeEvent
@@ -107,16 +106,16 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onKeybindRegistration(RegisterKeyMappingsEvent event) {
-        event.register(OhmegaBinds.EDIT_MAGNETICS);
-        event.register(OhmegaBinds.EDIT_NUDGE_DOWN);
-        event.register(OhmegaBinds.EDIT_NUDGE_LEFT);
-        event.register(OhmegaBinds.EDIT_NUDGE_RIGHT);
-        event.register(OhmegaBinds.EDIT_NUDGE_UP);
-        event.register(OhmegaBinds.EDIT_REDO);
-        event.register(OhmegaBinds.EDIT_SHOW_LINES);
-        event.register(OhmegaBinds.EDIT_UNDO);
-        event.register(OhmegaBinds.OPEN_ACCESSORY_INVENTORY);
-        event.register(OhmegaBinds.OPEN_EDIT_UI);
+        event.register(OhmegaKeyMappings.EDIT_MAGNETICS);
+        event.register(OhmegaKeyMappings.EDIT_NUDGE_DOWN);
+        event.register(OhmegaKeyMappings.EDIT_NUDGE_LEFT);
+        event.register(OhmegaKeyMappings.EDIT_NUDGE_RIGHT);
+        event.register(OhmegaKeyMappings.EDIT_NUDGE_UP);
+        event.register(OhmegaKeyMappings.EDIT_REDO);
+        event.register(OhmegaKeyMappings.EDIT_SHOW_LINES);
+        event.register(OhmegaKeyMappings.EDIT_UNDO);
+        event.register(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY);
+        event.register(OhmegaKeyMappings.OPEN_EDIT_UI);
     }
 
     @SubscribeEvent

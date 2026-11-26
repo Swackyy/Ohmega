@@ -52,10 +52,6 @@ public final class AccessoryTypePredicateArgument extends ParserBasedArgument<Ac
 
     private final boolean referenceableOnly;
 
-    /**
-     * Internal constructor, use {@link #any()} and {@link #referenceable()}
-     * @param referenceableOnly controls whether we should allow parsing and validation for types marked with {@link AccessoryType#allowReference()}
-     */
     private AccessoryTypePredicateArgument(boolean referenceableOnly) {
         Grammar<Result> grammar;
 
@@ -70,17 +66,12 @@ public final class AccessoryTypePredicateArgument extends ParserBasedArgument<Ac
         this.referenceableOnly = referenceableOnly;
     }
 
-    /**
-     * Creates the {@link Grammar} parsing instances, used internally to create {@code static} fields {@link #ANY_GRAMMAR} and {@link #REFERENCEABLE_GRAMMAR}
-     * @param referenceableOnly controls whether we should allow parsing and validation for types marked with {@link AccessoryType#allowReference()}
-     * @return grammar rules and parsing schematic for this instance
-     */
     private static Grammar<Result> createGrammar(boolean referenceableOnly) {
         Dictionary<StringReader> rules = new Dictionary<>();
 
+        Atom<Result> elementAtom = Atom.of("element");
         Atom<Unit> wildcardAtom = Atom.of("wildcard");
         Atom<Result> negationAtom = Atom.of("negation");
-        Atom<Result> elementAtom = Atom.of("element");
 
         NamedRule<StringReader, Identifier> idRule = rules.put(Atom.of("id"), IdentifierParseRule.INSTANCE);
 
@@ -153,7 +144,7 @@ public final class AccessoryTypePredicateArgument extends ParserBasedArgument<Ac
     }
 
     /**
-     * Retrieves the {@code Predicate<AccessoryType>} from the command via named lookup
+     * Retrieve the {@code Predicate<AccessoryType>} from the command via named lookup
      * @param context provided with {@link ArgumentBuilder#executes(Command)}
      * @param name key for the type predicate in the command
      * @return the type predicate present in the command, {@link NonNull} as it will simply throw if an instance with the given {@code name} is not found

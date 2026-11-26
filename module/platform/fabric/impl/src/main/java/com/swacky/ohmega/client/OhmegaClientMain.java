@@ -1,25 +1,25 @@
 package com.swacky.ohmega.client;
 
-import com.swacky.ohmega.api.IOhmegaEntrypoint;
 import com.swacky.ohmega.api.client.OhmegaClient;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderers;
+import com.swacky.ohmega.api.common.IOhmegaEntrypoint;
 import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.network.S2C.SyncDataPacket;
-import com.swacky.ohmega.api.network.S2C.SyncHiddenPacket;
-import com.swacky.ohmega.api.network.S2C.SyncKeybindUsePacket;
-import com.swacky.ohmega.api.network.S2C.SyncSlotsPacket;
-import com.swacky.ohmega.api.network.S2C.SyncStacksPacket;
-import com.swacky.ohmega.api.network.S2C.SyncTypesPacket;
-import com.swacky.ohmega.api.util.LogicalSide;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import com.swacky.ohmega.api.common.util.LogicalSide;
 import com.swacky.ohmega.client.config.OhmegaClientConfigImpl;
 import com.swacky.ohmega.client.event.ClientEvents;
 import com.swacky.ohmega.client.model.HaloModel;
+import com.swacky.ohmega.client.network.OhmegaClientPacketHandlers;
 import com.swacky.ohmega.client.renderer.HaloRenderer;
 import com.swacky.ohmega.client.screen.widget.CrowdinButton;
 import com.swacky.ohmega.common.OhmegaMain;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import net.fabricmc.api.ClientModInitializer;
@@ -56,32 +56,32 @@ public final class OhmegaClientMain implements ClientModInitializer {
         // Networking
         // Receive
         ClientPlayNetworking.registerGlobalReceiver(SyncDataPacket.TYPE, (packet, _) ->
-                OhmegaNetworking.S2C.handleSyncData(packet));
+                OhmegaClientPacketHandlers.handleSyncData(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncHiddenPacket.TYPE, (packet, _) ->
-                OhmegaNetworking.S2C.handleSyncHidden(packet));
+                OhmegaClientPacketHandlers.handleSyncHidden(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncKeybindUsePacket.TYPE, (packet, _) ->
-                OhmegaNetworking.S2C.handleSyncKeybindUse(packet));
+                OhmegaClientPacketHandlers.handleSyncKeybindUse(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncSlotsPacket.TYPE, (packet, _) ->
-                OhmegaNetworking.S2C.handleSyncSlots(packet));
+                OhmegaClientPacketHandlers.handleSyncSlots(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncStacksPacket.TYPE, (packet, _) ->
-                OhmegaNetworking.S2C.handleSyncStacks(packet));
+                OhmegaClientPacketHandlers.handleSyncStacks(packet));
         ClientConfigurationNetworking.registerGlobalReceiver(SyncTypesPacket.TYPE, (packet, context) ->
-                OhmegaNetworking.S2C.handleSyncTypes(packet, context.packetListener().receivedRegistries));
+                OhmegaClientPacketHandlers.handleSyncTypes(packet, context.packetListener().receivedRegistries));
 
         // Registration
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_MAGNETICS);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_NUDGE_DOWN);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_NUDGE_LEFT);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_NUDGE_RIGHT);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_NUDGE_UP);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_REDO);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_SHOW_LINES);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.EDIT_UNDO);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.OPEN_ACCESSORY_INVENTORY);
-        KeyMappingHelper.registerKeyMapping(OhmegaBinds.OPEN_EDIT_UI);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_MAGNETICS);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_NUDGE_DOWN);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_NUDGE_LEFT);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_NUDGE_RIGHT);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_NUDGE_UP);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_REDO);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_SHOW_LINES);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.EDIT_UNDO);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY);
+        KeyMappingHelper.registerKeyMapping(OhmegaKeyMappings.OPEN_EDIT_UI);
 
         // Rendering
-        AccessoryRenderers.registerLiving(OhmegaItems.getAngelRing(), HaloRenderer::new);
+        AccessoryRenderers.register(OhmegaItems.getAngelRing(), HaloRenderer::new);
         ModelLayerRegistry.registerModelLayer(HaloModel.LOCATION, HaloModel::createDefinition);
 
         FabricLoader loader = FabricLoader.getInstance();

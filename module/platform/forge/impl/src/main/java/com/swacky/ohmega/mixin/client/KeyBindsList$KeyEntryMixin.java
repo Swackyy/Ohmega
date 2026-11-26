@@ -1,7 +1,7 @@
 package com.swacky.ohmega.mixin.client;
 
 import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsList;
 import net.minecraft.network.chat.Component;
@@ -25,7 +25,7 @@ abstract class KeyBindsList$KeyEntryMixin extends KeyBindsList.Entry {
             at = @At(
                     value = "RETURN"))
     private void KeyMapping(KeyBindsList list, KeyMapping mapping, Component name, CallbackInfo ci) {
-        if (OhmegaBinds.isInstance(mapping)) {
+        if (OhmegaKeyMappings.isInstance(mapping)) {
             String key = mapping.getName();
             int index = key.lastIndexOf('_');
             this.name = Component.translatable(

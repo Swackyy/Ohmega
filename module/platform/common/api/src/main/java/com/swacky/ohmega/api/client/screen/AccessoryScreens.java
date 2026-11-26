@@ -1,22 +1,24 @@
 package com.swacky.ohmega.api.client.screen;
 
+import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
 import com.swacky.ohmega.api.client.event.OhmegaClientHooks;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.client.ui.AccessoryExtensions;
 import com.swacky.ohmega.api.common.menu.AccessoryMenuExtension;
 import com.swacky.ohmega.api.common.menu.AccessoryMenus;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.menu.IAccessoryMenu;
+import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -28,18 +30,7 @@ import java.util.function.Consumer;
  * </ul>
  */
 public final class AccessoryScreens {
-    /**
-     * Asserts that the passed {@link AbstractContainerScreen} implements {@link IAccessoryScreen}, otherwise {@code throw}s
-     * @param screen vanilla screen instance to assert
-     * @return the cast {@link IAccessoryScreen}
-     */
-    public static @NonNull IAccessoryScreen assertImplementation(@NonNull AbstractContainerScreen<?> screen) {
-        if (screen instanceof IAccessoryScreen accessoryScreen) {
-            return accessoryScreen;
-        } else {
-            throw new IllegalArgumentException("Screen " + screen.getClass().getCanonicalName() + " does not implement " + IAccessoryScreen.class.getCanonicalName());
-        }
-    }
+    private AccessoryScreens() {}
 
     /**
      * Applies the offset to the {@link AccessorySlot}s so they appear in the correct place in the inventory
@@ -59,17 +50,122 @@ public final class AccessoryScreens {
     }
 
     /**
+     * Check whether the current effective screen is both an accessory screen and its widgets are visible.
+     * This is here as to defer loading to prevent logical side load errors when running on a dedicated server
+     * @return {@code true} if we should render accessory related widgets, {@code false} otherwise
+     */
+    public static boolean areExtensionWidgetsVisible() {
+        Screen screen = getEffectiveScreen();
+
+        if (screen instanceof IAccessoryScreen accessoryScreen) {
+            return accessoryScreen.areAccessoryExtensionWidgetsVisible();
+        }
+
+        return false;
+    }
+
+    /**
+     * Asserts that the passed {@link AbstractContainerScreen} implements {@link IAccessoryScreen}, otherwise {@code throw}s
+     * @param screen vanilla screen instance to assert
+     * @return the cast {@link IAccessoryScreen}
+     */
+    public static @NonNull IAccessoryScreen assertImplementation(@NonNull AbstractContainerScreen<?> screen) {
+        if (screen instanceof IAccessoryScreen accessoryScreen) {
+            return accessoryScreen;
+        } else {
+            throw new IllegalArgumentException("Screen " + screen.getClass().getCanonicalName() + " does not implement " + IAccessoryScreen.class.getCanonicalName());
+        }
+    }
+
+    /**
      * Called by {@link #onConstruct(AbstractContainerScreen)} and will usually not need to be invoked manually
      * @param screen parent screen
      * @param menuExtension the {@link AccessoryMenuExtension} attached to the parent screen's menu
      * @param accessoryScreen cast version of the {@code screen} to {@link IAccessoryScreen}
      * @return the screen extension that has been attached to the given {@link IAccessoryScreen}
      */
-    public static AccessoryScreenExtension attachExtension(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryMenuExtension menuExtension, @NonNull IAccessoryScreen accessoryScreen) {
+    public static AccessoryScreenExtension attachExtension(
+            @NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryMenuExtension menuExtension, @NonNull IAccessoryScreen accessoryScreen) {
         AccessoryScreenExtension extension = AccessoryExtensions.getActiveScreenFactory().construct(screen, menuExtension);
 
         accessoryScreen.setAccessoryExtension(extension);
         return extension;
+    }
+
+    /**
+     * Initialises certain fields and other data that would usually be performed in {@link Screen#init()}
+     * @param screen parent screen
+     * @param extension the {@link AccessoryScreenExtension} attached to the parent screen
+     * @param consumer a callback used to add widgets to the parent screen
+     */
+    public static void doExtensionInit(
+            @NonNull Screen screen, @NonNull AccessoryScreenExtension extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
+        ArrayList<AbstractWidget> overlayWidgets = extension.getOverlayWidgets();
+
+        overlayWidgets.clear();
+
+        AccessoryScreenExtension.WidgetAdder adder = new AccessoryScreenExtension.WidgetAdder(consumer, overlayWidgets);
+
+        if (!OhmegaClientHooks.extensionInitPre(extension, adder)) {
+            extension.initExtension(adder);
+
+            for (AbstractWidget widget : overlayWidgets) {
+                screen.children.add(widget);
+                screen.narratables.add(widget);
+            }
+
+            OhmegaClientHooks.extensionInitPost(extension, adder);
+        }
+    }
+
+    /**
+     * Gets the effective {@link ButtonStyle} and {@link LazyPosition} to use for the accessory extension toggle button
+     * @param accessoryScreen cast version of the {@code screen} to {@link IAccessoryScreen}
+     * @param style current button style to use
+     * @return a non-null {@link Pair} of the effective button style, and position to use.
+     * The position is only null when the  button style is {@link ButtonStyle#HIDDEN}
+     */
+    public static @NonNull Pair<@NonNull ButtonStyle, @Nullable LazyPosition> getEffectiveExtensionToggleButtonValues(
+            @NonNull IAccessoryScreen accessoryScreen, @NonNull ButtonStyle style) {
+        LazyPosition position = accessoryScreen.getAccessoryExtensionToggleButtonPosition(style);
+
+        if (position != null) {
+            return Pair.of(style, position);
+        }
+
+        if (style != ButtonStyle.DEFAULT) {
+            position = accessoryScreen.getAccessoryExtensionToggleButtonPosition(ButtonStyle.DEFAULT);
+
+            if (position != null) {
+                return Pair.of(ButtonStyle.DEFAULT, position);
+            }
+        }
+
+        return Pair.of(ButtonStyle.HIDDEN, null);
+    }
+
+    /**
+     * Retrieve the "effective" screen if possible.
+     * In more detail, if the current forefront screen is an {@link IEmbeddingScreen}, will return {@link IEmbeddingScreen#getEmbeddedScreen()},
+     * however if that fails, it will simply return {@link Gui#screen()}
+     * @param screen the screen to test/extract the effective screen from
+     * @return the use-effective accessory screen
+     */
+    public static @Nullable Screen getEffectiveScreen(@Nullable Screen screen) {
+        if (screen instanceof IEmbeddingScreen embeddedScreen) {
+            return embeddedScreen.getEmbeddedScreen();
+        }
+
+        return screen;
+    }
+
+    /**
+     * Retrieve the "effective" screen if possible
+     * @apiNote This method is just a shortcut to {@link #getEffectiveScreen(Screen)} passing the currently displayed screen as the parameter
+     * @return the use-effective accessory screen
+     */
+    public static @Nullable Screen getEffectiveScreen() {
+        return getEffectiveScreen(Minecraft.getInstance().gui.screen());
     }
 
     /**
@@ -95,59 +191,10 @@ public final class AccessoryScreens {
     }
 
     /**
-     * Retrieve the "effective" screen if possible.
-     * In more detail, if the current forefront screen is an {@link IEmbeddingScreen}, will return {@link IEmbeddingScreen#getEmbeddedScreen()},
-     * however if that fails, it will simply return {@link Gui#screen()}
-     * @param screen the screen to test/extract the effective screen from
-     * @return the use-effective accessory screen
-     */
-    public static @Nullable Screen getEffectiveScreen(Screen screen) {
-        if (screen instanceof IEmbeddingScreen embeddedScreen) {
-            return embeddedScreen.getEmbeddedScreen();
-        }
-
-        return screen;
-    }
-
-    /**
-     * Retrieve the "effective" screen if possible
-     * @apiNote This method is just a shortcut to {@link #getEffectiveScreen(Screen)} passing the currently displayed screen as the parameter
-     * @return the use-effective accessory screen
-     */
-    public static @Nullable Screen getEffectiveScreen() {
-        return getEffectiveScreen(Minecraft.getInstance().gui.screen());
-    }
-
-    /**
-     * Initialises certain fields and other data that would usually be performed in {@link Screen#init()}
-     * @param screen parent screen
-     * @param extension the {@link AccessoryScreenExtension} attached to the parent screen
-     * @param consumer a callback used to add widgets to the parent screen
-     */
-    public static void doExtensionInit(Screen screen, AccessoryScreenExtension extension, Consumer<AbstractWidget> consumer) {
-        List<AbstractWidget> overlayWidgets = extension.getOverlayWidgets();
-
-        overlayWidgets.clear();
-
-        AccessoryScreenExtension.WidgetAdder adder = new AccessoryScreenExtension.WidgetAdder(consumer, overlayWidgets);
-
-        if (!OhmegaClientHooks.extensionInitPre(extension, adder)) {
-            extension.initExtension(adder);
-
-            for (AbstractWidget widget : overlayWidgets) {
-                screen.children.add(widget);
-                screen.narratables.add(widget);
-            }
-
-            OhmegaClientHooks.extensionInitPost(extension, adder);
-        }
-    }
-
-    /**
      * Called when slots are re-built, used to realign the slots and other renderables
      * @param accessoryMenu parent menu as an {@link IAccessoryMenu}
      */
-    public static void onRebuildSlots(IAccessoryMenu accessoryMenu) {
+    public static void onRebuildSlots(@NonNull IAccessoryMenu accessoryMenu) {
         if (AccessoryScreens.getEffectiveScreen() instanceof AbstractContainerScreen<?> screen) {
             IAccessoryScreen accessoryScreen = AccessoryScreens.assertImplementation(screen);
 
@@ -160,21 +207,6 @@ public final class AccessoryScreens {
             }
         }
 
-        ClientCallbacks.reloadRegisteredKeybinds(Minecraft.getInstance().options::load);
-    }
-
-    /**
-     * Check whether the current effective screen is both an accessory screen and its widgets are visible.
-     * This is here as to defer loading to prevent logical side load errors when running on a dedicated server
-     * @return {@code true} if we should render accessory related widgets, {@code false} otherwise
-     */
-    public static boolean areExtensionWidgetsVisible() {
-        Screen screen = getEffectiveScreen();
-
-        if (screen instanceof IAccessoryScreen accessoryScreen) {
-            return accessoryScreen.areAccessoryExtensionWidgetsVisible();
-        }
-
-        return false;
+        OhmegaKeyMappings.reloadRegisteredKeybinds(Minecraft.getInstance().options::load);
     }
 }

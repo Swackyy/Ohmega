@@ -12,6 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -22,76 +23,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Holds data related to accessory items
+ * Holds data and provides methods related to accessory items
  */
 public final class Accessories {
     private static final @NonNull Map<Item, Accessory> BOUND_ACCESSORIES = new IdentityHashMap<>();
     private static final @NonNull Map<Item, List<AccessoryType>> BOUND_TYPES = new IdentityHashMap<>();
     private static final @NonNull List<Item> TO_TYPE_QUERY = new ArrayList<>();
 
-    /**
-     * Retrieves a list of the accessory's possible effective {@link AccessoryType},
-     * with values in ascending order of priority index
-     * @param item the item to find the effective {@link AccessoryType} of
-     * @return the {@link AccessoryType} of lowest priority index bound to the given accessory, or,
-     * if no type can be found (including such a case where the item is not an accessory), then {@link AccessoryType#NONE}
-     * @apiNote Only used internally as this method is more expensive than querying the cached value
-     * generated from this with {@link #getType(LivingEntity, Item)}
-     */
-    @SuppressWarnings("deprecation")
-    private static @NonNull List<AccessoryType> getEffectiveTypes(@NonNull Item item) {
-        List<AccessoryType> list = new ArrayList<>();
-
-        // 1. Linearly collect matching types without worrying about order yet
-        for (Map.Entry<AccessoryType, TagKey<Item>> entry : OhmegaTags.getTags().entrySet()) {
-            AccessoryType candidate = entry.getKey();
-            if (candidate.allowReference() && item.builtInRegistryHolder().is(entry.getValue())) {
-                list.add(candidate);
-            }
-        }
-
-        list.sort(Comparator.comparingInt(AccessoryType::getTypePriority));
-
-        BooleanObjectPair<AccessoryType> override = AccessoryTypeManager.getTypeOverride(item);
-
-        if (override != null && (override.leftBoolean() || list.isEmpty())) {
-            list.addFirst(override.right());
-        }
-
-        return list;
-    }
-
-    /**
-     * @param item the item to get the binding of
-     * @return the {@link Accessory} binding
-     */
-    public static @Nullable Accessory get(@NonNull Item item) {
-        Accessory candidate = BOUND_ACCESSORIES.get(item);
-
-        if (candidate != null) {
-            return candidate;
-        }
-
-        if (item instanceof IAccessory binding) {
-            Accessory accessory = new Accessory(binding);
-
-            BOUND_ACCESSORIES.put(item, accessory);
-            BOUND_TYPES.put(item, getEffectiveTypes(item));
-            return accessory;
-        }
-
-        return null;
-    }
-
-    /**
-     * Check if an item is registered as an accessory, either by implementing {@link Accessory} in your {@link Item} class
-     * or by calling {@link #bind(Item, IAccessory)},
-     * @param item the item to check if it is bound
-     * @return {@code true} if the {@link Item} class implements {@link Accessory} or is accessory bound by code ({@link #bind(Item, IAccessory)}
-     */
-    public static boolean isBound(@NonNull Item item) {
-        return BOUND_ACCESSORIES.containsKey(item) || item instanceof IAccessory;
-    }
+    private Accessories() {}
 
     /**
      * Use this to bind an {@link Accessory} instance to an {@link Item}, essentially turning it into an accessory.
@@ -117,24 +56,60 @@ public final class Accessories {
     }
 
     /**
-     * Used internally to cache the effective {@link AccessoryType}s of every
+     * @param item the item to get the binding of
+     * @return the {@link Accessory} binding
      */
-    public static void surveyRegistry() {
-        BOUND_TYPES.clear();
+    public static @Nullable Accessory get(@NonNull Item item) {
+        Accessory candidate = BOUND_ACCESSORIES.get(item);
 
-        for (Item item : BuiltInRegistries.ITEM) {
-            if (item instanceof IAccessory accessory) {
-                bind(item, accessory);
-            }
+        if (candidate != null) {
+            return candidate;
         }
 
-        for (Item item : TO_TYPE_QUERY) {
+        if (item instanceof IAccessory binding) {
+            Accessory accessory = new Accessory(binding);
+
+            BOUND_ACCESSORIES.put(item, accessory);
             BOUND_TYPES.put(item, getEffectiveTypes(item));
+            return accessory;
         }
+
+        return null;
     }
 
     /**
-     * Retrieves the accessory's effective {@link AccessoryType}
+     * Retrieve a list of the accessory's possible effective {@link AccessoryType},
+     * with values in ascending order of priority index
+     * @param item the item to find the effective {@link AccessoryType} of
+     * @return the {@link AccessoryType} of lowest priority index bound to the given accessory, or,
+     * if no type can be found (including such a case where the item is not an accessory), then {@link AccessoryType#NONE}
+     * @apiNote Only used internally as this method is more expensive than querying the cached value
+     * generated from this with {@link #getType(LivingEntity, Item)}
+     */
+    @SuppressWarnings("deprecation")
+    private static @NonNull List<AccessoryType> getEffectiveTypes(@NonNull Item item) {
+        List<AccessoryType> list = new ArrayList<>();
+
+        for (Map.Entry<AccessoryType, TagKey<Item>> entry : OhmegaTags.getTags().entrySet()) {
+            AccessoryType candidate = entry.getKey();
+            if (candidate.allowReference() && item.builtInRegistryHolder().is(entry.getValue())) {
+                list.add(candidate);
+            }
+        }
+
+        list.sort(Comparator.comparingInt(AccessoryType::getTypePriority));
+
+        BooleanObjectPair<AccessoryType> override = AccessoryTypeManager.getTypeOverride(item);
+
+        if (override != null && (override.leftBoolean() || list.isEmpty())) {
+            list.addFirst(override.second());
+        }
+
+        return list;
+    }
+
+    /**
+     * Retrieve the accessory's effective {@link AccessoryType}
      * @param item the item to find the effective {@link AccessoryType} of
      * @return the {@link AccessoryType} of lowest priority index bound to the given accessory, or,
      * if no type can be found (including such a case where the item is not an accessory), then {@link AccessoryType#NONE}
@@ -172,6 +147,16 @@ public final class Accessories {
     }
 
     /**
+     * Check if an item is registered as an accessory, either by implementing {@link Accessory} in your {@link Item} class
+     * or by calling {@link #bind(Item, IAccessory)},
+     * @param item the item to check if it is bound
+     * @return {@code true} if the {@link Item} class implements {@link Accessory} or is accessory bound by code ({@link #bind(Item, IAccessory)}
+     */
+    public static boolean isBound(@NonNull Item item) {
+        return BOUND_ACCESSORIES.containsKey(item) || item instanceof IAccessory;
+    }
+
+    /**
      * Checks the surveyed data for if a given {@link AccessoryType} actually has any accessory items bound with it
      * @param type the {@link AccessoryType} to check the usage of
      * @return {@code true} if the type is used at all, does not include cascading and as such only views the immediate bound type, {@code false} otherwise
@@ -184,5 +169,20 @@ public final class Accessories {
         }
 
         return false;
+    }
+
+    @ApiStatus.Internal
+    public static void surveyRegistry() {
+        BOUND_TYPES.clear();
+
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (item instanceof IAccessory accessory) {
+                bind(item, accessory);
+            }
+        }
+
+        for (Item item : TO_TYPE_QUERY) {
+            BOUND_TYPES.put(item, getEffectiveTypes(item));
+        }
     }
 }

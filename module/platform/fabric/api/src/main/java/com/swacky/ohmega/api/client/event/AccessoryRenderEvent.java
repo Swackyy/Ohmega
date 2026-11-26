@@ -14,7 +14,7 @@ public final class AccessoryRenderEvent {
                 }
         );
 
-        void process(AccessoryRenderContext<?, ?> context);
+        void process(AccessoryRenderContext context);
     }
 
     public interface Pre {
@@ -30,6 +30,6 @@ public final class AccessoryRenderEvent {
             }
         );
 
-        boolean process(AccessoryRenderContext<?, ?> context);
+        boolean process(AccessoryRenderContext context);
     }
 }

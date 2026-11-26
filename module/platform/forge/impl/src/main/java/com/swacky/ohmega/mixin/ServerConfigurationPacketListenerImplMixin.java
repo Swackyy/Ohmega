@@ -1,7 +1,7 @@
 package com.swacky.ohmega.mixin;
 
-import com.swacky.ohmega.api.network.S2C.SyncTypesPacket;
-import com.swacky.ohmega.network.OhmegaNetworkingImpl;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import com.swacky.ohmega.common.network.OhmegaNetworkingImpl;
 import net.minecraft.network.Connection;
 import net.minecraft.network.TickablePacketListener;
 import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;

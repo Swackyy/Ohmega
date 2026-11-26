@@ -32,6 +32,8 @@ import java.util.function.Consumer;
  * </ul>
  */
 public final class AccessoryMenus {
+    private AccessoryMenus() {}
+
     /**
      * Asserts that the passed {@link AbstractContainerMenu} implements {@link IAccessoryMenu}, otherwise {@code throw}s
      * @param menu vanilla menu instance to assert
@@ -43,6 +45,26 @@ public final class AccessoryMenus {
         } else {
             throw new IllegalArgumentException("Menu " + menu.getClass().getCanonicalName() + " does not implement " + IAccessoryMenu.class.getCanonicalName());
         }
+    }
+
+    /**
+     * Called by {@link #onConstruct(AbstractContainerMenu, Player)} and will usually not need to be invoked manually
+     * @param menu parent menu
+     * @param owner player which this menu belongs
+     * @param accessoryMenu cast version of the {@code menu} to {@link IAccessoryMenu}
+     * @return the menu extension that has been attached to the given {@link IAccessoryMenu}
+     */
+    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner, @NonNull IAccessoryMenu accessoryMenu) {
+        AccessoryMenuExtension extension;
+
+        if (owner.level().isClientSide()) {
+            extension = AccessoryExtensions.getActiveMenuFactory().construct(menu, owner);
+        } else {
+            extension = new ServerAccessoryMenuExtension(menu, owner);
+        }
+
+        accessoryMenu.setAccessoryExtension(extension);
+        return extension;
     }
 
     /**
@@ -93,26 +115,6 @@ public final class AccessoryMenus {
     }
 
     /**
-     * Called by {@link #onConstruct(AbstractContainerMenu, Player)} and will usually not need to be invoked manually
-     * @param menu parent menu
-     * @param owner player which this menu belongs
-     * @param accessoryMenu cast version of the {@code menu} to {@link IAccessoryMenu}
-     * @return the menu extension that has been attached to the given {@link IAccessoryMenu}
-     */
-    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner, @NonNull IAccessoryMenu accessoryMenu) {
-        AccessoryMenuExtension extension;
-
-        if (owner.level().isClientSide()) {
-            extension = AccessoryExtensions.getActiveMenuFactory().construct(menu, owner);
-        } else {
-            extension = new ServerAccessoryMenuExtension(menu, owner);
-        }
-
-        accessoryMenu.setAccessoryExtension(extension);
-        return extension;
-    }
-
-    /**
      * This must be called at the end of your target menu's constructor to assign the accessory extension and add slots.
      * The logic handled here is split into separate functions above because it may be useful at times to only run parts of the construction
      * @param menu parent menu
@@ -123,6 +125,23 @@ public final class AccessoryMenus {
         AccessoryMenuExtension extension = attachExtension(menu, owner, assertImplementation(menu));
 
         extension.setSlots(createSlots(menu, owner, extension::createSlot, menu::addSlot));
+    }
+
+    /**
+     * This should be the return value of your target menu's {@link AbstractContainerMenu#quickMoveStack(Player, int)}.
+     * You could always use a custom method however the built-in one handles every case needed for Ohmega to work well
+     * See {@link InventoryMenu#quickMoveStack(Player, int)} for an example of a fallback
+     * @param menu Menu we are moving a stack in, usually supplied by caller {@code this} instance
+     * @param player supplied by method override: player which this menu belongs
+     * @param index supplied by method override: slot index we are moving from
+     * @return {@link ItemStack} after moving, or {@code null} on failing, at which point you should rely on a fallback
+     */
+    public static @Nullable ItemStack onQuickMoveStack(@NonNull AbstractContainerMenu menu, @NonNull Player player, int index) {
+        if (assertImplementation(menu).isAccessoryExtensionVisible()) {
+            return quickMoveStack(menu, player, index);
+        }
+
+        return null;
     }
 
     /**
@@ -159,32 +178,6 @@ public final class AccessoryMenus {
 
         if (extension != null) {
             extension.setSlots(createSlots(menu, owner, extension::createSlot, menu::addSlot));
-        }
-    }
-
-    /**
-     * Attempts to re-build the accessory slots for the {@link InventoryMenu} and the currently opened menu if the passed {@code entity} is a {@link Player}.
-     * @param entity owner of the menu(s),this takes in a {@link LivingEntity}, as to reduce code verbosity
-     *               by eliminating the need to assert the entity is a {@link Player} on every invocation
-     * @apiNote If successful and on the client, this will also call {@link AccessoryScreens#onRebuildSlots(IAccessoryMenu)}
-     */
-    public static void tryRebuildSlots(@NonNull LivingEntity entity) {
-        if (entity instanceof Player player) {
-            AbstractContainerMenu currentMenu = player.containerMenu;
-
-            if (currentMenu instanceof IAccessoryMenu accessoryMenu) {
-                rebuildSlots(currentMenu, player);
-
-                if (player.level().isClientSide()) {
-                    AccessoryScreens.onRebuildSlots(accessoryMenu);
-                }
-            }
-
-            AbstractContainerMenu inventoryMenu = player.inventoryMenu;
-
-            if (currentMenu != inventoryMenu && inventoryMenu instanceof IAccessoryMenu) {
-                rebuildSlots(inventoryMenu, player);
-            }
         }
     }
 
@@ -288,6 +281,32 @@ public final class AccessoryMenus {
         return stack0;
     }
 
+    /**
+     * Attempts to re-build the accessory slots for the {@link InventoryMenu} and the currently opened menu if the passed {@code entity} is a {@link Player}.
+     * @param entity owner of the menu(s),this takes in a {@link LivingEntity}, as to reduce code verbosity
+     *               by eliminating the need to assert the entity is a {@link Player} on every invocation
+     * @apiNote If successful and on the client, this will also call {@link AccessoryScreens#onRebuildSlots(IAccessoryMenu)}
+     */
+    public static void tryRebuildSlots(@NonNull LivingEntity entity) {
+        if (entity instanceof Player player) {
+            AbstractContainerMenu currentMenu = player.containerMenu;
+
+            if (currentMenu instanceof IAccessoryMenu accessoryMenu) {
+                rebuildSlots(currentMenu, player);
+
+                if (player.level().isClientSide()) {
+                    AccessoryScreens.onRebuildSlots(accessoryMenu);
+                }
+            }
+
+            AbstractContainerMenu inventoryMenu = player.inventoryMenu;
+
+            if (currentMenu != inventoryMenu && inventoryMenu instanceof IAccessoryMenu) {
+                rebuildSlots(inventoryMenu, player);
+            }
+        }
+    }
+
     // todo: try splitting to allow for injection points possibly? would improve compatibility
     /**
      * The default {@code quickMoveStack} implementation, supporting both when the menu is visible and hidden
@@ -379,22 +398,5 @@ public final class AccessoryMenus {
         }
 
         return ItemStack.EMPTY;
-    }
-
-    /**
-     * This should be the return value of your target menu's {@link AbstractContainerMenu#quickMoveStack(Player, int)}.
-     * You could always use a custom method however the built-in one handles every case needed for Ohmega to work well
-     * See {@link InventoryMenu#quickMoveStack(Player, int)} for an example of a fallback
-     * @param menu Menu we are moving a stack in, usually supplied by caller {@code this} instance
-     * @param player supplied by method override: player which this menu belongs
-     * @param index supplied by method override: slot index we are moving from
-     * @return {@link ItemStack} after moving, or {@code null} on failing, at which point you should rely on a fallback
-     */
-    public static @Nullable ItemStack onQuickMoveStack(@NonNull AbstractContainerMenu menu, @NonNull Player player, int index) {
-        if (assertImplementation(menu).isAccessoryExtensionVisible()) {
-            return quickMoveStack(menu, player, index);
-        }
-
-        return null;
     }
 }

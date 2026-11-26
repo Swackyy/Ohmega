@@ -2,9 +2,9 @@ package com.swacky.ohmega.datagen.client.lang.locale;
 
 import com.swacky.ohmega.api.client.OhmegaClient;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
-import com.swacky.ohmega.api.client.init.OhmegaBinds;
-import com.swacky.ohmega.api.client.screen.widget.FlipEntityButton;
-import com.swacky.ohmega.api.client.screen.widget.ToggleExtensionButton;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
+import com.swacky.ohmega.client.screen.widget.FlipEntityButton;
+import com.swacky.ohmega.client.screen.widget.ToggleExtensionButton;
 import com.swacky.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.command.CommandUtils;
@@ -22,7 +22,7 @@ import com.swacky.ohmega.common.command.node.TypesCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractHelpCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 import com.swacky.ohmega.datagen.client.lang.InternalLangHelper;
 import com.swacky.ohmega.datagen.client.lang.OhmegaLangProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -395,18 +395,18 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
 
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
-        internalHelper.add(OhmegaBinds.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaBinds.CATEGORY_ACCESSORY_TYPES, "Ohmega - Accessory Types");
-        internalHelper.add(OhmegaBinds.EDIT_MAGNETICS, "Edit UI Magnetics");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_DOWN, "Edit UI Nudge Down");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_LEFT, "Edit UI Nudge Left");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_RIGHT, "Edit UI Nudge Right");
-        internalHelper.add(OhmegaBinds.EDIT_NUDGE_UP, "Edit UI Nudge Up");
-        internalHelper.add(OhmegaBinds.EDIT_REDO, "Edit UI Redo");
-        internalHelper.add(OhmegaBinds.EDIT_SHOW_LINES, "Edit UI Show Distance Lines");
-        internalHelper.add(OhmegaBinds.EDIT_UNDO, "Edit UI Undo");
-        internalHelper.add(OhmegaBinds.OPEN_ACCESSORY_INVENTORY, "Open/Close Accessory Inventory");
-        internalHelper.add(OhmegaBinds.OPEN_EDIT_UI, "Open/Close Extension Edit UI");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmega - Accessory Types");
+        internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Edit UI Magnetics");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Edit UI Nudge Down");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Edit UI Nudge Left");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_RIGHT, "Edit UI Nudge Right");
+        internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_UP, "Edit UI Nudge Up");
+        internalHelper.add(OhmegaKeyMappings.EDIT_REDO, "Edit UI Redo");
+        internalHelper.add(OhmegaKeyMappings.EDIT_SHOW_LINES, "Edit UI Show Distance Lines");
+        internalHelper.add(OhmegaKeyMappings.EDIT_UNDO, "Edit UI Undo");
+        internalHelper.add(OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY, "Open/Close Accessory Inventory");
+        internalHelper.add(OhmegaKeyMappings.OPEN_EDIT_UI, "Open/Close Extension Edit UI");
 
         // Toast
         internalHelper.addToast(KEY_TOAST_TRANSLATION_TITLE, "Ohmega translations");

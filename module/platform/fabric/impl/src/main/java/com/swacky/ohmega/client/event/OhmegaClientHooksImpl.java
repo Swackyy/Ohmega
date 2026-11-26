@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("unused")
-public class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
+public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
     public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
         AccessoryExtensionExtractEvent.Post.EVENT.invoker().process(gui, extension);
@@ -40,12 +40,12 @@ public class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     }
 
     @Override
-    public void renderAccessoryPost(@NonNull AccessoryRenderContext<?, ?> context) {
+    public void renderAccessoryPost(@NonNull AccessoryRenderContext context) {
         AccessoryRenderEvent.Post.EVENT.invoker().process(context);
     }
 
     @Override
-    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext<?, ?> context) {
+    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext context) {
         return AccessoryRenderEvent.Pre.EVENT.invoker().process(context);
     }
 }

@@ -7,8 +7,8 @@ import com.swacky.ohmega.api.common.event.OhmegaHooks;
 import com.swacky.ohmega.api.common.init.OhmegaCriteriaTriggers;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.init.OhmegaDataComponents;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.util.OhmegaPlatform;
+import com.swacky.ohmega.api.common.network.OhmegaNetworking;
+import com.swacky.ohmega.api.common.util.OhmegaPlatform;
 import com.swacky.ohmega.common.command.node.ClearCommand;
 import com.swacky.ohmega.common.command.node.DebugCommand;
 import com.swacky.ohmega.common.command.node.ItemCommand;
@@ -17,7 +17,7 @@ import com.swacky.ohmega.common.command.node.SlotsCommand;
 import com.swacky.ohmega.common.command.node.TypesCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractDebugCommand;
 import com.swacky.ohmega.common.command.node.base.AbstractItemCommand;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
 
 public final class OhmegaBootstrap {
     public static final String MODID = "ohmega";

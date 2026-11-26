@@ -1,24 +1,24 @@
 package com.swacky.ohmega.common;
 
-import com.swacky.ohmega.api.IOhmegaEntrypoint;
+import com.swacky.ohmega.api.common.IOhmegaEntrypoint;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import com.swacky.ohmega.api.common.command.argument.AccessoryTypeArgument;
 import com.swacky.ohmega.api.common.command.argument.AccessoryTypePredicateArgument;
-import com.swacky.ohmega.api.network.C2S.KeybindUsePacket;
-import com.swacky.ohmega.api.network.C2S.SetExtensionVisiblePacket;
-import com.swacky.ohmega.api.network.C2S.SetHiddenPacket;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.network.S2C.SyncDataPacket;
-import com.swacky.ohmega.api.network.S2C.SyncHiddenPacket;
-import com.swacky.ohmega.api.network.S2C.SyncKeybindUsePacket;
-import com.swacky.ohmega.api.network.S2C.SyncSlotsPacket;
-import com.swacky.ohmega.api.network.S2C.SyncStacksPacket;
-import com.swacky.ohmega.api.network.S2C.SyncTypesPacket;
-import com.swacky.ohmega.api.util.LogicalSide;
+import com.swacky.ohmega.api.common.network.packet.c2s.KeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetExtensionVisiblePacket;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import com.swacky.ohmega.api.common.util.LogicalSide;
 import com.swacky.ohmega.common.config.OhmegaServerConfigImpl;
 import com.swacky.ohmega.common.event.CommonEvents;
 import com.swacky.ohmega.common.init.OhmegaDataAttachmentsImpl;
+import com.swacky.ohmega.common.network.OhmegaPacketHandlers;
 import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
@@ -68,11 +68,11 @@ public final class OhmegaMain implements ModInitializer {
         PayloadTypeRegistry.clientboundConfiguration().register(SyncTypesPacket.TYPE, SyncTypesPacket.CODEC);
         // Receive
         ServerPlayNetworking.registerGlobalReceiver(KeybindUsePacket.TYPE, (packet, context) ->
-                OhmegaNetworking.C2S.handleKeybindUse(packet, context.player()));
+                OhmegaPacketHandlers.handleKeybindUse(packet, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SetExtensionVisiblePacket.TYPE, (packet, context) ->
-                OhmegaNetworking.C2S.handleSetExtensionVisible(packet, context.player()));
+                OhmegaPacketHandlers.handleSetExtensionVisible(packet, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SetHiddenPacket.TYPE, (packet, context) ->
-                OhmegaNetworking.C2S.handleSetHidden(packet, context.player()));
+                OhmegaPacketHandlers.handleSetHidden(packet, context.player()));
 
         // Registration
         ArgumentTypeRegistry.registerArgumentType(

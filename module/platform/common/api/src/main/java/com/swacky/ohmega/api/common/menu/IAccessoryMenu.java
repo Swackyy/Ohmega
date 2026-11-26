@@ -24,7 +24,6 @@ import java.util.List;
  * failing to call them may cause your menu to not have an extension applied
  */
 public interface IAccessoryMenu {
-    // todo: make non-null and add a throwing assertation
     /**
      * Retrieve the accessory extension bound to this menu.
      * If using this, you should almost always check for nullability

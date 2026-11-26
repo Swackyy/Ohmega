@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 public final class OhmegaCriteriaTriggersImpl implements OhmegaCriteriaTriggers.Service {
     private static final DeferredRegister<CriterionTrigger<?>> TRIGGERS = DeferredRegister.create(Registries.TRIGGER_TYPE, Ohmega.MODID);
 
-    private static final RegistryObject<AccessoryChangeTrigger> ACCESSORY_CHANGE = register(ACCESSORY_CHANGE_KEY, AccessoryChangeTrigger::new);
+    private static final RegistryObject<AccessoryChangeTrigger> ACCESSORY_CHANGE = register(ACCESSORY_CHANGE_KEY, () -> AccessoryChangeTrigger.INSTANCE);
 
     private static <T extends CriterionTrigger<?>> RegistryObject<T> register(String id, Supplier<T> supplier) {
         return TRIGGERS.register(id, supplier);

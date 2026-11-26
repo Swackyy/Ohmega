@@ -17,6 +17,7 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -56,9 +57,6 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
     // todo: maybe move this to Accessories instead as it makes more sense
     private static @Nullable Map<Item, BooleanObjectPair<AccessoryType>> accessoryTypeOverrides;
 
-    /**
-     * Constructs the accessory manager singleton instance
-     */
     private AccessoryTypeManager() {}
 
     /**
@@ -70,33 +68,21 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         return INSTANCE;
     }
 
-    /**
-     * An internal function to control event posting, do not call this.
-     */
+    @ApiStatus.Internal
     public static void lockEvents() {
         ALLOW_POST_EVENTS.set(Boolean.FALSE);
     }
 
-    /**
-     * An internal function to control event posting, do not call this.
-     */
+    @ApiStatus.Internal
     public static void unlockEvents() {
         ALLOW_POST_EVENTS.set(Boolean.TRUE);
     }
 
-    /**
-     * Posts the override types event and binds its result to the accessory manager
-     */
+    @ApiStatus.Internal
     public static void postOverrideTypes() {
         accessoryTypeOverrides = OhmegaHooks.overrideTypes();
     }
 
-    /**
-     * Called by vanilla for reload listeners, searches {@code data/} directories for files matching {@link #LOCATION}
-     * @param manager holder for server resources, {@code data}
-     * @param profiler a telemetry filler
-     * @return a map of {@link Identifier}s to their corresponding {@link AccessoryType}s
-     */
     @Override
     protected @NonNull Map<Identifier, AccessoryType> prepare(@NonNull ResourceManager manager, @NonNull ProfilerFiller profiler) {
         Map<Identifier, AccessoryType> map = new HashMap<>(5);
@@ -161,10 +147,6 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         return map;
     }
 
-    /**
-     * Reset the types and fill with the new data, performing important regulatory behaviour
-     * @param types the new types to set as
-     */
     private static void apply(@NonNull Map<Identifier, AccessoryType> types) {
         TYPES.clear();
         TYPES.put(AccessoryType.NONE.getId(), AccessoryType.NONE);
@@ -204,10 +186,7 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         OhmegaTags.refresh();
     }
 
-    /**
-     * Publicly exposed method to apply new accessory types, used in syncing
-     * @param types the new types to set as
-     */
+    @ApiStatus.Internal
     public static void apply(@NonNull Collection<AccessoryType> types) {
         Map<Identifier, AccessoryType> map = new HashMap<>(types.size());
 
@@ -218,12 +197,6 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         apply(map);
     }
 
-    /**
-     * Vanilla apply, defers to {@link #apply(Map)}
-     * @param types new types to set
-     * @param manager holder for server resources, {@code data}
-     * @param profiler a telemetry filler
-     */
     @Override
     protected void apply(@NonNull Map<Identifier, AccessoryType> types, @NonNull ResourceManager manager, @NonNull ProfilerFiller profiler) {
         apply(types);
@@ -231,6 +204,8 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
 
     /**
      * Remove all known accessory types
+     * @apiNote I see no reason for people to call this, however it is not marked as {@link ApiStatus.Internal},
+     * because who knows, someone may come up with a valid reason
      */
     public static void clear() {
         TYPES.clear();
@@ -252,9 +227,7 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         APPLY_TASKS.add(runnable);
     }
 
-    /**
-     * Execute config load tasks
-     */
+    @ApiStatus.Internal
     public static void runConfigLoadTasks() {
         CONFIG_LOAD_TASKS.forEach(Runnable::run);
         CONFIG_LOAD_TASKS.clear();

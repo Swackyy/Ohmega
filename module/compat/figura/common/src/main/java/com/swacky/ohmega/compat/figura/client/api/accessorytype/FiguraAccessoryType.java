@@ -9,7 +9,7 @@ import org.figuramc.figura.lua.docs.LuaTypeDoc;
 @LuaTypeDoc(
         name = "AccessoryType",
         value = "accessory_type")
-public class FiguraAccessoryType {
+public final class FiguraAccessoryType {
     private final AccessoryType type;
 
     public FiguraAccessoryType(AccessoryType type) {

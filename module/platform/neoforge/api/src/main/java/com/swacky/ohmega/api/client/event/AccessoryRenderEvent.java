@@ -10,20 +10,20 @@ import net.neoforged.bus.api.ICancellableEvent;
  * Cancelling only has effect when used in {@link Pre}, stopping the ticking of the item
  */
 public abstract sealed class AccessoryRenderEvent extends Event {
-    public final AccessoryRenderContext<?, ?> context;
+    public final AccessoryRenderContext context;
 
-    public AccessoryRenderEvent(AccessoryRenderContext<?, ?> context) {
+    public AccessoryRenderEvent(AccessoryRenderContext context) {
         this.context = context;
     }
 
     public static final class Post extends AccessoryRenderEvent {
-        public Post(AccessoryRenderContext<?, ?> context) {
+        public Post(AccessoryRenderContext context) {
             super(context);
         }
     }
 
     public static final class Pre extends AccessoryRenderEvent implements ICancellableEvent {
-        public Pre(AccessoryRenderContext<?, ?> context) {
+        public Pre(AccessoryRenderContext context) {
             super(context);
         }
     }

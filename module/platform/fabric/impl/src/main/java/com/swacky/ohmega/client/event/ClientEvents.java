@@ -1,7 +1,6 @@
 package com.swacky.ohmega.client.event;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.swacky.ohmega.api.client.event.ClientCallbacks;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;

@@ -4,22 +4,22 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
-import com.swacky.ohmega.api.common.event.CommonCallbacks;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.Accessories;
 import com.swacky.ohmega.api.common.item.Accessory;
-import com.swacky.ohmega.api.network.C2S.KeybindUsePacket;
-import com.swacky.ohmega.api.network.C2S.SetExtensionVisiblePacket;
-import com.swacky.ohmega.api.network.C2S.SetHiddenPacket;
-import com.swacky.ohmega.api.network.OhmegaNetworking;
-import com.swacky.ohmega.api.network.S2C.SyncDataPacket;
-import com.swacky.ohmega.api.network.S2C.SyncHiddenPacket;
-import com.swacky.ohmega.api.network.S2C.SyncKeybindUsePacket;
-import com.swacky.ohmega.api.network.S2C.SyncSlotsPacket;
-import com.swacky.ohmega.api.network.S2C.SyncStacksPacket;
-import com.swacky.ohmega.api.network.S2C.SyncTypesPacket;
-import com.swacky.ohmega.common.init.OhmegaItems;
+import com.swacky.ohmega.api.common.network.packet.c2s.KeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetExtensionVisiblePacket;
+import com.swacky.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
+import com.swacky.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import com.swacky.ohmega.client.network.OhmegaClientPacketHandlers;
 import com.swacky.ohmega.common.config.OhmegaServerConfigImpl;
+import com.swacky.ohmega.api.common.init.OhmegaItems;
+import com.swacky.ohmega.common.network.OhmegaPacketHandlers;
 import net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -142,55 +142,56 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onRegisterNetwork(RegisterPayloadHandlersEvent event) {
+        // todo: possibly set the version to the actual mod version
         event.registrar("1.0")
                 // C2S
                 .playToServer(
                         KeybindUsePacket.TYPE,
                         KeybindUsePacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, context) ->
-                                OhmegaNetworking.C2S.handleKeybindUse(packet, (ServerPlayer) context.player())))
+                                OhmegaPacketHandlers.handleKeybindUse(packet, (ServerPlayer) context.player())))
                 .playToServer(
                         SetExtensionVisiblePacket.TYPE,
                         SetExtensionVisiblePacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, context) ->
-                                OhmegaNetworking.C2S.handleSetExtensionVisible(packet, (ServerPlayer) context.player())))
+                                OhmegaPacketHandlers.handleSetExtensionVisible(packet, (ServerPlayer) context.player())))
                 .playToServer(
                         SetHiddenPacket.TYPE,
                         SetHiddenPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, context) ->
-                                OhmegaNetworking.C2S.handleSetHidden(packet, (ServerPlayer) context.player())))
+                                OhmegaPacketHandlers.handleSetHidden(packet, (ServerPlayer) context.player())))
                 // S2C
                 .playToClient(
                         SyncDataPacket.TYPE,
                         SyncDataPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaNetworking.S2C.handleSyncData(packet)))
+                                OhmegaClientPacketHandlers.handleSyncData(packet)))
                 .playToClient(
                         SyncHiddenPacket.TYPE,
                         SyncHiddenPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaNetworking.S2C.handleSyncHidden(packet)))
+                                OhmegaClientPacketHandlers.handleSyncHidden(packet)))
                 .playToClient(
                         SyncKeybindUsePacket.TYPE,
                         SyncKeybindUsePacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaNetworking.S2C.handleSyncKeybindUse(packet)))
+                                OhmegaClientPacketHandlers.handleSyncKeybindUse(packet)))
                 .playToClient(
                         SyncSlotsPacket.TYPE,
                         SyncSlotsPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaNetworking.S2C.handleSyncSlots(packet)))
+                                OhmegaClientPacketHandlers.handleSyncSlots(packet)))
                 .playToClient(
                         SyncStacksPacket.TYPE,
                         SyncStacksPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaNetworking.S2C.handleSyncStacks(packet)))
+                                OhmegaClientPacketHandlers.handleSyncStacks(packet)))
                 .configurationToClient(
                         SyncTypesPacket.TYPE,
                         SyncTypesPacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, context) -> {
                             if (context.connection().getPacketListener() instanceof ClientConfigurationPacketListenerImpl listener) {
-                                OhmegaNetworking.S2C.handleSyncTypes(packet, listener.receivedRegistries);
+                                OhmegaClientPacketHandlers.handleSyncTypes(packet, listener.receivedRegistries);
                             }
                         }));
     }

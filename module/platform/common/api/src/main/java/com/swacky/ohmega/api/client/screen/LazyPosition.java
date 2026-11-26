@@ -1,6 +1,6 @@
 package com.swacky.ohmega.api.client.screen;
 
-import com.swacky.ohmega.api.util.struct.IntLazySavedValue;
+import com.swacky.ohmega.api.common.util.struct.IntLazySavedValue;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -19,6 +19,11 @@ public record LazyPosition(@NonNull IntLazySavedValue x, @NonNull IntLazySavedVa
         this(IntLazySavedValue.of(x), IntLazySavedValue.of(y));
     }
 
+    /**
+     * Sets the {@code x} and {@code y} values to new values
+     * @param x new {@code x} value
+     * @param y new {@code y} value
+     */
     public void set(int x, int y) {
         this.x.set(x);
         this.y.set(y);

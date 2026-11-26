@@ -1,14 +1,14 @@
 package com.swacky.ohmega.common;
 
 import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.api.util.LogicalSide;
+import com.swacky.ohmega.api.common.util.LogicalSide;
 import com.swacky.ohmega.client.OhmegaClientMain;
 import com.swacky.ohmega.common.config.OhmegaServerConfigImpl;
 import com.swacky.ohmega.common.init.OhmegaArgumentTypes;
 import com.swacky.ohmega.common.init.OhmegaCriteriaTriggersImpl;
 import com.swacky.ohmega.common.init.OhmegaDataComponentsImpl;
 import com.swacky.ohmega.common.init.OhmegaItemsImpl;
-import com.swacky.ohmega.network.OhmegaNetworkingImpl;
+import com.swacky.ohmega.common.network.OhmegaNetworkingImpl;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;

@@ -43,7 +43,7 @@ abstract class DisplayInfoMixin implements DisplayInfoExtension {
                 MutableComponent formattedRewards = MutableComponent.create(PlainTextContents.EMPTY);
 
                 for (ObjectIntImmutablePair<@NonNull AccessoryType> entry : list) {
-                    formattedRewards.append(Component.literal("\n\u2022 " + entry.secondInt() + " '" + entry.left().getId() + '\''));
+                    formattedRewards.append(Component.literal("\n\u2022 " + entry.secondInt() + " '" + entry.first().getId() + '\''));
                 }
 
                 return original.copy()

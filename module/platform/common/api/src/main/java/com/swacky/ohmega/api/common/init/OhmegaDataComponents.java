@@ -2,34 +2,63 @@ package com.swacky.ohmega.api.common.init;
 
 import com.mojang.serialization.Codec;
 import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.api.util.LoaderService;
+import com.swacky.ohmega.api.common.util.LoaderService;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
+/**
+ * Holds Ohmega's registered data components
+ */
 public final class OhmegaDataComponents {
     private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
 
+    private OhmegaDataComponents() {}
+
+    @ApiStatus.Internal
     public static void bootstrap() {}
 
+    /**
+     * Retrieve the registered active accessory modifiers data component type
+     * @return the registered active accessory modifiers singleton data component type instance
+     * @apiNote See {@link #getAccessoryActiveModifiers(ItemStack)}
+     */
     public static DataComponentType<ItemAttributeModifiers> getAccessoryActiveModifiers() {
         return IMPL.getAccessoryActiveModifiers();
     }
 
+    /**
+     * Retrieve the registered accessory active data component type
+     * @return the registered accessory active singleton data component type instance
+     * @apiNote See {@link #isActive(ItemStack)}
+     */
     public static DataComponentType<Boolean> getActive() {
         return IMPL.getActive();
     }
 
+    /**
+     * Retrieve the registered accessory slot index data component type.
+     * Maintaining the validity of the stored index is handled automatically by Ohmega
+     * @return the registered accessory slot index singleton data component type instance
+     * @apiNote See {@link #getSlotIndex(ItemStack)}
+     */
     public static DataComponentType<Integer> getSlotIndex() {
         return IMPL.getSlotIndex();
     }
 
+    /**
+     * Retrieve the registered active accessory slot modifiers data component type
+     * @return the registered active accessory slot modifiers singleton data component type instance
+     * @apiNote See {@link #getSlotActiveModifiers(ItemStack)}
+     */
     public static DataComponentType<ItemAttributeModifiers> getSlotActiveModifiers() {
         return IMPL.getSlotActiveModifiers();
     }
 
+    @ApiStatus.Internal
     public static DataComponentType<Boolean> createActive() {
         return DataComponentType.<Boolean>builder()
                 .persistent(Codec.BOOL)
@@ -38,6 +67,7 @@ public final class OhmegaDataComponents {
                 .build();
     }
 
+    @ApiStatus.Internal
     public static DataComponentType<ItemAttributeModifiers> createItemAttributeModifiers() {
         return DataComponentType.<ItemAttributeModifiers>builder()
                 .persistent(ItemAttributeModifiers.CODEC)
@@ -46,6 +76,7 @@ public final class OhmegaDataComponents {
                 .build();
     }
 
+    @ApiStatus.Internal
     public static DataComponentType<Integer> createSlotIndex() {
         return DataComponentType.<Integer>builder()
                 .persistent(Codec.INT)

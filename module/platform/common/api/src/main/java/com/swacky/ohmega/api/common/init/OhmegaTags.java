@@ -17,6 +17,8 @@ import java.util.Map;
 public final class OhmegaTags {
     private static Map<AccessoryType, TagKey<Item>> TAG_MAP = new IdentityHashMap<>();
 
+    private OhmegaTags() {}
+
     public static void refresh() {
         Collection<AccessoryType> types = AccessoryTypeManager.getTypes();
         Map<AccessoryType, TagKey<Item>> map = new IdentityHashMap<>(types.size());
@@ -28,19 +30,29 @@ public final class OhmegaTags {
         TAG_MAP = map;
     }
 
+    /**
+     * Get all the registered dynamic accessory type tags, mapped with their matching {@link AccessoryType} instance as the key
+     * @return a map of {@link AccessoryType}s to their respective item {@link TagKey}
+     */
     public static Map<AccessoryType, TagKey<Item>> getTags() {
         return TAG_MAP;
     }
 
     /**
-     * Do not use this in data generation, it will return null
+     * Retrieve the item {@link TagKey} associated with a given accessory type
+     * @param type accessory type to find the matching item tag key for
+     * @return the matching item tag key for the provided accessory type
+     * @apiNote Do not use this in data generation, it will return {@code null}
      */
     public static TagKey<Item> get(AccessoryType type) {
         return TAG_MAP.get(type);
     }
 
     /**
-     * Use this for data generation, it does not do any validation that the tag exists, but it is the easiest way
+     * Constructs the item {@link TagKey} associated with a given accessory type
+     * @param identifier accessory type identifier to construct the matching item tag key for
+     * @return the matching item tag key for the provided accessory type
+     * @apiNote Use this for data generation, it does not do any validation that the tag exists, but it is the easiest way
      */
     public static TagKey<Item> get(Identifier identifier) {
         return TagKey.create(Registries.ITEM, identifier);

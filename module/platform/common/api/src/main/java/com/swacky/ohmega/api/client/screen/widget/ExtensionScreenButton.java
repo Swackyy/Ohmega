@@ -25,7 +25,9 @@ public abstract class ExtensionScreenButton extends HoverableButton {
      * @param textureLocation {@link Identifier} location of the texture to render for the button
      * @param component a {@link Component} that will be used for narration and possibly some other stuff
      */
-    public ExtensionScreenButton(@NonNull AbstractContainerScreen<?> screen, LazyPosition position, int width, int height, @NonNull Identifier textureLocation, @NonNull Component component) {
+    public ExtensionScreenButton(
+            @NonNull AbstractContainerScreen<?> screen, @NonNull LazyPosition position, int width, int height, @NonNull Identifier textureLocation,
+            @NonNull Component component) {
         super(position.x().get(), position.y().get(), width, height, textureLocation, component);
 
         this.screen = screen;
