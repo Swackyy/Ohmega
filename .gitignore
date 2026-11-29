@@ -11,7 +11,7 @@ build
 run
 
 # misc
-module/platform/common/impl/src/generated
+module/platform/common/impl/src/main/generated
 test
 remappedSrc
 runs

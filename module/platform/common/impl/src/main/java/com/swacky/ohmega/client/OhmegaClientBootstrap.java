@@ -22,6 +22,7 @@ public final class OhmegaClientBootstrap {
     public static final Identifier DEFAULT_EXTENSION_ID = Ohmega.id("default");
 
     private static boolean bootstrapped = false;
+
     public static void bootstrap() {
         if (!bootstrapped) {
             bootstrapped = true;

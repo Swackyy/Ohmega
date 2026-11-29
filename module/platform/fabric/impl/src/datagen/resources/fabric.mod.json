@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ohmega_datagen",
+  "version": "${modVersion}",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.swacky.ohmega.datagen.OhmegaDataGenerationMain"
+    ]
+  }
+}

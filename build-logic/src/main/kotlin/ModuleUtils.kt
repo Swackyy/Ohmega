@@ -66,7 +66,7 @@ fun includeProjectOutput(handler: DependencyHandler, dependencyPath: String) {
 }
 
 fun Project.accessWidenerFile(project: Project): File {
-    return project.file("src/main/resources/${metaFileName(project)}.accesswidener")
+    return project.file("src/main/resources/aw.accesswidener")
 }
 
 fun Project.commonImplProject(): Project {

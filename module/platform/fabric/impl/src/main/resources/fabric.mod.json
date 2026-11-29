@@ -22,9 +22,6 @@
     "client": [
       "com.swacky.ohmega.client.OhmegaClientMain"
     ],
-    "fabric-datagen": [
-      "com.swacky.ohmega.datagen.OhmegaDataGenerationMain"
-    ],
     "ohmega-client-unsafe": [
       "com.swacky.ohmega.compat.figura.client.OhmegaFiguraClientMain"
     ],
@@ -49,7 +46,7 @@
     "ohmega_fabric.mixins.json"
     ${extraMixinConfigs}
   ],
-  "accessWidener": "ohmega_fabric-api.accesswidener",
+  "accessWidener": "aw.accesswidener",
   "depends": {
     "fabricloader": "${platformFabricVersionRange}",
     "minecraft": "~${minecraftVersionRangeMin}",

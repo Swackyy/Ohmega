@@ -1,6 +1,6 @@
 plugins {
     id("ohmega-module")
-    alias(libs.plugins.platform.common.spongeGradle)
+    alias(libs.plugins.common.fabricLoom)
 }
 
 // There are no Javadocs (or not supposed to be) in compat modules,
@@ -14,9 +14,8 @@ val commonImplProject: Project = commonImplProject()
 // Remove when project isolation viable
 evaluationDependsOn(commonImplProject.path)
 
-minecraft {
-    version(libs.versions.minecraft.asProvider().get())
-    accessWideners(accessWidenerFile(commonImplProject.apiProject()))
+loom {
+    accessWidenerPath.set(accessWidenerFile(commonImplProject().apiProject()))
 }
 
 repositories {
@@ -28,11 +27,6 @@ repositories {
 
 dependencies {
     apiModuleDependency(this, commonImplProject.apiProject())
-    // Due to focusing on project maintainability and Forge's stubbornness to use Fabric's Mixin fork, the original Mixin needs to be used here.
-    // Slightly annoying for writing 'IMixinConfigPlugin's but it is what it is
-    compileOnly("org.spongepowered:mixin:0.8.7")
-    compileOnly("io.github.llamalad7:mixinextras-common:0.5.2")
-    compileOnly(libs.common.misc.asm)
-    compileOnly(libs.common.misc.asm.tree)
-    annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.2")
+    minecraft(libs.platform.fabric.minecraft)
+    compileOnly(libs.platform.fabric)
 }

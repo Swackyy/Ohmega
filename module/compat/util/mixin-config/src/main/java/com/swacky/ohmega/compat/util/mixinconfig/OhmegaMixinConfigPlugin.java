@@ -9,9 +9,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Implements default method bodies to reduce clutter and adds
- */
+// Default method bodies must be manually defined even though source may state otherwise
+@SuppressWarnings("RedundantMethodOverride")
 public class OhmegaMixinConfigPlugin implements IMixinConfigPlugin {
     private final @NonNull String requiredModId;
 

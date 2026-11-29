@@ -2,14 +2,13 @@ import org.gradle.internal.extensions.stdlib.capitalized
 
 plugins {
     id("ohmega-loader-impl")
-    alias(libs.plugins.platform.fabric.loom)
+    alias(libs.plugins.common.fabricLoom)
 }
 
 val commonImplProject: Project = commonImplProject()
-val apiProject: Project = apiProject()
 
 loom {
-    accessWidenerPath.set(accessWidenerFile(apiProject))
+    accessWidenerPath.set(accessWidenerFile(commonImplProject.apiProject()))
 
     runs {
         configureEach {
@@ -134,7 +133,8 @@ dependencies {
 fabricApi {
     configureDataGeneration {
         client = true
-        modId = project.modId
-        outputDirectory = commonImplProject().sourceSets.main.get().resources.sourceDirectories.files.toList()[1]
+        createSourceSet = true
+        modId = "${project.modId}_datagen"
+        outputDirectory = commonImplProject.file("src/main/generated")
     }
 }

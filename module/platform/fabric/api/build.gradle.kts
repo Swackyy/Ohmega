@@ -1,9 +1,7 @@
 plugins {
     id("ohmega-loader-api")
-    alias(libs.plugins.platform.fabric.loom)
+    alias(libs.plugins.common.fabricLoom)
 }
-
-val minecraftVersion: String = libs.versions.minecraft.asProvider().get()
 
 repositories {
     maven {
@@ -13,7 +11,7 @@ repositories {
 }
 
 loom {
-    accessWidenerPath.set(accessWidenerFile(project))
+    accessWidenerPath.set(accessWidenerFile(commonImplProject().apiProject()))
 }
 
 dependencies {

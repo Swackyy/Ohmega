@@ -1,11 +1,6 @@
 [libraries]
-# Common
-common-misc-asm      = { group = "org.ow2.asm", name = "asm", version.ref = "common-misc-asm" }
-common-misc-asm-tree = { group = "org.ow2.asm", name = "asm-tree", version.ref = "common-misc-asm" }
-
 # Platform
-## Common
-### Compat
+### Common compat
 platform-common-compat-rei                    = { group = "me.shedaniel", name = "RoughlyEnoughItems-api", version.ref = "compat-rei" }
 platform-common-compat-trinkets               = { group = "eu.pb4", name = "trinkets", version.ref = "compat-trinkets" }
 
@@ -36,16 +31,14 @@ platform-neoforge-compat-rrv                  = { group = "cc.cassian.rrv", name
 
 
 [plugins]
+common-fabricLoom            = { id = "net.fabricmc.fabric-loom", version.ref = "plugin-common-fabricLoom" }
 common-utility-modPublish    = { id = "me.modmuss50.mod-publish-plugin", version.ref = "plugin-common-utility-modPublish" }
-platform-common-spongeGradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "plugin-platform-common-spongeGradle" }
-platform-fabric-loom         = { id = "net.fabricmc.fabric-loom", version.ref = "plugin-platform-fabric-loom" }
 platform-forge-fg            = { id = "net.minecraftforge.gradle", version.ref = "plugin-platform-forge-fg" }
 platform-neoforge-mdg        = { id = "net.neoforged.moddev", version.ref = "plugin-platform-neoforge-mdg" }
 
 # --- Only the entries in this table below should need to be changed (usually) ---
 [versions]
 # Common
-common-misc-asm      = "9.9.1"
 common-utility-spark = "1.10.187"
 
 
@@ -95,8 +88,7 @@ mod = "1.6.0-beta.20"
 
 
 # Plugin
+plugin-common-fabricLoom            = "1.19-SNAPSHOT"
 plugin-common-utility-modPublish    = "2.2.1"
-plugin-platform-common-spongeGradle = "0.3.2"
-plugin-platform-fabric-loom         = "1.19-SNAPSHOT"
 plugin-platform-forge-fg            = "7.0.41"
 plugin-platform-neoforge-mdg        = "2.0.148"

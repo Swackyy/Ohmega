@@ -33,16 +33,14 @@ dependencies {
     }
 }
 
-tasks.processResources {
+tasks.withType<ProcessResources>().configureEach {
     var extraMixinConfigsProcessed = ""
 
-    if (extraMixinConfigs.isNotEmpty()) {
-        for (config: String in extraMixinConfigs) {
-            if (project.name == "fabric") {
-                extraMixinConfigsProcessed += ",\"$config\"\n"
-            } else if (project.name == "neoforge") {
-                extraMixinConfigsProcessed += "[[mixins]]\nconfig=\"$config\"\n"
-            }
+    for (config: String in extraMixinConfigs) {
+        if (project.name == "fabric") {
+            extraMixinConfigsProcessed += ",\"$config\"\n"
+        } else if (project.name == "neoforge") {
+            extraMixinConfigsProcessed += "[[mixins]]\nconfig=\"$config\"\n"
         }
     }
 
@@ -98,14 +96,23 @@ tasks.processResources {
 
     from(configurations.getByName("commonResources"))
     // Fixes Forge and NeoForge not pulling in generated resources
-    from(commonImplProject().sourceSets.main.get().resources.sourceDirectories.files.toList()[1])
+    from(commonImplProject().file("src/main/generated"))
 
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 tasks.named<Jar> ("jar") {
     from(configurations.getByName("commonResources"))
-    exclude("**/${metaFileName(commonImplProject().apiProject())}.accesswidener")
+
+    val parent: Project? = parent;
+
+    if (parent != null) {
+        val parentName: String = parent.name
+
+        if (parentName != "common" && parentName != "fabric") {
+            exclude("**/aw.accesswidener")
+        }
+    }
 
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

@@ -1,9 +1,14 @@
 plugins {
     id("ohmega-platform")
-    alias(libs.plugins.platform.common.spongeGradle)
+    alias(libs.plugins.common.fabricLoom)
 }
 
-minecraft {
-    version(libs.versions.minecraft.asProvider().get())
-    accessWideners(accessWidenerFile(project))
+loom {
+    accessWidenerPath.set(accessWidenerFile(project))
+}
+
+dependencies {
+    minecraft(libs.platform.fabric.minecraft)
+    // Uses 'implementation' so ClassTweaker still applies
+    implementation(libs.platform.fabric.dependency.fabricApi)
 }
