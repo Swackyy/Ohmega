@@ -58,6 +58,11 @@ repositories {
     }
 
     maven {
+        name = "Modrinth"
+        url = uri("api.modrinth.com/maven")
+    }
+
+    maven {
         name = "Nucleoid"
         url = uri("https://maven.nucleoid.xyz")
     }
@@ -84,6 +89,10 @@ dependencies {
         if (compatFiguraEnabledRuntime.toBoolean()) {
             runtimeOnly(libs.platform.fabric.compat.figura)
         }
+    }
+
+    if (platformFabricUtilityHotwireEnabledRuntime.toBoolean()) {
+        runtimeOnly(libs.platform.fabric.utility.hotwire)
     }
 
     if (compatJeiEnabled.toBoolean()) {
