@@ -43,6 +43,7 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         InternalLangHelper internalHelper = new InternalLangHelper(builder);
 
         // Accessory type
+        builder.add(KEY_ACCESSORY_EQUIPPABLE, "Equippable in an accessory slot");
         builder.add(KEY_ACCESSORY_TYPE, "Accessory Type: %s");
         helper.addType(KEY_ACCESSORY_TYPE_NONE, "None");
         helper.addType(KEY_ACCESSORY_TYPE_GENERIC, "Generic");

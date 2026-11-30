@@ -55,6 +55,7 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         InternalLangHelper internalHelper = new InternalLangHelper(builder);
 
         // Accessory type
+        builder.add(KEY_ACCESSORY_EQUIPPABLE, "Equippable in a doubloon slot");
         builder.add(KEY_ACCESSORY_TYPE, "Type 'yer Doubloon: %s");
         helper.addType(KEY_ACCESSORY_TYPE_NONE, "Em'ty");
         helper.addType(KEY_ACCESSORY_TYPE_GENERIC, "Dull");

@@ -55,6 +55,7 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         InternalLangHelper internalHelper = new InternalLangHelper(builder);
 
         // Accessory type
+        builder.add(KEY_ACCESSORY_EQUIPPABLE, "Wearabul in a kit-cat slot");
         builder.add(KEY_ACCESSORY_TYPE, "Kit-cat flavr: %s");
         helper.addType(KEY_ACCESSORY_TYPE_NONE, "no");
         helper.addType(KEY_ACCESSORY_TYPE_GENERIC, "borinz");

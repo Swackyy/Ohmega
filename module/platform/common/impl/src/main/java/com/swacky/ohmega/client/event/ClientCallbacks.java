@@ -3,6 +3,7 @@ package com.swacky.ohmega.client.event;
 import com.mojang.brigadier.CommandDispatcher;
 import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.client.screen.LazyPosition;
+import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.client.command.OhmegaClientRootCommand;
 import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
@@ -32,6 +33,7 @@ import com.swacky.ohmega.api.common.network.packet.c2s.KeybindUsePacket;
 import com.swacky.ohmega.api.common.util.struct.BooleanLazySavedValue;
 import com.swacky.ohmega.common.event.CommonCallbacks;
 import it.unimi.dsi.fastutil.Pair;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -127,8 +129,12 @@ public final class ClientCallbacks {
     }
 
     public static void onItemTooltip(ItemStack stack, List<Component> tooltip) {
-        if (!OhmegaServerConfig.getData().disableAccessoryTypes().get() && Accessories.isBound(stack.getItem())) {
-            tooltip.add(OhmegaClientUtil.getTypeTooltip(stack.getItem()));
+        if (Accessories.isBound(stack.getItem())) {
+            if (OhmegaServerConfig.getData().disableAccessoryTypes().get()) {
+                tooltip.add(Component.translatable(Ohmega.MODID + ".accessory_equippable").withStyle(ChatFormatting.DARK_GRAY));
+            } else {
+                tooltip.add(OhmegaClientUtil.getTypeTooltip(stack.getItem()));
+            }
         }
     }
 

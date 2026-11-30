@@ -11,6 +11,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.concurrent.CompletableFuture;
 
 public abstract class OhmegaLangProvider extends FabricLanguageProvider {
+    protected static final String KEY_ACCESSORY_EQUIPPABLE = Ohmega.MODID + ".accessory_equippable";
     protected static final String KEY_ACCESSORY_TYPE = Ohmega.MODID + ".accessory_type";
     protected static final String KEY_ACCESSORY_TYPE_NONE = AccessoryType.NONE_ID.getPath();
     protected static final String KEY_ACCESSORY_TYPE_GENERIC = AccessoryType.GENERIC_ID.getPath();
