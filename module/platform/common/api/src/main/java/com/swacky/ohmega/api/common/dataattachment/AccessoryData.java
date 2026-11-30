@@ -475,7 +475,7 @@ public final class AccessoryData {
                     toRemoveCurrentStack = Math.clamp(max - removed, 0, count);
                 }
 
-                if (max < 0 || removed + count <= max) {
+                if (max < 0 || removed + count <= toRemoveCurrentStack) {
                     entry.doUnequip(entity, context);
                     indexes.add(i);
                 }

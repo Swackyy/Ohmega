@@ -16,7 +16,7 @@ test
 remappedSrc
 runs
 *.bat
-/loader/
+/loader
 
 # oh no you don't
 secrets.properties

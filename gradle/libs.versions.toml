@@ -62,7 +62,7 @@ configuration-java = "25"
 platform-fabric-dependency-fabricApi                = "0.161.0+26.2"
 platform-fabric-dependency-forgeConfigApiPort       = "26.2.1"
 platform-fabric-dependency-forgeConfigApiPort-range = ">=26.2"
-platform-fabric-utility-modMenu                     = "20.0.3"
+platform-fabric-utility-modMenu                     = "20.0.4"
 platform-fabric                                     = "0.20.1"
 platform-fabric-range                               = ">=0.20"
 
