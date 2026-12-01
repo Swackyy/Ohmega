@@ -24,7 +24,7 @@ public final class OhmegaTags {
         Map<AccessoryType, TagKey<Item>> map = new IdentityHashMap<>(types.size());
 
         for (AccessoryType type : types) {
-            map.put(type, TagKey.create(Registries.ITEM, type.getId()));
+            map.put(type, get(type.getId()));
         }
 
         TAG_MAP = map;
@@ -55,6 +55,6 @@ public final class OhmegaTags {
      * @apiNote Use this for data generation, it does not do any validation that the tag exists, but it is the easiest way
      */
     public static TagKey<Item> get(Identifier identifier) {
-        return TagKey.create(Registries.ITEM, identifier);
+        return TagKey.create(Registries.ITEM, identifier.withPrefix("accessory_type_"));
     }
 }
