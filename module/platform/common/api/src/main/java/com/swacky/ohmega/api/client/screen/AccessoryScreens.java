@@ -104,7 +104,7 @@ public final class AccessoryScreens {
 
         overlayWidgets.clear();
 
-        AccessoryScreenExtension.WidgetAdder adder = new AccessoryScreenExtension.WidgetAdder(consumer, overlayWidgets);
+        AccessoryScreenExtension.WidgetAdder adder = new AccessoryScreenExtension.WidgetAdder(extension, consumer);
 
         if (!OhmegaClientHooks.extensionInitPre(extension, adder)) {
             extension.initExtension(adder);

@@ -4,7 +4,6 @@ import com.swacky.ohmega.api.client.config.FillDirection;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.IEntityRenderingExtension;
-import com.swacky.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
@@ -65,12 +64,10 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
                 int addedCurrentColumn = 0;
 
                 for (int j = 0; true; j++) {
-                    adder.addOverlay(new ToggleVisibilityButton(
-                            getScreen(),
+                    adder.addToggleVisibilityButton(
+                            index++,
                             1 + 18 * (i + 1),
-                            2 + j * 18,
-                            owner,
-                            index++));
+                            2 + j * 18);
 
                     if (++addedCurrentColumn >= mostSlotsPerColumn || index >= slotsAvailable) {
                         break;

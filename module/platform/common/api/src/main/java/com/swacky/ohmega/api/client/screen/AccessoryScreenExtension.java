@@ -2,6 +2,7 @@ package com.swacky.ohmega.api.client.screen;
 
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.widget.IEditUiElement;
+import com.swacky.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import com.swacky.ohmega.api.client.ui.AccessoryExtensions;
 import com.swacky.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -12,7 +13,6 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -213,17 +213,17 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
      * A helper class to easily add widgets to the parent screen of the extension
      */
     public static final class WidgetAdder {
+        private final @NonNull AccessoryScreenExtension extension;
         private final @NonNull Consumer<@NonNull AbstractWidget> consumer;
-        private final @NonNull List<@NonNull AbstractWidget> overlayWidgets;
 
         /**
          * Creates a new instance, called internally
+         * @param extension the accessory screen extension instance
          * @param consumer a callback to add widgets
-         * @param overlayWidgets a list of widgets that should be added, being rendered over the top of other widgets and most other rendering
          */
-        public WidgetAdder(@NonNull Consumer<@NonNull AbstractWidget> consumer, @NonNull List<@NonNull AbstractWidget> overlayWidgets) {
+        public WidgetAdder(@NonNull AccessoryScreenExtension extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
+            this.extension = extension;
             this.consumer = consumer;
-            this.overlayWidgets = overlayWidgets;
         }
 
         /**
@@ -239,7 +239,17 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
          * @param widget generic widget to add
          */
         public void addOverlay(@NonNull AbstractWidget widget) {
-            overlayWidgets.add(widget);
+            extension.overlayWidgets.add(widget);
+        }
+
+        /**
+         * Adds a toggle visibility button corresponding to a given slot index to allow toggling rendering visibility for that slot
+         * @param index the slot or entry index for visibility toggling
+         * @param x initial x-coordinate of this button
+         * @param y initial y-coordinate of this button
+         */
+        public void addToggleVisibilityButton(int index, int x, int y) {
+            extension.overlayWidgets.add(new ToggleVisibilityButton(extension.screen, extension.menuExtension.getOwner(), index, x, y));
         }
     }
 

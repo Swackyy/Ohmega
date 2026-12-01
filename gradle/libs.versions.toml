@@ -65,7 +65,7 @@ platform-fabric-dependency-forgeConfigApiPort       = "26.2.1"
 platform-fabric-dependency-forgeConfigApiPort-range = ">=26.2"
 platform-fabric                                     = "0.20.1"
 platform-fabric-range                               = ">=0.20"
-platform-fabric-utility-hotwire                     = "6tB7SRLA"
+platform-fabric-utility-hotwire                     = "dzKi0Piv"
 platform-fabric-utility-modMenu                     = "20.0.4"
 
 ## Forge

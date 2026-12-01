@@ -11,6 +11,7 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
@@ -24,15 +25,8 @@ public final class ToggleVisibilityButton extends ExtensionRelativeButton {
     private final AccessoryData data;
     private final int index;
 
-    /**
-     *
-     * @param screen parent screen
-     * @param x initial x-coordinate of this button
-     * @param y initial y-coordinate of this button
-     * @param player the {@link Player} owning the screen
-     * @param index the slot or entry index for visibility toggling
-     */
-    public ToggleVisibilityButton(AbstractContainerScreen<?> screen, int x, int y, Player player, int index) {
+    @ApiStatus.Internal
+    public ToggleVisibilityButton(AbstractContainerScreen<?> screen, Player player, int index, int x, int y) {
         super(screen, new LazyPosition(IntLazySavedValue.of(x), IntLazySavedValue.of(y)), 6, 6, LOCATION, Component.translatable(TRANSLATION_KEY));
 
         this.player = player;
