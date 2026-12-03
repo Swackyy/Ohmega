@@ -20,9 +20,9 @@ import java.util.function.Consumer;
  * This does not override any vanilla behaviour such as inventory slots, it is purely an extension
  */
 public abstract class AccessoryScreenExtension implements IEditUiElement {
-    private final @NonNull AbstractContainerScreen<?> screen;
-    private final @NonNull IAccessoryScreen accessoryScreen;
-    private final @NonNull AccessoryMenuExtension menuExtension;
+    protected final @NonNull AbstractContainerScreen<?> screen;
+    protected final @NonNull IAccessoryScreen accessoryScreen;
+    protected final @NonNull AccessoryMenuExtension menuExtension;
     private final @NonNull ArrayList<@NonNull AbstractWidget> overlayWidgets = new ArrayList<>();
 
     /**
@@ -98,12 +98,15 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
 
     /**
      * Check if the player has clicked outside the accessory extension bounds.
-     * <p>
-     * Automatically implemented for {@link AbstractContainerScreen} and {@link AbstractRecipeBookScreen}
+     * Calls have been automatically implemented for {@link AbstractContainerScreen} and {@link AbstractRecipeBookScreen}
      * @param mx mouse x relative to the extension
      * @param my mouse y relative to the extension
      * @return {@code true} if the player is found to have clicked outside the extension's bounds, {@code false} otherwise
-     * @apiNote Parameters are relative to the top left of the extension, not the parent screen
+     * @apiNote
+     * <ul>
+     *     <li>You do not need to account for being out of bounds for the parent screen, that will be automatically handled for you</li>
+     *     <li>Parameters are relative to the top left of the extension, not the parent screen</li>
+     * </ul>
      */
     public abstract boolean hasClickedOutside(double mx, double my);
 
@@ -249,7 +252,7 @@ public abstract class AccessoryScreenExtension implements IEditUiElement {
          * @param y initial y-coordinate of this button
          */
         public void addToggleVisibilityButton(int index, int x, int y) {
-            extension.overlayWidgets.add(new ToggleVisibilityButton(extension.screen, extension.menuExtension.getOwner(), index, x, y));
+            addOverlay(new ToggleVisibilityButton(extension.screen, extension.menuExtension.getOwner(), index, x, y));
         }
     }
 

@@ -1,24 +1,20 @@
 package com.swacky.ohmega.client.event;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
-import com.swacky.ohmega.api.client.screen.LazyPosition;
-import com.swacky.ohmega.api.common.Ohmega;
-import com.swacky.ohmega.client.command.OhmegaClientRootCommand;
 import com.swacky.ohmega.api.client.config.ButtonStyle;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
+import com.swacky.ohmega.api.client.init.OhmegaKeyMappings;
 import com.swacky.ohmega.api.client.network.OhmegaClientNetworking;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderStateData;
 import com.swacky.ohmega.api.client.renderer.AccessoryRenderers;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.AccessoryScreens;
-import com.swacky.ohmega.client.screen.EditUiScreen;
 import com.swacky.ohmega.api.client.screen.IAccessoryScreen;
 import com.swacky.ohmega.api.client.screen.IEntityRenderingExtension;
 import com.swacky.ohmega.api.client.screen.IEntityRenderingScreen;
-import com.swacky.ohmega.client.screen.widget.FlipEntityButton;
-import com.swacky.ohmega.client.screen.widget.ToggleExtensionButton;
+import com.swacky.ohmega.api.client.screen.LazyPosition;
 import com.swacky.ohmega.api.client.util.OhmegaClientUtil;
+import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
@@ -28,9 +24,14 @@ import com.swacky.ohmega.api.common.dataattachment.AccessoryDataEntry;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.Accessories;
 import com.swacky.ohmega.api.common.item.Accessory;
+import com.swacky.ohmega.api.common.menu.AccessoryMenus;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.network.packet.c2s.KeybindUsePacket;
 import com.swacky.ohmega.api.common.util.struct.BooleanLazySavedValue;
+import com.swacky.ohmega.client.command.OhmegaClientRootCommand;
+import com.swacky.ohmega.client.screen.EditUiScreen;
+import com.swacky.ohmega.client.screen.widget.FlipEntityButton;
+import com.swacky.ohmega.client.screen.widget.ToggleExtensionButton;
 import com.swacky.ohmega.common.event.CommonCallbacks;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.ChatFormatting;
@@ -55,6 +56,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.NonNull;
@@ -93,15 +95,22 @@ public final class ClientCallbacks {
         if (!data.compatibilityMode().get()) {
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer player = mc.player;
-            Gui gui = mc.gui;
 
-            if (player != null && gui.screen() instanceof IAccessoryScreen) {
-                mc.execute(() -> gui.setScreen(null));
+            if (player != null) {
+                InventoryMenu inventoryMenu = player.inventoryMenu;
 
-                AbstractContainerMenu menu = player.containerMenu;
+                AccessoryMenus.rebuildSlots(inventoryMenu, player);
 
-                if (menu != mc.player.inventoryMenu) {
-                    player.connection.send(new ServerboundContainerClosePacket(menu.containerId));
+                Gui gui = mc.gui;
+
+                if (gui.screen() instanceof IAccessoryScreen) {
+                    mc.execute(() -> gui.setScreen(null));
+
+                    AbstractContainerMenu menu = player.containerMenu;
+
+                    if (menu != inventoryMenu) {
+                        player.connection.send(new ServerboundContainerClosePacket(menu.containerId));
+                    }
                 }
             }
         }

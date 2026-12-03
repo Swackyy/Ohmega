@@ -30,6 +30,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
     private int mostSlotsPerColumn = 0;
     private int lastColumnSlots = 0;
     private boolean flipEntity = false;
+    private List<Rect2i> rects;
 
     public DefaultScreenExtension(AbstractContainerScreen<?> screen, AccessoryMenuExtension menuExtension) {
         super(screen, menuExtension);
@@ -37,11 +38,11 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public void initExtension(WidgetAdder adder) {
-        Player owner = getMenuExtension().getOwner();
+        Player owner = menuExtension.getOwner();
         int size = OhmegaDataAttachments.getData(owner).size();
+        OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
 
         if (size > 0) {
-            OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
             int maxRenderSlots = data.maxColumnRenderSlots().get();
             int maxColumnSlots = data.maxColumnSlots().get();
             int maxColumns = data.maxColumns().get();
@@ -50,28 +51,38 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
             slotsAvailable = Math.min(renderColumns * renderSlots, size);
             mostSlotsPerColumn = Math.min(renderSlots, size);
             lastColumnSlots = slotsAvailable % mostSlotsPerColumn == 0 ? mostSlotsPerColumn : slotsAvailable % mostSlotsPerColumn;
+
+            if (OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT) {
+                rects = List.of(
+                        new Rect2i(22, 0, (renderColumns - 1) * 18 + 4, mostSlotsPerColumn * 18 + 8),
+                        new Rect2i(0, 0, 22, lastColumnSlots * 18 + 8));
+            } else {
+                rects = List.of(
+                        new Rect2i(0, 0, (renderColumns - 1) * 18 + 4, mostSlotsPerColumn * 18 + 8),
+                        new Rect2i((renderColumns - 1) * 18 + 4, 0, 22, lastColumnSlots * 18 + 8));
+            }
         } else {
             renderColumns = 0;
             slotsAvailable = 0;
             mostSlotsPerColumn = 0;
             lastColumnSlots = 0;
+            rects = List.of();
         }
 
         if (OhmegaServerConfig.getData().allowHideAccessories().get()) {
             int index = 0;
 
-            for (int i = 0; i < renderColumns; i++) {
-                int addedCurrentColumn = 0;
+            for (int i = 1; i <= renderColumns; i++) {
+                int x;
 
-                for (int j = 0; true; j++) {
-                    adder.addToggleVisibilityButton(
-                            index++,
-                            1 + 18 * (i + 1),
-                            2 + j * 18);
+                if (data.fillDirection().getObject() == FillDirection.LEFT) {
+                    x = 1 + 18 * (renderColumns - i + 1);
+                } else {
+                    x = 1 + 18 * i;
+                }
 
-                    if (++addedCurrentColumn >= mostSlotsPerColumn || index >= slotsAvailable) {
-                        break;
-                    }
+                for (int j = 0; j < mostSlotsPerColumn && index < slotsAvailable; j++) {
+                    adder.addToggleVisibilityButton(index++, x, 2 + j * 18);
                 }
             }
         }
@@ -79,18 +90,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public @NonNull List<Rect2i> getRects() {
-        // todo: check for fill direction
-        return List.of(
-                new Rect2i(
-                        0,
-                        0,
-                        (renderColumns - 1) * 18 + 4,
-                        mostSlotsPerColumn * 18 + 8),
-                new Rect2i(
-                        (renderColumns - 1) * 18 + 4,
-                        0,
-                        22,
-                        lastColumnSlots * 18 + 8));
+        return rects;
     }
 
     @Override
@@ -118,20 +118,21 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
     @Override
     public void extractExtension(GuiGraphicsExtractor gui) {
         if (slotsAvailable > 0) {
+            boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT;
             int index = 0;
 
             for (int i = 0; i < renderColumns; i++) {
                 // Slots
-                int slotsCreatedCurrentColumn = 0;
+                int x;
 
-                for (int j = 0; true; j++) {
-                    blit(gui, 4 + 18 * i, 4 + j * 18, 4, 4, 18, 18);
+                if (fillLeft) {
+                    x = 4 + 18 * (renderColumns - i - 1);
+                } else {
+                    x = 4 + 18 * i;
+                }
 
-                    index++;
-
-                    if (++slotsCreatedCurrentColumn >= mostSlotsPerColumn || index >= slotsAvailable) {
-                        break;
-                    }
+                for (int j = 0; j < mostSlotsPerColumn && index < slotsAvailable; j++, index++) {
+                    blit(gui, x, 4 + j * 18, 4, 4, 18, 18);
                 }
 
                 // Top border
@@ -139,22 +140,9 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
                 // Bottom border
                 if (i >= renderColumns - 1 && lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, 4 + 18 * i, 4 + 18 * lastColumnSlots, 4, 22, 18, 4);
+                    blit(gui, x, 4 + 18 * lastColumnSlots, 4, 22, 18, 4);
                 } else {
-                    blit(gui, 4 + 18 * i, 4 + 18 * mostSlotsPerColumn, 4, 22, 18, 4);
-                }
-            }
-
-            // Side borders
-            for (int i = 0; i < mostSlotsPerColumn; i++) {
-                // Left
-                blit(gui, 0, 4 + 18 * i, 0, 4, 4, 18);
-
-                // Right
-                if (i >= lastColumnSlots) {
-                    blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * i, 22, 4, 4, 18);
-                } else {
-                    blit(gui, 4 + 18 * renderColumns, 4 + 18 * i, 22, 4, 4, 18);
+                    blit(gui, x, 4 + 18 * mostSlotsPerColumn, 4, 22, 18, 4);
                 }
             }
 
@@ -164,20 +152,65 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
             // Top right corner
             blit(gui, 4 + 18 * renderColumns, 0, 22, 0, 4, 4);
 
-            // Bottom left corner
-            blit(gui, 0, 4 + 18 * mostSlotsPerColumn, 0, 22, 4, 4);
+            if (fillLeft) {
+                // Side borders
+                for (int i = 0; i < mostSlotsPerColumn; i++) {
+                    // Left
+                    if (i < lastColumnSlots) {
+                        blit(gui, 0, 4 + 18 * i, 0, 4, 4, 18);
+                    } else {
+                        blit(gui, 18, 4 + 18 * i, 0, 4, 4, 18);
+                    }
 
-            // Bottom right corner
-            blit(gui, 4 + 18 * renderColumns, 4 + 18 * lastColumnSlots, 22, 22, 4, 4);
+                    // Right
+                    blit(gui, 4 + 18 * renderColumns, 4 + 18 * i, 22, 4, 4, 18);
+                }
 
-            if (lastColumnSlots != mostSlotsPerColumn) {
-                blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * mostSlotsPerColumn, 22, 22, 4, 4);
-            }
+                // Bottom left corner (second to last column)
+                if (lastColumnSlots != mostSlotsPerColumn) {
+                    blit(gui, 18, 4 + 18 * mostSlotsPerColumn, 0, 22, 4, 4);
+                }
 
-            // Intersecting corner
-            if (lastColumnSlots != mostSlotsPerColumn) {
-                blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots, 19, 22, 3, 3);
-                blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots + 1, 21, 22, 1, 1);
+                // Bottom left corner (last column)
+                blit(gui, 0, 4 + 18 * lastColumnSlots, 0, 22, 4, 4);
+
+                // Bottom right corner
+                blit(gui, 4 + 18 * renderColumns, 4 + 18 * mostSlotsPerColumn, 22, 22, 4, 4);
+
+                // Intersecting corner
+                if (lastColumnSlots != mostSlotsPerColumn) {
+                    blit(gui, 18, 4 + 18 * lastColumnSlots, 20, 22, 1, 3);
+                }
+            } else {
+                // Side borders
+                for (int i = 0; i < mostSlotsPerColumn; i++) {
+                    // Left
+                    blit(gui, 0, 4 + 18 * i, 0, 4, 4, 18);
+
+                    // Right
+                    if (i < lastColumnSlots) {
+                        blit(gui, 4 + 18 * renderColumns, 4 + 18 * i, 22, 4, 4, 18);
+                    } else {
+                        blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * i, 22, 4, 4, 18);
+                    }
+                }
+
+                // Bottom left corner
+                blit(gui, 0, 4 + 18 * mostSlotsPerColumn, 0, 22, 4, 4);
+
+                // Bottom right corner (second to last column)
+                if (lastColumnSlots != mostSlotsPerColumn) {
+                    blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * mostSlotsPerColumn, 22, 22, 4, 4);
+                }
+
+                // Bottom right corner (last column)
+                blit(gui, 4 + 18 * renderColumns, 4 + 18 * lastColumnSlots, 22, 22, 4, 4);
+
+                // Intersecting corner
+                if (lastColumnSlots != mostSlotsPerColumn) {
+                    blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots, 19, 22, 3, 3);
+                    blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots + 1, 21, 22, 1, 1);
+                }
             }
         }
     }
@@ -194,31 +227,31 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public boolean hasClickedOutside(double mx, double my) {
-        if (OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT) {
-            // todo
-        } else {
-            // Left border
-            if (mx < 0) {
-                return true;
-            }
+        // Left border
+        if (mx < 0) {
+            return true;
+        }
 
-            // Right border
-            if (mx > 8 + renderColumns * 18) {
-                return true;
-            }
+        // Right border
+        if (mx > 8 + renderColumns * 18) {
+            return true;
+        }
 
-            // Top border
-            if (my < 0) {
-                return true;
-            }
+        // Top border
+        if (my < 0) {
+            return true;
+        }
 
-            // Bottom border
-            if (my > 8 + mostSlotsPerColumn * 18) {
-                return true;
-            }
+        // Bottom border
+        if (my > 8 + mostSlotsPerColumn * 18) {
+            return true;
+        }
 
-            // Bottom border for an incomplete last column
-            if (lastColumnSlots != mostSlotsPerColumn) {
+        // Bottom border for an incomplete last column
+        if (lastColumnSlots != mostSlotsPerColumn) {
+            if (OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT) {
+                return mx < 18 && my > 8 + lastColumnSlots * 18;
+            } else {
                 return mx > 4 + 18 * (renderColumns - 1) && my > 8 + lastColumnSlots * 18;
             }
         }

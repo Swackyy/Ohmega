@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Collection;
 import java.util.IdentityHashMap;
@@ -19,6 +20,7 @@ public final class OhmegaTags {
 
     private OhmegaTags() {}
 
+    @ApiStatus.Internal
     public static void refresh() {
         Collection<AccessoryType> types = AccessoryTypeManager.getTypes();
         Map<AccessoryType, TagKey<Item>> map = new IdentityHashMap<>(types.size());
