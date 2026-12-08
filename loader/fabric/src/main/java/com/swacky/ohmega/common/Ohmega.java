@@ -14,13 +14,13 @@ import com.swacky.ohmega.network.C2S.UseAccessoryPacket;
 import com.swacky.ohmega.network.OhmegaNetworkingImpl;
 import com.swacky.ohmega.network.S2C.SyncAccessorySlotsPacket;
 import com.swacky.ohmega.network.S2C.SyncAccessoryTypesPacket;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.server.packs.PackType;
-import net.neoforged.fml.config.ModConfig;
 
 @SuppressWarnings("unused")
 public final class Ohmega implements ModInitializer {
@@ -29,7 +29,7 @@ public final class Ohmega implements ModInitializer {
         OhmegaCommon.bootstrap();
         CommonEvents.bootstrap();
 
-        ConfigRegistry.INSTANCE.register(OhmegaCommon.MODID, ModConfig.Type.SERVER, OhmegaConfigImpl.Server.getSpec());
+        ConfigRegistry.INSTANCE.register(OhmegaCommon.MODID, ModConfig.Type.SYNCED, OhmegaConfigImpl.Server.getSpec());
 
         OhmegaDataAttachments.init();
         OhmegaDataComponentsImpl.init();

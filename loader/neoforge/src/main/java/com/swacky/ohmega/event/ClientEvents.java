@@ -1,10 +1,8 @@
 package com.swacky.ohmega.event;
 
-import com.swacky.ohmega.client.screen.AccessoryInventoryScreen;
 import com.swacky.ohmega.common.OhmegaCommon;
 import com.swacky.ohmega.common.accessorytype.AccessoryTypeManager;
 import com.swacky.ohmega.common.init.OhmegaBinds;
-import com.swacky.ohmega.common.init.OhmegaMenus;
 import com.swacky.ohmega.config.OhmegaConfig;
 import com.swacky.ohmega.config.OhmegaConfigImpl;
 import net.minecraft.client.Minecraft;
@@ -15,7 +13,6 @@ import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
@@ -64,11 +61,6 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
         ClientCallbacks.onKeyInput();
-    }
-
-    @SubscribeEvent
-    public static void onMenuRegistration(RegisterMenuScreensEvent event) {
-        event.register(OhmegaMenus.getAccessoryMenu(), AccessoryInventoryScreen::new);
     }
 
     @SubscribeEvent

@@ -26,7 +26,7 @@ public final class AccessorySlot extends Slot {
     private final AccessoryType type;
 
     public AccessorySlot(Player player, AccessoryContainer handler, int index, int x, int y, AccessoryType type) {
-        super(EMPTY_CONTAINER, index, x, y);
+        super(EMPTY_CONTAINER, index, x, y, Section.EQUIPMENT);
         this.player = player;
         this.handler = handler;
         this.type = type;

@@ -7,6 +7,7 @@ import com.swacky.ohmega.common.accessorytype.AccessoryType;
 import com.swacky.ohmega.common.dataattachment.AccessoryContainer;
 import com.swacky.ohmega.common.init.OhmegaMenus;
 import com.swacky.ohmega.config.OhmegaConfig;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Prediction;
@@ -54,7 +55,7 @@ public final class AccessoryInventoryMenu extends AbstractContainerMenu {
         }
 
         addStandardInventorySlots(inv, x + 8, 84);
-        addSlot(new OffhandSlot(inv, 40, x + 77, 62)); // Offhand Slot
+        addSlot(new OffhandSlot(inv, 40, x + 77, 62, player)); // Offhand Slot
 
         AccessoryContainer container = AccessoryHelper.getContainer(player);
 
@@ -106,16 +107,17 @@ public final class AccessoryInventoryMenu extends AbstractContainerMenu {
         }
     }
 
-    private void addResultSlot(Player pPlayer, int x, int y) {
-        this.addSlot(new ResultSlot(pPlayer, craftMatrix, craftResult, 0, x, y));
+    private Slot addResultSlot(final Player player, int x, int y) {
+        return this.addSlot(new ResultSlot(player, craftMatrix, craftResult, 0, x, y));
     }
 
-    private void addCraftingGridSlots(int width, int height, int x, int y) {
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
-                this.addSlot(new Slot(craftMatrix, j + i * width, x + j * 18, y + i * 18));
+    private void addCraftingGridSlots(int width, int height, int left, int top) {
+        for(int y = 0; y < width; ++y) {
+            for(int x = 0; x < height; ++x) {
+                this.addSlot(new Slot(craftMatrix, x + y * width, left + x * 18, top + y * 18, Slot.Section.INPUT));
             }
         }
+
     }
 
     @Override
@@ -247,18 +249,28 @@ public final class AccessoryInventoryMenu extends AbstractContainerMenu {
     }
 
     private static class OffhandSlot extends Slot {
-        public OffhandSlot(Container container, int index, int x, int y) {
-            super(container, index, x, y);
+        private final Player player;
+
+        public OffhandSlot(Container container, int index, int x, int y, Player player) {
+            super(container, index, x, y, Section.EQUIPMENT);
+
+            this.player = player;
         }
 
         @Override
-        public boolean mayPlace(@NonNull ItemStack stack) {
-            return super.mayPlace(stack);
+        public void setByPlayer(final @NonNull ItemStack stack, final @NonNull ItemStack previous) {
+            player.onEquipItem(EquipmentSlot.OFFHAND, previous, stack);
+            super.setByPlayer(stack, previous);
         }
 
         @Override
         public Identifier getNoItemIcon() {
             return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
+        }
+
+        @Override
+        public Component getNarrationName() {
+            return Component.translatable("narration.slot.name.offhand");
         }
     }
 }

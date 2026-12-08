@@ -6,19 +6,27 @@ import com.swacky.ohmega.common.inv.AccessoryInventoryMenu;
 import com.swacky.ohmega.common.inv.AccessorySlot;
 import com.swacky.ohmega.config.OhmegaConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.EffectsInInventory;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import org.jspecify.annotations.NonNull;
+
+import java.util.ArrayList;
 
 public final class AccessoryInventoryScreen extends AbstractContainerScreen<@NonNull AccessoryInventoryMenu> {
     private final EffectsInInventory effects;
     private final int extraWidth;
     private final int mostSlotsPerColumn;
+
+    private int newLeftPos = 0;
+    private int newTopPos = 0;
 
     @SuppressWarnings("unused")
     public AccessoryInventoryScreen(AccessoryInventoryMenu menu, Inventory inv, Component title) {
@@ -39,6 +47,24 @@ public final class AccessoryInventoryScreen extends AbstractContainerScreen<@Non
     }
 
     @Override
+    protected void updateSlotWidgets() {
+        ArrayList<SlotWidget> widgets = new ArrayList<>(menu.slots.size());
+
+        for (Slot slot : menu.slots) {
+            SlotWidget.TooltipProvider tooltip = SlotWidget.defaultTooltip(minecraft);
+
+            if (slot instanceof AccessorySlot) {
+                // This looks weird, but it does wrap the original object reference as intended
+                tooltip = new AccessorySlotWidgetTooltipProvider(tooltip);
+            }
+
+            widgets.add(new SlotWidget(slot, minecraft, imageWidth, newLeftPos, newTopPos, tooltip));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
+
+    @Override
     protected void init() {
         renderables.clear();
 
@@ -46,20 +72,26 @@ public final class AccessoryInventoryScreen extends AbstractContainerScreen<@Non
 
         addRenderableWidget(button);
 
+        // I'm doing it this way to preserve calling the super, I'm not just stupid I swear
         if (OhmegaConfig.Client.side() == OhmegaConfig.Client.Service.Side.LEFT) {
-            leftPos = (width - imageWidth - extraWidth) / 2;
+            newLeftPos = (width - imageWidth - extraWidth) / 2;
         } else {
-            leftPos = (width - imageWidth + extraWidth) / 2;
+            newLeftPos = (width - imageWidth + extraWidth) / 2;
         }
 
-        topPos = (height - imageHeight) / 2;
+        newTopPos = (height - imageHeight) / 2;
+
+        super.init();
+
+        leftPos = newLeftPos;
+        topPos = newTopPos;
     }
 
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        super.extractRenderState(gui, mx, my, partialTicks);
-        effects.extractRenderState(gui, mx, my);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor gui) {
+        super.extractRenderState(gui);
+        effects.extractRenderState(gui);
     }
 
     @Override
@@ -84,7 +116,7 @@ public final class AccessoryInventoryScreen extends AbstractContainerScreen<@Non
             // Slots
             int slotsCreatedCurrentColumn = 0;
             for (int j = 0; true; j++) {
-                gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + j * 18, 4, 4, 18, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+                gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + j * 18, 4, 4, 18, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
                 index++;
 
                 if (++slotsCreatedCurrentColumn >= mostSlotsPerColumn || index >= menu.slotsAvailable) {
@@ -93,54 +125,54 @@ public final class AccessoryInventoryScreen extends AbstractContainerScreen<@Non
             }
 
             // Top border
-            gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 20, 4, 0, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+            gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 20, 4, 0, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
 
             // Bottom border
             if (i >= menu.renderColumns - 1 && lastColumnSlots != mostSlotsPerColumn) {
-                gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + 18 * lastColumnSlots, 4, 22, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+                gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + 18 * lastColumnSlots, 4, 22, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
             } else {
-                gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + 18 * mostSlotsPerColumn, 4, 22, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+                gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * i, topPos + 24 + 18 * mostSlotsPerColumn, 4, 22, 18, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
             }
         }
 
         // Side borders
         for (int i = 0; i < mostSlotsPerColumn; i++) {
             // Left
-            gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 24 + 18 * i, 0, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+            gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 24 + 18 * i, 0, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
 
             // Right
             if (i >= lastColumnSlots) {
-                gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * i, 22, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+                gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * i, 22, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
             } else {
-                gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 24 + 18 * i, 22, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+                gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 24 + 18 * i, 22, 4, 4, 18, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
             }
         }
 
         // Top left corner
-        gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 20, 0, 0, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+        gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 20, 0, 0, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
 
         // Top right corner
-        gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 20, 22, 0, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+        gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 20, 22, 0, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
 
         // Bottom left corner
-        gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 24 + 18 * mostSlotsPerColumn, 0, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+        gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x, topPos + 24 + 18 * mostSlotsPerColumn, 0, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
 
         // Bottom right corner
-        gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 24 + 18 * lastColumnSlots, 22, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+        gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * menu.renderColumns, topPos + 24 + 18 * lastColumnSlots, 22, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
         if (lastColumnSlots != mostSlotsPerColumn) {
-            gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * mostSlotsPerColumn, 22, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+            gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 4 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * mostSlotsPerColumn, 22, 22, 4, 4, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
         }
 
         // Intersecting corner
         if (lastColumnSlots != mostSlotsPerColumn) {
-            gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 5 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * lastColumnSlots, 20, 26, 3, 3, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+            gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, x + 5 + 18 * (menu.renderColumns - 1), topPos + 24 + 18 * lastColumnSlots, 20, 26, 3, 3, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
         }
     }
 
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        super.extractBackground(gui, mx, my, partialTicks);
+    public void extractBackground(@NonNull GuiGraphicsExtractor gui) {
+        super.extractBackground(gui);
 
         LocalPlayer player = minecraft.player;
 
@@ -154,57 +186,48 @@ public final class AccessoryInventoryScreen extends AbstractContainerScreen<@Non
             }
 
             // Main inventory
-            gui.blit(RenderPipelines.GUI_TEXTURED, InventoryScreen.INVENTORY_LOCATION, x, topPos, 0, 0, 176, 166, 256, 256);
+            gui.blit(GuiPipeline.TEXTURED, InventoryScreen.INVENTORY_LOCATION, x, topPos, 0, 0, 176, 166, 256, 256);
 
             // Accessory Inventory
             renderAccInv(gui);
 
             // Entity rendering
-            InventoryScreen.extractEntityInInventoryFollowsMouse(gui, x + 26, topPos + 8, x + 75, topPos + 78, 30, 0.0625f, mx, my, player);
+            EntityPortraitWidget.extractEntityInInventoryFollowsMouse(gui, x + 26, topPos + 8, x + 75, topPos + 78, 30, 0.0625f, player);
         }
     }
 
     @Override
-    protected void extractLabels(@NonNull GuiGraphicsExtractor gui, int mx, int my) {
+    protected void extractLabels(@NonNull GuiGraphicsExtractor gui) {
         gui.text(font, title, titleLabelX, titleLabelY, -12566464, false);
     }
 
     @Override
-    protected void extractTooltip(@NonNull GuiGraphicsExtractor gui, int mx, int my) {
-        if (menu.getCarried().isEmpty() && hoveredSlot instanceof AccessorySlot accSlot && accSlot.getType().displayHoverText() && OhmegaConfig.Client.showHoverTooltip() && !hoveredSlot.hasItem()) {
-            gui.setTooltipForNextFrame(accSlot.getType().getTranslation(), mx, my);
-        } else {
-            super.extractTooltip(gui, mx, my);
-        }
-    }
-
-    @Override
-    protected boolean hasClickedOutside(double x, double y, int left, int top) {
-        if (super.hasClickedOutside(x, y, left, top)) {
+    protected boolean hasClickedOutside(double mx, double my) {
+        if (super.hasClickedOutside(mx, my)) {
             return true;
         }
 
         if (OhmegaConfig.Client.side() == OhmegaConfig.Client.Service.Side.LEFT) {
             // Ensure on correct side
-            if (x < leftPos + extraWidth) {
+            if (mx < leftPos + extraWidth) {
                 // Above
-                if (y > topPos && y < topPos + 20) {
+                if (my > topPos && my < topPos + 20) {
                     return true;
                 }
 
                 // Below
-                return y > topPos + 20 + 4 + mostSlotsPerColumn * 18 + 4;
+                return my > topPos + 20 + 4 + mostSlotsPerColumn * 18 + 4;
             }
         } else {
             // Ensure on correct side
-            if (x > leftPos + 175) {
+            if (mx > leftPos + 175) {
                 // Above
-                if (y > topPos && y < topPos + 20) {
+                if (my > topPos && my < topPos + 20) {
                     return true;
                 }
 
                 // Below
-                return y > topPos + 20 + 4 + mostSlotsPerColumn * 18 + 4;
+                return my > topPos + 20 + 4 + mostSlotsPerColumn * 18 + 4;
             }
         }
 

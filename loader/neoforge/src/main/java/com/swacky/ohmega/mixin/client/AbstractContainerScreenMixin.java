@@ -1,10 +1,10 @@
 package com.swacky.ohmega.mixin.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.swacky.ohmega.common.init.OhmegaBinds;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,9 +20,9 @@ abstract class AbstractContainerScreenMixin extends Screen {
             method = "keyPressed",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/KeyMapping;isActiveAndMatches(Lcom/mojang/blaze3d/platform/InputConstants$Key;)Z",
+                    target = "Lnet/minecraft/client/KeyMapping;isActiveAndMatches(Lnet/minecraft/client/input/KeyEvent;)Z",
                     ordinal = 0))
-    public boolean keyPressed(KeyMapping instance, InputConstants.Key key) {
-        return minecraft.options.keyInventory.isActiveAndMatches(key) || OhmegaBinds.OPEN_ACC_INV.isActiveAndMatches(key);
+    public boolean keyPressed(KeyMapping instance, KeyEvent event) {
+        return minecraft.options.keyInventory.isActiveAndMatches(event) || OhmegaBinds.OPEN_ACC_INV.isActiveAndMatches(event);
     }
 }

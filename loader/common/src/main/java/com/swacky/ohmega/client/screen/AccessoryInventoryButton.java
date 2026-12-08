@@ -8,6 +8,7 @@ import com.swacky.ohmega.network.OhmegaNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -15,7 +16,6 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import org.jspecify.annotations.NonNull;
@@ -38,8 +38,9 @@ public final class AccessoryInventoryButton extends AbstractButton {
         return screen.leftPos + style.getData().x();
     }
 
-    private boolean isVisible() {
-        return visible && (screen instanceof AccessoryInventoryScreen || (screen instanceof InventoryScreen inventoryScreen && !inventoryScreen.recipeBookComponent.isVisible()));
+    @Override
+    public boolean isVisible() {
+        return super.isVisible() && (screen instanceof AccessoryInventoryScreen || (screen instanceof InventoryScreen inventoryScreen && !inventoryScreen.recipeBookComponent.isVisible()));
     }
 
     private void fixPos() {
@@ -83,14 +84,14 @@ public final class AccessoryInventoryButton extends AbstractButton {
 
 
     @Override
-    protected void extractContents(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
+    protected void extractContents(@NonNull GuiGraphicsExtractor gui) {
         if (isVisible()) {
             fixPos();
 
             int hoveredOffsX;
             int hoveredOffsY;
 
-            if ((style.highlightWhenHovered() && isHoveredOrFocused()) || screen instanceof AccessoryInventoryScreen) {
+            if ((style.highlightWhenHovered() && isHighlighted()) || screen instanceof AccessoryInventoryScreen) {
                 if (style.offsetWidthHighlighted()) {
                     hoveredOffsX = width;
                     hoveredOffsY = 0;
@@ -103,7 +104,7 @@ public final class AccessoryInventoryButton extends AbstractButton {
                 hoveredOffsY = 0;
             }
 
-            gui.blit(RenderPipelines.GUI_TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, this.getX(), this.getY(), (float) style.getData().u() + hoveredOffsX, (float) style.getData().v() + hoveredOffsY, width, height, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
+            gui.blit(GuiPipeline.TEXTURED, OhmegaCommon.ACCESSORY_LOCATION, this.getX(), this.getY(), (float) style.getData().u() + hoveredOffsX, (float) style.getData().v() + hoveredOffsY, width, height, OhmegaCommon.ACCESSORY_ADDON_WIDTH, OhmegaCommon.ACCESSORY_ADDON_HEIGHT);
         }
     }
 }

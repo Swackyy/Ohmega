@@ -8,6 +8,13 @@ minecraft {
     accessWideners file("src/main/resources/common_aw.accesswidener")
 }
 
+repositories {
+    maven {
+        name = "Mojang"
+        url = "https://libraries.minecraft.net"
+    }
+}
+
 dependencies {
     compileOnly "org.spongepowered:mixin:0.8.7"
     compileOnly "io.github.llamalad7:mixinextras-common:0.5.2"

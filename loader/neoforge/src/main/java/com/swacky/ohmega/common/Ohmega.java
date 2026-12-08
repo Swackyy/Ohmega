@@ -1,5 +1,6 @@
 package com.swacky.ohmega.common;
 
+import com.swacky.ohmega.client.init.OhmegaMenuScreens;
 import com.swacky.ohmega.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.common.init.OhmegaDataComponentsImpl;
 import com.swacky.ohmega.common.init.OhmegaItems;
@@ -30,6 +31,8 @@ public final class Ohmega {
 
             container.registerConfig(ModConfig.Type.CLIENT, OhmegaConfigImpl.Client.getSpec());
             container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+            OhmegaMenuScreens.register(bus);
         }
     }
 }
