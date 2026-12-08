@@ -8,10 +8,10 @@ loom {
 
     runs {
         configureEach {
-            setConfigName "Fabric ${it.name.capitalize()}"
+            displayName = "Fabric ${it.name.capitalize()}"
+            generateRunConfig = true
 
-            runDir = "run"
-            ideConfigGenerated = true
+            systemProperties.put "mixin.debug.export", "true"
         }
 
         client {

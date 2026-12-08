@@ -17,6 +17,8 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  * <p>
  * <a href="https://github.com/Swackyy/Ohmega/wiki">Refer to the wiki</a> or {@link com.swacky.ohmega.common.item.AngelRing} for examples
+ * <p>
+ * <strong>The wiki may not be totally accurate for Ohmega v1.5.x, as it is now heavily tailored and tweaked for the upcoming v1.6 release</strong>
  */
 @SuppressWarnings("unused")
 public interface IAccessory {
