@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 
 /**
- * A button that with position relative to the accessory extension with a top-left origin
+ * A button that with position relative to the accessory extension
  */
 public abstract class ExtensionRelativeButton extends ExtensionScreenButton {
     /**
@@ -18,7 +18,7 @@ public abstract class ExtensionRelativeButton extends ExtensionScreenButton {
      * @param width width of the button
      * @param height height of the button
      * @param textureLocation {@link Identifier} location of the texture to render for the button
-     * @param component a {@link Component} that will be used for narration and possibly some other stuff
+     * @param component a {@link Component} that will be used for narration
      */
     public ExtensionRelativeButton(@NonNull AbstractContainerScreen<?> screen, LazyPosition position, int width, int height, @NonNull Identifier textureLocation, @NonNull Component component) {
         super(screen, position, width, height, textureLocation, component);

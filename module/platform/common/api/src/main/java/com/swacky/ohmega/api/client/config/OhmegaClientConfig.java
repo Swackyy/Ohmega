@@ -64,10 +64,12 @@ public final class OhmegaClientConfig {
             @NonNull BooleanLazySavedValue showTranslationToast,
             @NonNull LazySavedValue<ButtonStyle> toggleExtensionButtonStyle,
             @NonNull LazySavedValue<String> accessoryExtensionId,
-            @NonNull LazySavedValue<FillDirection> fillDirection,
+            @NonNull LazySavedValue<HorizontalSide> fillDirection,
             @NonNull IntLazySavedValue maxColumns,
-            @NonNull IntLazySavedValue maxColumnSlots,
-            @NonNull IntLazySavedValue maxColumnRenderSlots,
+            @NonNull IntLazySavedValue maxRows,
+            @NonNull IntLazySavedValue maxRenderedRows,
+            @NonNull LazySavedValue<HorizontalSide> scrollbarSide,
+            @NonNull BooleanLazySavedValue alwaysRenderScrollbar,
             @NonNull BooleanLazySavedValue showHoverTooltip,
             @NonNull BooleanLazySavedValue renderAccessories,
             @NonNull IntLazySavedValue backgroundAlpha,
@@ -105,8 +107,8 @@ public final class OhmegaClientConfig {
             accessoryExtensionId.pull();
             fillDirection.pull();
             maxColumns.pull();
-            maxColumnSlots.pull();
-            maxColumnRenderSlots.pull();
+            maxRows.pull();
+            maxRenderedRows.pull();
             showHoverTooltip.pull();
             renderAccessories.pull();
             backgroundAlpha.pull();
@@ -197,7 +199,7 @@ public final class OhmegaClientConfig {
         @NonNull String FILL_DIRECTION_KEY = "fillDirection";
         @NonNull String FILL_DIRECTION_DESCRIPTION = """
                 The direction that accessory slots will fill up in""";
-        @NonNull FillDirection FILL_DIRECTION_DEFAULT = FillDirection.RIGHT;
+        @NonNull HorizontalSide FILL_DIRECTION_DEFAULT = HorizontalSide.RIGHT;
         // - - -
         @NonNull String MAX_COLUMNS_KEY = "maxColumns";
         @NonNull String MAX_COLUMNS_DESCRIPTION = """
@@ -206,20 +208,30 @@ public final class OhmegaClientConfig {
         int MAX_COLUMNS_MIN = 1;
         int MAX_COLUMNS_MAX = 4;
         // - - -
-        @NonNull String MAX_COLUMN_SLOTS_KEY = "maxColumnSlots";
-        @NonNull String MAX_COLUMN_SLOTS_DESCRIPTION = """
-                The maximum amount of slots per column
+        @NonNull String MAX_ROWS = "maxRows";
+        @NonNull String MAX_ROWS_DESCRIPTION = """
+                The maximum amount of rows in the accessory extension
                 If exceeded, a new column will be made if it does not exceed 'maxColumns'""";
-        int MAX_COLUMN_SLOTS_DEFAULT = 8;
-        int MAX_COLUMN_SLOTS_MIN = 1;
-        int MAX_COLUMN_SLOTS_MAX = 32;
+        int MAX_ROWS_DEFAULT = 6;
+        int MAX_ROWS_MIN = 1;
+        int MAX_ROWS_MAX = 32;
         // - - -
-        @NonNull String MAX_COLUMN_RENDER_SLOTS_KEY = "maxColumnRenderSlots";
-        @NonNull String MAX_COLUMN_RENDER_SLOTS_DESCRIPTION = """
-                The maximum amount of slots to render per column""";
-        int MAX_COLUMN_RENDER_SLOTS_DEFAULT = 6;
-        int MAX_COLUMN_RENDER_SLOTS_MIN = 1;
-        int MAX_COLUMN_RENDER_SLOTS_MAX = 6;
+        @NonNull String MAX_RENDERED_ROWS = "maxRenderedRows";
+        @NonNull String MAX_RENDERED_ROWS_DESCRIPTION = """
+                The maximum amount of slots to render in one row of the accessory extension""";
+        int MAX_RENDERED_ROWS_DEFAULT = 6;
+        int MAX_RENDERED_ROWS_MIN = 1;
+        int MAX_RENDERED_ROWS_MAX = 6;
+        // - - -
+        @NonNull String SCROLLBAR_SIDE = "scrollbarSide";
+        @NonNull String SCROLLBAR_SIDE_DESCRIPTION = """
+                The side of the accessory extension that the scroll-bar will be placed (when applicable)""";
+        @NonNull HorizontalSide SCROLLBAR_SIDE_DEFAULT = HorizontalSide.RIGHT;
+        // - - -
+        @NonNull String ALWAYS_RENDER_SCROLLBAR = "alwaysRenderScrollbar";
+        @NonNull String ALWAYS_RENDER_SCROLLBAR_DESCRIPTION = """
+                Whether the scroll-bar should always be rendered, or only when necessary""";
+        boolean ALWAYS_RENDER_SCROLLBAR_DEFAULT = false;
         // - - -
         @NonNull String SHOW_HOVER_TOOLTIP_KEY = "showHoverTooltip";
         @NonNull String SHOW_HOVER_TOOLTIP_DESCRIPTION = """

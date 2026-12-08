@@ -78,13 +78,13 @@ public final class OhmegaItItProvider extends OhmegaLangProvider {
                 "Numero Di Colonne Massime",
                 "Numero di colonne massime da renderizzare");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_ROWS,
                 "Slot Massimi Per Colonna",
                 """
                         La quantità massima di index per colonna
                         Se superata, verrà creata una nuova colonna se non supera "maxColumns\"""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
                 "Slot Massimi Renderizzabili Per Colonna",
                 "La quantità massima di index da renderizzare per colonna");
 

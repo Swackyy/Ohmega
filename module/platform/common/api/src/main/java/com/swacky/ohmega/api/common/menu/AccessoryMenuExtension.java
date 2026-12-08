@@ -9,7 +9,7 @@ import net.minecraft.world.inventory.Slot;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
+import java.util.ArrayList;
 
 /**
  * A way to add extra slots and functionality to the default inventory.
@@ -20,20 +20,20 @@ import java.util.List;
 public abstract class AccessoryMenuExtension {
     private final @NonNull AbstractContainerMenu menu;
     private final @NonNull IAccessoryMenu accessoryMenu;
-    private final @NonNull Player owner;
+    private final @NonNull Player player;
 
-    private @Nullable List<AccessorySlot> slots = null;
+    private @Nullable ArrayList<@NonNull AccessorySlot> slots = null;
     private boolean visible = false;
 
     /**
      * Constructs an accessory menu extension
      * @param menu parent menu
-     * @param owner owning {@link Player}
+     * @param player owning {@link Player}
      */
-    public AccessoryMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner) {
+    public AccessoryMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
         this.menu = menu;
         this.accessoryMenu = (IAccessoryMenu) menu;
-        this.owner = owner;
+        this.player = player;
     }
 
     /**
@@ -56,8 +56,8 @@ public abstract class AccessoryMenuExtension {
      * Retrieve the owner of this accessory extension's parent inventory
      * @return owner of the menu linked to the accessory extension
      */
-    public @NonNull Player getOwner() {
-        return owner;
+    public @NonNull Player getPlayer() {
+        return player;
     }
 
     /**
@@ -66,7 +66,7 @@ public abstract class AccessoryMenuExtension {
      * @return a list of strictly {@link AccessorySlot}s added with the accessory extension
      * @apiNote You are probably intending to call {@link IAccessoryMenu#getSlots()}
      */
-    public @Nullable List<AccessorySlot> getSlots() {
+    public @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
         return slots;
     }
 
@@ -75,7 +75,7 @@ public abstract class AccessoryMenuExtension {
      * This is called internally and should most likely not be replicated
      * @param slots added slots
      */
-    public void setSlots(@NonNull List<AccessorySlot> slots) {
+    public void setSlots(@NonNull ArrayList<@NonNull AccessorySlot> slots) {
         this.slots = slots;
     }
 
@@ -96,7 +96,7 @@ public abstract class AccessoryMenuExtension {
     public void setVisible(boolean value) {
         visible = value;
 
-        if (owner.level().isClientSide()) {
+        if (player.level().isClientSide()) {
             OhmegaClientNetworking.sendC2S(new SetExtensionVisiblePacket(value));
         }
     }
@@ -112,7 +112,7 @@ public abstract class AccessoryMenuExtension {
      * but know that custom slots will only apply on the client (see above)
      */
     public @NonNull AccessorySlot createSlot(int index, int x, int y) {
-        return new AccessorySlot(owner, index, x, y);
+        return new AccessorySlot(player, index, x, y);
     }
 
     /**
@@ -136,12 +136,13 @@ public abstract class AccessoryMenuExtension {
          * @param index slot index to add
          * @param x x-coordinate relative to the accessory extension
          * @param y y-coordinate relative to the accessory extension
+         * @return the newly added {@link AccessorySlot}
          */
-        void add(int index, int x, int y);
+        AccessorySlot add(int index, int x, int y);
     }
 
     @FunctionalInterface
-    public interface Factory {
-        @NonNull AccessoryMenuExtension construct(@NonNull AbstractContainerMenu menu, @NonNull Player player);
+    public interface Factory<T extends AccessoryMenuExtension> {
+        @NonNull T construct(@NonNull AbstractContainerMenu menu, @NonNull Player player);
     }
 }

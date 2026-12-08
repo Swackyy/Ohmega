@@ -62,6 +62,7 @@ import org.joml.Quaternionf;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -124,7 +125,7 @@ public final class ClientCallbacks {
     public static boolean onKeyPressedInMenu(AbstractContainerScreen<?> screen, KeyEvent event) {
         if (OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY.matches(event)) {
             if (screen instanceof IAccessoryScreen accessoryScreen) {
-                AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+                AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
                 if (extension != null) {
                     extension.setVisible(false);
@@ -190,7 +191,7 @@ public final class ClientCallbacks {
 
                         gui.setScreen(screen);
 
-                        AccessoryScreenExtension extension = ((IAccessoryScreen) screen).getAccessoryExtension();
+                        AccessoryScreenExtension<?> extension = ((IAccessoryScreen) screen).getAccessoryExtension();
 
                         if (extension != null) {
                             extension.setVisible(true);
@@ -244,15 +245,15 @@ public final class ClientCallbacks {
 
     public static void onPostScreenInit(Screen screen, Consumer<AbstractWidget> consumer) {
         if (screen instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
-                ButtonStyle style = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObject();
+                ButtonStyle style = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObjectOrThrow();
                 AbstractContainerScreen<?> containerScreen = extension.getScreen();
 
-                List<AccessorySlot> slots = extension.getMenuExtension().getAccessoryMenu().getSlots();
+                ArrayList<@NonNull AccessorySlot> slots = extension.getMenuExtension().getAccessoryMenu().getSlots();
 
-                if (slots != null && !slots.isEmpty() && style != null && style != ButtonStyle.HIDDEN) {
+                if (slots != null && !slots.isEmpty() && style != ButtonStyle.HIDDEN) {
                     Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
                             accessoryScreen, style);
                     style = pair.first();

@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
+import java.util.ArrayList;
 
 // todo: clear added slots and replace with new ones on config change
 /**
@@ -43,7 +43,7 @@ public interface IAccessoryMenu {
      * This is stored as to eliminate the need for looping through all the slots just to perform operations on our custom ones
      * @return a list of strictly {@link AccessorySlot}s added with the accessory extension
      */
-    default @Nullable List<AccessorySlot> getSlots() {
+    default @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
         AccessoryMenuExtension extension = getAccessoryExtension();
 
         if (extension != null) {

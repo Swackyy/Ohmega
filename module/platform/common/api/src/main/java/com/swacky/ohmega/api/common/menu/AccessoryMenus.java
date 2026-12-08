@@ -20,8 +20,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * Holds methods related to menu extensions that implement correct functionality
@@ -50,17 +48,17 @@ public final class AccessoryMenus {
     /**
      * Called by {@link #onConstruct(AbstractContainerMenu, Player)} and will usually not need to be invoked manually
      * @param menu parent menu
-     * @param owner player which this menu belongs
+     * @param player player to which this menu belongs
      * @param accessoryMenu cast version of the {@code menu} to {@link IAccessoryMenu}
      * @return the menu extension that has been attached to the given {@link IAccessoryMenu}
      */
-    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner, @NonNull IAccessoryMenu accessoryMenu) {
+    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player, @NonNull IAccessoryMenu accessoryMenu) {
         AccessoryMenuExtension extension;
 
-        if (owner.level().isClientSide()) {
-            extension = AccessoryExtensions.getActiveMenuFactory().construct(menu, owner);
+        if (player.level().isClientSide()) {
+            extension = AccessoryExtensions.constructActiveMenuFactory(menu, player);
         } else {
-            extension = new ServerAccessoryMenuExtension(menu, owner);
+            extension = new ServerAccessoryMenuExtension(menu, player);
         }
 
         accessoryMenu.setAccessoryExtension(extension);
@@ -70,44 +68,38 @@ public final class AccessoryMenus {
     /**
      * Creates a list of pertaining to the accessory extension {@link AccessorySlot}s to (optionally) perform operations on through a callback
      * @param menu parent menu
-     * @param owner player which this menu belongs
-     * @param slotFactory a factory method reference to construct {@link AccessorySlot}s
-     * @param consumer a callback to perform an operation for each generated {@link AccessorySlot}, supplying it
+     * @param player player to which this menu belongs
+     * @param menuExtension the active menu's accessory menu extension
      * @return a list of {@link AccessorySlot}s to add with the accessory extension to the menu
      * @apiNote Called by {@link #onConstruct(AbstractContainerMenu, Player)} and will usually not need to be invoked manually
      */
-    public static List<AccessorySlot> createSlots(@NonNull AbstractContainerMenu menu, @NonNull Player owner, AccessorySlot.@NonNull Factory slotFactory, @Nullable Consumer<AccessorySlot> consumer) {
-        AccessoryData data = OhmegaDataAttachments.getData(owner);
+    public static ArrayList<@NonNull AccessorySlot> createSlots(@NonNull AbstractContainerMenu menu, @NonNull Player player,
+                                                                @NonNull AccessoryMenuExtension menuExtension) {
+        AccessoryData data = OhmegaDataAttachments.getData(player);
         int requiredCount = data.size();
-        List<AccessorySlot> slots = new ArrayList<>(requiredCount);
+        ArrayList<@NonNull AccessorySlot> slots = new ArrayList<>(requiredCount);
 
-        if (owner.level().isClientSide()) {
-            AccessoryMenuExtension extension = AccessoryExtensions.getActiveMenuFactory().construct(menu, owner);
-
-            extension.addSlots((index, x, y) -> {
-                AccessorySlot slot = slotFactory.construct(index, x, y);
+        if (player.level().isClientSide()) {
+            menuExtension.addSlots((index, x, y) -> {
+                AccessorySlot slot = menuExtension.createSlot(index, x, y);
 
                 slots.add(slot);
+                menu.addSlot(slot);
 
-                if (consumer != null) {
-                    consumer.accept(slot);
-                }
+                return slot;
             }, data);
 
             int actualCount = slots.size();
 
             if (actualCount != requiredCount) {
-                throw new IllegalStateException("Slots added by extension '" + extension + "' (" + actualCount + ") differ in length from required " + requiredCount);
+                throw new IllegalStateException("Slots added by extension '" + menuExtension + "' (" + actualCount + ") differ in length from required " + requiredCount);
             }
         } else {
             for (int i = 0; i < requiredCount; i++) {
-                AccessorySlot slot = slotFactory.construct(i, 0, 0);
+                AccessorySlot slot = menuExtension.createSlot(i, 0, 0);
 
                 slots.add(slot);
-
-                if (consumer != null) {
-                    consumer.accept(slot);
-                }
+                menu.addSlot(slot);
             }
         }
 
@@ -118,13 +110,13 @@ public final class AccessoryMenus {
      * This must be called at the end of your target menu's constructor to assign the accessory extension and add slots.
      * The logic handled here is split into separate functions above because it may be useful at times to only run parts of the construction
      * @param menu parent menu
-     * @param owner player which this menu belongs
+     * @param player player to which this menu belongs
      * @apiNote Ohmega calls this in another place internally, do not replicate. It is to fix an annoying edge case
      */
-    public static void onConstruct(@NonNull AbstractContainerMenu menu, @NonNull Player owner) {
-        AccessoryMenuExtension extension = attachExtension(menu, owner, assertImplementation(menu));
+    public static void onConstruct(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
+        AccessoryMenuExtension extension = attachExtension(menu, player, assertImplementation(menu));
 
-        extension.setSlots(createSlots(menu, owner, extension::createSlot, menu::addSlot));
+        extension.setSlots(createSlots(menu, player, extension));
     }
 
     /**
@@ -132,7 +124,7 @@ public final class AccessoryMenus {
      * You could always use a custom method however the built-in one handles every case needed for Ohmega to work well
      * See {@link InventoryMenu#quickMoveStack(Player, int)} for an example of a fallback
      * @param menu Menu we are moving a stack in, usually supplied by caller {@code this} instance
-     * @param player supplied by method override: player which this menu belongs
+     * @param player supplied by method override: player to which this menu belongs
      * @param index supplied by method override: slot index we are moving from
      * @return {@link ItemStack} after moving, or {@code null} on failing, at which point you should rely on a fallback
      */
@@ -148,11 +140,11 @@ public final class AccessoryMenus {
      * Removes all current slots and calls {@link AccessoryMenuExtension#addSlots(AccessoryMenuExtension.SlotAdder, AccessoryData)} again.
      * Used internally to rebuild the accessory slots after they have changed, usually via in-game commands
      * @param menu parent menu
-     * @param owner player which this menu belongs
+     * @param player player to which this menu belongs
      */
-    public static void rebuildSlots(@NonNull AbstractContainerMenu menu, @NonNull Player owner) {
+    public static void rebuildSlots(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
         IAccessoryMenu accessoryMenu = assertImplementation(menu);
-        List<AccessorySlot> accessorySlots = accessoryMenu.getSlots();
+        ArrayList<@NonNull AccessorySlot> accessorySlots = accessoryMenu.getSlots();
 
         if (accessorySlots != null) {
             NonNullList<Slot> menuSlots = menu.slots;
@@ -177,7 +169,7 @@ public final class AccessoryMenus {
         AccessoryMenuExtension extension = accessoryMenu.getAccessoryExtension();
 
         if (extension != null) {
-            extension.setSlots(createSlots(menu, owner, extension::createSlot, menu::addSlot));
+            extension.setSlots(createSlots(menu, player, extension));
         }
     }
 
@@ -311,7 +303,7 @@ public final class AccessoryMenus {
     /**
      * The default {@code quickMoveStack} implementation, supporting both when the menu is visible and hidden
      * @param menu supplied by caller {@code this} instance usually: menu we are moving a stack in
-     * @param player supplied by method override: player which this menu belongs
+     * @param player supplied by method override: player to which this menu belongs
      * @param index supplied by method override: slot index we are moving from
      * @return {@link ItemStack} after moving
      */

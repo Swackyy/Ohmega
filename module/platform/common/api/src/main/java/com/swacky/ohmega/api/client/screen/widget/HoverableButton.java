@@ -21,7 +21,7 @@ public abstract class HoverableButton extends AbstractButton {
      * @param width width of the button
      * @param height height of the button
      * @param textureLocation {@link Identifier} location of the texture to render for the button
-     * @param component a {@link Component} that will be used for narration and possibly some other stuff
+     * @param component a {@link Component} that will be used for narration
      */
     public HoverableButton(int x, int y, int width, int height, @NonNull Identifier textureLocation, @NonNull Component component) {
         super(x, y, width, height, component);

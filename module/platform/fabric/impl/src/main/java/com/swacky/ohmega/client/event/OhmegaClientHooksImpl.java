@@ -15,22 +15,22 @@ import org.jspecify.annotations.NonNull;
 @SuppressWarnings("unused")
 public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
-    public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         AccessoryExtensionExtractEvent.Post.EVENT.invoker().process(gui, extension);
     }
 
     @Override
-    public boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         return AccessoryExtensionExtractEvent.Pre.EVENT.invoker().process(gui, extension);
     }
 
     @Override
-    public void extensionInitPost(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+    public void extensionInitPost(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
         AccessoryExtensionInitEvent.Post.EVENT.invoker().process(extension, adder);
     }
 
     @Override
-    public boolean extensionInitPre(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+    public boolean extensionInitPre(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
         return AccessoryExtensionInitEvent.Pre.EVENT.invoker().process(extension, adder);
     }
 

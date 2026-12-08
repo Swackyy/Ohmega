@@ -11,8 +11,8 @@ import org.jspecify.annotations.NonNull;
  */
 @ApiStatus.Internal
 public final class ServerAccessoryMenuExtension extends AccessoryMenuExtension {
-    public ServerAccessoryMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player owner) {
-        super(menu, owner);
+    public ServerAccessoryMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
+        super(menu, player);
     }
 
     @Override

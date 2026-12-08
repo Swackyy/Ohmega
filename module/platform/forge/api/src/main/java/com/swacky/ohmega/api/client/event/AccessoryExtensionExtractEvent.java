@@ -14,11 +14,11 @@ import org.jspecify.annotations.NonNull;
  * Cancelling only has effect when used in {@link Pre}, stopping the ticking of the item
  */
 public sealed interface AccessoryExtensionExtractEvent {
-    record Post(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) implements AccessoryExtensionExtractEvent, RecordEvent {
+    record Post(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) implements AccessoryExtensionExtractEvent, RecordEvent {
         public static final @NonNull EventBus<@NonNull Post> BUS = EventBus.create(Post.class);
     }
 
-    record Pre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) implements AccessoryExtensionExtractEvent, RecordEvent, Cancellable {
+    record Pre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) implements AccessoryExtensionExtractEvent, RecordEvent, Cancellable {
         public static final @NonNull CancellableEventBus<@NonNull Pre> BUS = CancellableEventBus.create(Pre.class);
     }
 }

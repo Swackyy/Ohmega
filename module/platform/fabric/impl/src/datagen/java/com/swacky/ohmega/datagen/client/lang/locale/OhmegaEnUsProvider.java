@@ -160,13 +160,21 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
                 "Max Columns",
                 OhmegaClientConfig.Service.MAX_COLUMNS_DESCRIPTION);
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
-                "Max Column Slots",
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_DESCRIPTION);
+                OhmegaClientConfig.Service.MAX_ROWS,
+                "Max Rows",
+                OhmegaClientConfig.Service.MAX_ROWS_DESCRIPTION);
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
-                "Max Column Render Slots",
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_DESCRIPTION);
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
+                "Max Rendered Rows",
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS_DESCRIPTION);
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.SCROLLBAR_SIDE,
+                "Scroll-bar Side",
+                OhmegaClientConfig.Service.SCROLLBAR_SIDE_DESCRIPTION);
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.ALWAYS_RENDER_SCROLLBAR,
+                "Always Render Scroll-bar",
+                OhmegaClientConfig.Service.ALWAYS_RENDER_SCROLLBAR_DESCRIPTION);
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SHOW_HOVER_TOOLTIP_KEY,
                 "Show Hover Tooltip",

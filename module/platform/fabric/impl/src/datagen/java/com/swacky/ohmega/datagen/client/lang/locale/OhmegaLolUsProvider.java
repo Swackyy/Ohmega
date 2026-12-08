@@ -184,16 +184,26 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
                 """
                         TEH MOST SCRATCHEZPOSTZ TO HAV""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
-                "MOST SCRATCHEZPOSTZ SLOTZ",
+                OhmegaClientConfig.Service.MAX_ROWS,
+                "MOST SIDWAYZ SCRATCHEZPOSTZ",
                 """
-                        TEH MOST NUMBR OF SLOTZ FER SCRATCHEZPOSTZ
+                        TEH MOST NUMBR OF SIDWAYZ SCRATCHEZPOSTZ
                         If scratchd out, a new SCRATCHEZPOST will be made iv it doezn't iz more den 'maxColumns'""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
-                "MOST SCRATCHEZPOSTZ SEEIN' SLOTZ",
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
+                "MOST SEEABLEZ SIDWAYZ SCRATCHEZPOSTZ",
                 """
-                        TEH MOST NUMBR OF SLOTZ YU SEE FER A SCRATCHEZPOST""");
+                        TEH MOST NUMBR OF SIDWAYZ SCRATCHEZPOSTZ YU SEE""");
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.SCROLLBAR_SIDE,
+                "SCROLYZPOST DIRECSHON",
+                """
+                        Teh direcshon dat teh SCROLYZPOST will be putted iv it can""");
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.ALWAYS_RENDER_SCROLLBAR,
+                "AWLAYZ MAKE SCROLYZPOST SEEABLEZ",
+                """
+                        If yiss, alwayz showz teh SCROLYZPOST""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SHOW_HOVER_TOOLTIP_KEY,
                 "Show Meower",

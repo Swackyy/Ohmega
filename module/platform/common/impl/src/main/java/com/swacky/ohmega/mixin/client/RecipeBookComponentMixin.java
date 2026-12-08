@@ -24,7 +24,7 @@ abstract class RecipeBookComponentMixin implements GuiEventListener, Renderable,
             Screen screen = AccessoryScreens.getEffectiveScreen();
 
             if (screen instanceof IAccessoryScreen accessoryScreen) {
-                AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+                AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
                 if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
                     return original + extension.getExtraWidth() / 2;

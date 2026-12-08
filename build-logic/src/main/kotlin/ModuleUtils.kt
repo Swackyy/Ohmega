@@ -13,7 +13,6 @@ import java.io.File
 import kotlin.apply
 
 // Non-libs properties
-val Project.commonUtilitySparkEnabledRuntime: String get() = providers.gradleProperty("common.utility.spark.enabled.runtime").get()
 val Project.compatFiguraEnabled: String get() = providers.gradleProperty("compat.figura.enabled").get()
 val Project.compatFiguraEnabledRuntime: String get() = providers.gradleProperty("compat.figura.enabled.runtime").get()
 val Project.compatJeiEnabled: String get() = providers.gradleProperty("compat.jei.enabled").get()
@@ -42,8 +41,9 @@ val Project.modUrlDiscord: String get() = providers.gradleProperty("mod.url.disc
 val Project.modUrlGithub: String get() = providers.gradleProperty("mod.url.github").get()
 val Project.modUrlModrinth: String get() = providers.gradleProperty("mod.url.modrinth").get()
 val Project.modUrlWiki: String get() = providers.gradleProperty("mod.url.wiki").get()
+val Project.platformCommonUtilitySparkEnabledRuntime: String get() = providers.gradleProperty("platform.common.utility.spark.enabled.runtime").get()
 val Project.platformFabricUtilityModMenuEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.modMenu.enabled.runtime").get()
-val Project.platformFabricUtilityHotwireEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.modMenu.enabled.runtime").get()
+val Project.platformFabricUtilityHotwireEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.hotwire.enabled.runtime").get()
 
 fun Project.apiModuleDependency(handler: DependencyHandler, dependencyProject: Project) {
     val dependencyPath: String = dependencyProject.path

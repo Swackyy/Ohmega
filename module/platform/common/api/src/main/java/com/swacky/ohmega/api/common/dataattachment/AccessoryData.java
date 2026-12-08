@@ -319,7 +319,7 @@ public final class AccessoryData {
         }
 
         if (entity instanceof ServerPlayer player && player.inventoryMenu instanceof IAccessoryMenu accessoryMenu) {
-            List<AccessorySlot> slots = accessoryMenu.getSlots();
+            ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
             int startIndex;
 
             if (slots != null && !slots.isEmpty()) {

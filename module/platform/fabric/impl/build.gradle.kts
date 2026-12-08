@@ -16,10 +16,12 @@ loom {
             generateRunConfig = true
 
             systemProperties.put("mixin.debug.export", "true")
+
         }
 
         named("client") {
             programArguments.addAll("--username", "Dev")
+            systemProperties.put("org.gradle.debug", "true")
         }
 
         register("client2") {

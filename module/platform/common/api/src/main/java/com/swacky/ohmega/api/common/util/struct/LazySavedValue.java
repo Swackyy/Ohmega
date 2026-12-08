@@ -50,6 +50,16 @@ public final class LazySavedValue<T> extends AbstractLazySavedValue<T> {
         return value;
     }
 
+    public @NonNull T getObjectOrThrow() {
+        T candidate = getObject();
+
+        if (candidate != null) {
+            return candidate;
+        }
+
+        throw new NullPointerException("Held object should not be null");
+    }
+
     @Override
     public void setObject(@Nullable T value) {
         initialised = true;

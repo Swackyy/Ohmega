@@ -29,7 +29,7 @@ import java.util.List;
 @Mixin(InventoryScreen.class)
 abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> implements IMixinAccessoryScreen, IMixinEntityRenderingScreen {
     @Unique
-    private @Nullable AccessoryScreenExtension ohmega$extension = null;
+    private @Nullable AccessoryScreenExtension<?> ohmega$extension = null;
 
     private InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
         super(menu, recipeBook, inventory, title);
@@ -37,13 +37,13 @@ abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMe
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable AccessoryScreenExtension getAccessoryExtension() {
+    public @Nullable AccessoryScreenExtension<?> getAccessoryExtension() {
         return ohmega$extension;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void setAccessoryExtension(@NonNull AccessoryScreenExtension extension) {
+    public void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension) {
         ohmega$extension = extension;
     }
 
@@ -81,7 +81,7 @@ abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMe
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    public @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         int x = screen.leftPos;
         int y = screen.topPos;
 

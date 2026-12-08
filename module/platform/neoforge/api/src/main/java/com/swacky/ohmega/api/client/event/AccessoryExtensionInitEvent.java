@@ -10,22 +10,22 @@ import net.neoforged.bus.api.ICancellableEvent;
  * Cancelling only has effect when used in {@link Pre}, stopping the ticking of the item
  */
 public abstract sealed class AccessoryExtensionInitEvent extends Event {
-    public final AccessoryScreenExtension extension;
+    public final AccessoryScreenExtension<?> extension;
     public final AccessoryScreenExtension.WidgetAdder adder;
 
-    public AccessoryExtensionInitEvent(AccessoryScreenExtension extension, AccessoryScreenExtension.WidgetAdder adder) {
+    public AccessoryExtensionInitEvent(AccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
         this.extension = extension;
         this.adder = adder;
     }
 
     public static final class Post extends AccessoryExtensionInitEvent {
-        public Post(AccessoryScreenExtension extension, AccessoryScreenExtension.WidgetAdder adder) {
+        public Post(AccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
             super(extension, adder);
         }
     }
 
     public static final class Pre extends AccessoryExtensionInitEvent implements ICancellableEvent {
-        public Pre(AccessoryScreenExtension extension, AccessoryScreenExtension.WidgetAdder adder) {
+        public Pre(AccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
             super(extension, adder);
         }
     }

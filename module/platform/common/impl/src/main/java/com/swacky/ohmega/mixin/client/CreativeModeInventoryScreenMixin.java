@@ -32,12 +32,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(CreativeModeInventoryScreen.class)
-abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> implements IMixinAccessoryScreen, IMixinEntityRenderingScreen {
+abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> implements
+        IMixinAccessoryScreen, IMixinEntityRenderingScreen {
     @Unique
-    private @Nullable AccessoryScreenExtension ohmega$extension = null;
+    private @Nullable AccessoryScreenExtension<?> ohmega$extension = null;
 
     @Shadow
     public static CreativeModeTab selectedTab;
@@ -51,13 +53,13 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable AccessoryScreenExtension getAccessoryExtension() {
+    public @Nullable AccessoryScreenExtension<?> getAccessoryExtension() {
         return ohmega$extension;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void setAccessoryExtension(@NonNull AccessoryScreenExtension extension) {
+    public void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension) {
         ohmega$extension = extension;
     }
 
@@ -89,7 +91,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
     @Override
     public boolean areAccessoryExtensionWidgetsVisible() {
         // Forge complains with an interface super call
-        AccessoryScreenExtension extension = getAccessoryExtension();
+        AccessoryScreenExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension.areWidgetsVisible() && selectedTab.getType() == CreativeModeTab.Type.INVENTORY;
@@ -108,7 +110,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    public @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         int x = screen.leftPos;
         int y = screen.topPos;
 
@@ -123,7 +125,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             method = "<init>",
             at = @At(
                     value = "RETURN"))
-    private void init(LocalPlayer owner, FeatureFlagSet flags, boolean displayOperatorTab, CallbackInfo ci) {
+    private void init(LocalPlayer player, FeatureFlagSet flags, boolean displayOperatorTab, CallbackInfo ci) {
         AccessoryScreens.onConstruct(this);
     }
 
@@ -131,9 +133,9 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             method = "hasClickedOutside",
             at = @At(
                     value = "RETURN"))
-    private boolean hasClickedOutside(boolean original, @Local(name = "mx") double mx, @Local(name = "my") double my) {
+    private boolean hasClickedOutside(boolean original, @Local(name = "mx", argsOnly = true) double mx, @Local(name = "my", argsOnly = true) double my) {
         if (original) {
-            AccessoryScreenExtension extension = getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = getAccessoryExtension();
 
             if (extension != null) {
                 LazyPosition position = getAccessoryExtensionPosition();
@@ -155,7 +157,7 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
                     target = "(Lnet/minecraft/world/inventory/Slot;III)Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper;"))
     private CreativeModeInventoryScreen.SlotWrapper selectTab(Slot slot, int index, int x, int y, Operation<CreativeModeInventoryScreen.SlotWrapper> handle) {
         if (menu instanceof IAccessoryMenu accessoryMenu && slot instanceof IAccessorySlotProvider) {
-            List<AccessorySlot> slots = accessoryMenu.getSlots();
+            ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
 
             if (slots != null) {
                 AccessorySlot accessorySlot = slots.get(slot.getContainerSlot());

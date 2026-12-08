@@ -14,12 +14,12 @@ import org.jspecify.annotations.Nullable;
 public interface IMixinAccessoryScreen extends IAccessoryScreen {
     @Override
     @Nullable
-    default AccessoryScreenExtension getAccessoryExtension() {
+    default AccessoryScreenExtension<?> getAccessoryExtension() {
         throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
-    default void setAccessoryExtension(@NonNull AccessoryScreenExtension extension) {
+    default void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension) {
         throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 

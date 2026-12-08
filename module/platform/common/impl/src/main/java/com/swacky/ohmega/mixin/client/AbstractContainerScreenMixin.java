@@ -7,9 +7,9 @@ import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.IAccessoryScreen;
 import com.swacky.ohmega.api.client.screen.IEmbeddingScreen;
-import com.swacky.ohmega.api.client.screen.LazyPosition;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.menu.IAccessorySlotProvider;
+import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -55,10 +55,10 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
     private void extractRenderState(GuiGraphicsExtractor gui, int mx, int my, float partialTicks, CallbackInfo ci) {
-        if (this instanceof IAccessoryScreen screen) {
-            AccessoryScreenExtension extension = screen.getAccessoryExtension();
+        if (this instanceof IAccessoryScreen accessoryScreen) {
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
-            if (extension != null && screen.isAccessoryExtensionVisible()) {
+            if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
                 for (AbstractWidget widget : extension.getOverlayWidgets()) {
                     widget.extractRenderState(gui, mx, my, partialTicks);
                 }
@@ -119,16 +119,14 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
             method = "hasClickedOutside",
             at = @At(
                     value = "RETURN"))
-    private boolean hasClickedOutside(boolean original, @Local(name = "mx") double mx, @Local(name = "my") double my) {
+    private boolean hasClickedOutside(boolean original, @Local(name = "mx", argsOnly = true) double mx, @Local(name = "my", argsOnly = true) double my) {
         if (original && this instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
-                LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+                DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
 
-                return extension.hasClickedOutside(
-                        mx - position.x().get() - leftPos,
-                        my - position.y().get() - topPos);
+                return extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
             }
         }
 
@@ -141,10 +139,10 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
             at = @At(
                     value = "INVOKE", target = "Ljava/util/List;clear()V"))
     private void init(CallbackInfo ci) {
-        if (OhmegaClientConfig.getData().compatibilityMode().get() && this instanceof IAccessoryScreen screen) {
-            AccessoryScreenExtension extension = screen.getAccessoryExtension();
+        if (OhmegaClientConfig.getData().compatibilityMode().get() && this instanceof IAccessoryScreen accessoryScreen) {
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
-            if (extension != null && screen.isAccessoryExtensionVisible()) {
+            if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
                 if (!((Object) this instanceof AbstractRecipeBookScreen<?>)) {
                     leftPos += extension.getExtraWidth() / 2;
                 }
@@ -165,10 +163,25 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
         }
     }
 
+    @ModifyReturnValue(
+            method = "mouseScrolled",
+            at = @At(
+                    value = "RETURN"))
+    private boolean mouseScrolled(boolean original, @Local(name = "x", argsOnly = true) double x, @Local(name = "y", argsOnly = true) double y,
+                                  @Local(name = "scrollX", argsOnly = true) double scrollX, @Local(name = "scrollY", argsOnly = true) double scrollY) {
+        if (!original && !OhmegaClientConfig.getData().compatibilityMode().get() && this instanceof IAccessoryScreen accessoryScreen) {
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
+
+            return extension != null && extension.mouseScrolled(x, y, scrollX, scrollY);
+        }
+
+        return false;
+    }
+
     @Unique
     private boolean ohmega$isHoveringOverlayWidget() {
-        if (this instanceof IAccessoryScreen screen) {
-            AccessoryScreenExtension extension = screen.getAccessoryExtension();
+        if (this instanceof IAccessoryScreen accessoryScreen) {
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
                 for (AbstractWidget widget : extension.getOverlayWidgets()) {

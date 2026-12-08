@@ -2,7 +2,6 @@ package com.swacky.ohmega.common.event;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryTypeManager;
-import com.swacky.ohmega.common.command.OhmegaRootCommand;
 import com.swacky.ohmega.api.common.command.ICommonCommandSource;
 import com.swacky.ohmega.api.common.config.KeepAccessoriesBehaviour;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
@@ -18,6 +17,7 @@ import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.menu.IAccessoryMenu;
 import com.swacky.ohmega.api.common.network.OhmegaNetworking;
 import com.swacky.ohmega.api.common.network.packet.s2c.SyncDataPacket;
+import com.swacky.ohmega.common.command.OhmegaRootCommand;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -28,9 +28,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
+import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 
 public final class CommonCallbacks {
     public static double getVisibilityPercentModifier(LivingEntity entity, Entity targetingEntity) {
@@ -105,7 +106,7 @@ public final class CommonCallbacks {
 
     public static void onPlayerChangeDimension(ServerPlayer player) {
         if (player.inventoryMenu instanceof IAccessoryMenu accessoryMenu) {
-            List<AccessorySlot> slots = accessoryMenu.getSlots();
+            ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
             int startIndex;
 
             if (slots != null && !slots.isEmpty()) {

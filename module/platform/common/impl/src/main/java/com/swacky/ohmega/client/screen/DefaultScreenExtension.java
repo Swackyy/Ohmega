@@ -1,90 +1,122 @@
 package com.swacky.ohmega.client.screen;
 
-import com.swacky.ohmega.api.client.config.FillDirection;
+import com.swacky.ohmega.api.client.config.HorizontalSide;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.IEntityRenderingExtension;
+import com.swacky.ohmega.api.client.screen.LazyPosition;
+import com.swacky.ohmega.api.client.screen.widget.ExtensionRelativeScrollArea;
 import com.swacky.ohmega.api.common.Ohmega;
 import com.swacky.ohmega.api.common.config.OhmegaServerConfig;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
-import com.swacky.ohmega.api.common.menu.AccessoryMenuExtension;
+import com.swacky.ohmega.api.common.menu.AccessorySlot;
+import com.swacky.ohmega.client.menu.DefaultMenuExtension;
+import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Ohmega's default accessory screen extension implementation
  */
-// todo: complete scrolling overflow functionality for GUI
-public final class DefaultScreenExtension extends AccessoryScreenExtension implements IEntityRenderingExtension {
+public final class DefaultScreenExtension extends AccessoryScreenExtension<DefaultMenuExtension> implements IEntityRenderingExtension {
     private static final Identifier SLOT_LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/slot.png");
 
-    private int renderColumns = 0;
-    private int slotsAvailable = 0;
-    private int mostSlotsPerColumn = 0;
-    private int lastColumnSlots = 0;
+    private int mostRenderedRows = 0;
+    private int columns = 0;
+    private int lastColumnRenderedSlots = 0;
+    private int columnRenderedSlotsAvailable = 0;
     private boolean flipEntity = false;
-    private List<Rect2i> rects;
+    private List<Rect2i> rects = List.of();
+    private ExtensionRelativeScrollArea scrollArea = null;
 
-    public DefaultScreenExtension(AbstractContainerScreen<?> screen, AccessoryMenuExtension menuExtension) {
+    public DefaultScreenExtension(AbstractContainerScreen<?> screen, DefaultMenuExtension menuExtension) {
         super(screen, menuExtension);
+    }
+
+    private void applySlotActiveAndOffset(int mostColumnSlots, int indexOffset, int maxRenderedRows) {
+        ArrayList<@NonNull AccessorySlot> slots = menuExtension.getAccessoryMenu().getSlots();
+
+        if (slots != null) {
+            for (AccessorySlot slot : slots) {
+                int relativeRow = slot.getContainerSlot() % mostColumnSlots - indexOffset;
+
+                slot.setActive(relativeRow >= 0 && relativeRow < maxRenderedRows);
+                slot.applyOffset(accessoryScreen.getAccessoryExtensionPosition(), 0, -18 * indexOffset);
+            }
+        }
     }
 
     @Override
     public void initExtension(WidgetAdder adder) {
-        Player owner = menuExtension.getOwner();
-        int size = OhmegaDataAttachments.getData(owner).size();
+        Player player = menuExtension.getPlayer();
+        int size = OhmegaDataAttachments.getData(player).size();
         OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
 
         if (size > 0) {
-            int maxRenderSlots = data.maxColumnRenderSlots().get();
-            int maxColumnSlots = data.maxColumnSlots().get();
-            int maxColumns = data.maxColumns().get();
-            int renderSlots = Math.min(maxColumnSlots, maxRenderSlots);
-            renderColumns = (int) Math.min(Math.ceil((double) size / renderSlots), maxColumns);
-            slotsAvailable = Math.min(renderColumns * renderSlots, size);
-            mostSlotsPerColumn = Math.min(renderSlots, size);
-            lastColumnSlots = slotsAvailable % mostSlotsPerColumn == 0 ? mostSlotsPerColumn : slotsAvailable % mostSlotsPerColumn;
+            int maxRows = data.maxRows().get();
+            int mostRows = Math.min(maxRows, size);
+            int maxRenderedRows = data.maxRenderedRows().get();
 
-            if (OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT) {
+            applySlotActiveAndOffset(mostRows, 0, maxRenderedRows);
+
+            mostRenderedRows = Math.min(maxRenderedRows, mostRows);
+            columns = (int) Math.min(Math.ceil((double) size / mostRows), data.maxColumns().get());
+
+            if (mostRows > mostRenderedRows) {
+                lastColumnRenderedSlots = mostRenderedRows;
+            } else {
+                lastColumnRenderedSlots = Math.min(size % mostRows, mostRenderedRows);
+            }
+
+            if (OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT) {
                 rects = List.of(
-                        new Rect2i(22, 0, (renderColumns - 1) * 18 + 4, mostSlotsPerColumn * 18 + 8),
-                        new Rect2i(0, 0, 22, lastColumnSlots * 18 + 8));
+                        new Rect2i(22, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8),
+                        new Rect2i(0, 0, 22, lastColumnRenderedSlots * 18 + 8));
             } else {
                 rects = List.of(
-                        new Rect2i(0, 0, (renderColumns - 1) * 18 + 4, mostSlotsPerColumn * 18 + 8),
-                        new Rect2i((renderColumns - 1) * 18 + 4, 0, 22, lastColumnSlots * 18 + 8));
+                        new Rect2i(0, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8),
+                        new Rect2i((columns - 1) * 18 + 4, 0, 22, lastColumnRenderedSlots * 18 + 8));
             }
-        } else {
-            renderColumns = 0;
-            slotsAvailable = 0;
-            mostSlotsPerColumn = 0;
-            lastColumnSlots = 0;
-            rects = List.of();
-        }
 
-        if (OhmegaServerConfig.getData().allowHideAccessories().get()) {
-            int index = 0;
+            if (OhmegaServerConfig.getData().allowHideAccessories().get()) {
+                int index = 0;
 
-            for (int i = 1; i <= renderColumns; i++) {
-                int x;
+                for (int i = 1; i <= columns; i++) {
+                    int x;
 
-                if (data.fillDirection().getObject() == FillDirection.LEFT) {
-                    x = 1 + 18 * (renderColumns - i + 1);
-                } else {
-                    x = 1 + 18 * i;
-                }
+                    if (data.fillDirection().getObject() == HorizontalSide.LEFT) {
+                        x = 1 + 18 * (columns - i + 1);
+                    } else {
+                        x = 1 + 18 * i;
+                    }
 
-                for (int j = 0; j < mostSlotsPerColumn && index < slotsAvailable; j++) {
-                    adder.addToggleVisibilityButton(index++, x, 2 + j * 18);
+                    for (int j = 0; j < mostRows && index < size; j++) {
+                        adder.addToggleVisibilityButton(index++, x, 2 + j * 18);
+                    }
                 }
             }
+
+            columnRenderedSlotsAvailable = Math.min(columns * maxRenderedRows, size);
+            scrollArea = new ExtensionRelativeScrollArea(
+                    screen,
+                    new LazyPosition(100, 4),
+                    6,
+                    CommonComponents.EMPTY,
+                    18,
+                    mostRenderedRows,
+                    mostRows,
+                    indexOffset -> applySlotActiveAndOffset(mostRows, indexOffset, maxRenderedRows));
+
+            adder.addOverlay(scrollArea);
         }
     }
 
@@ -95,8 +127,8 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public int getWidth() {
-        if (slotsAvailable > 0) {
-            return 8 + renderColumns * 18;
+        if (columnRenderedSlotsAvailable > 0) {
+            return 8 + columns * 18;
         }
 
         return 0;
@@ -104,8 +136,8 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public int getHeight() {
-        if (slotsAvailable > 0) {
-            return 8 + mostSlotsPerColumn * 18;
+        if (columnRenderedSlotsAvailable > 0) {
+            return 8 + mostRenderedRows * 18;
         }
 
         return 0;
@@ -117,21 +149,20 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
 
     @Override
     public void extractExtension(GuiGraphicsExtractor gui) {
-        if (slotsAvailable > 0) {
-            boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT;
-            int index = 0;
+        if (columnRenderedSlotsAvailable > 0) {
+            boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT;
 
-            for (int i = 0; i < renderColumns; i++) {
-                // Slots
+            for (int i = 0; i < columns; i++) {
                 int x;
 
                 if (fillLeft) {
-                    x = 4 + 18 * (renderColumns - i - 1);
+                    x = 4 + 18 * (columns - i - 1);
                 } else {
                     x = 4 + 18 * i;
                 }
 
-                for (int j = 0; j < mostSlotsPerColumn && index < slotsAvailable; j++, index++) {
+                // Slots
+                for (int j = 0; j < mostRenderedRows && j < columnRenderedSlotsAvailable; j++) {
                     blit(gui, x, 4 + j * 18, 4, 4, 18, 18);
                 }
 
@@ -139,10 +170,10 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
                 blit(gui, 4 + 18 * i, 0, 4, 0, 18, 4);
 
                 // Bottom border
-                if (i >= renderColumns - 1 && lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, x, 4 + 18 * lastColumnSlots, 4, 22, 18, 4);
+                if (i >= columns - 1 && lastColumnRenderedSlots != mostRenderedRows) {
+                    blit(gui, x, 4 + 18 * lastColumnRenderedSlots, 4, 22, 18, 4);
                 } else {
-                    blit(gui, x, 4 + 18 * mostSlotsPerColumn, 4, 22, 18, 4);
+                    blit(gui, x, 4 + 18 * mostRenderedRows, 4, 22, 18, 4);
                 }
             }
 
@@ -150,66 +181,66 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
             blit(gui, 0, 0, 0, 0, 4, 4);
 
             // Top right corner
-            blit(gui, 4 + 18 * renderColumns, 0, 22, 0, 4, 4);
+            blit(gui, 4 + 18 * columns, 0, 22, 0, 4, 4);
 
             if (fillLeft) {
                 // Side borders
-                for (int i = 0; i < mostSlotsPerColumn; i++) {
+                for (int i = 0; i < mostRenderedRows; i++) {
                     // Left
-                    if (i < lastColumnSlots) {
+                    if (i < lastColumnRenderedSlots) {
                         blit(gui, 0, 4 + 18 * i, 0, 4, 4, 18);
                     } else {
                         blit(gui, 18, 4 + 18 * i, 0, 4, 4, 18);
                     }
 
                     // Right
-                    blit(gui, 4 + 18 * renderColumns, 4 + 18 * i, 22, 4, 4, 18);
+                    blit(gui, 4 + 18 * columns, 4 + 18 * i, 22, 4, 4, 18);
                 }
 
                 // Bottom left corner (second to last column)
-                if (lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, 18, 4 + 18 * mostSlotsPerColumn, 0, 22, 4, 4);
+                if (lastColumnRenderedSlots != mostRenderedRows) {
+                    blit(gui, 18, 4 + 18 * mostRenderedRows, 0, 22, 4, 4);
                 }
 
                 // Bottom left corner (last column)
-                blit(gui, 0, 4 + 18 * lastColumnSlots, 0, 22, 4, 4);
+                blit(gui, 0, 4 + 18 * lastColumnRenderedSlots, 0, 22, 4, 4);
 
                 // Bottom right corner
-                blit(gui, 4 + 18 * renderColumns, 4 + 18 * mostSlotsPerColumn, 22, 22, 4, 4);
+                blit(gui, 4 + 18 * columns, 4 + 18 * mostRenderedRows, 22, 22, 4, 4);
 
                 // Intersecting corner
-                if (lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, 18, 4 + 18 * lastColumnSlots, 20, 22, 1, 3);
+                if (lastColumnRenderedSlots != mostRenderedRows) {
+                    blit(gui, 18, 4 + 18 * lastColumnRenderedSlots, 20, 22, 1, 3);
                 }
             } else {
                 // Side borders
-                for (int i = 0; i < mostSlotsPerColumn; i++) {
+                for (int i = 0; i < mostRenderedRows; i++) {
                     // Left
                     blit(gui, 0, 4 + 18 * i, 0, 4, 4, 18);
 
                     // Right
-                    if (i < lastColumnSlots) {
-                        blit(gui, 4 + 18 * renderColumns, 4 + 18 * i, 22, 4, 4, 18);
+                    if (i < lastColumnRenderedSlots) {
+                        blit(gui, 4 + 18 * columns, 4 + 18 * i, 22, 4, 4, 18);
                     } else {
-                        blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * i, 22, 4, 4, 18);
+                        blit(gui, 4 + 18 * (columns - 1), 4 + 18 * i, 22, 4, 4, 18);
                     }
                 }
 
                 // Bottom left corner
-                blit(gui, 0, 4 + 18 * mostSlotsPerColumn, 0, 22, 4, 4);
+                blit(gui, 0, 4 + 18 * mostRenderedRows, 0, 22, 4, 4);
 
                 // Bottom right corner (second to last column)
-                if (lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, 4 + 18 * (renderColumns - 1), 4 + 18 * mostSlotsPerColumn, 22, 22, 4, 4);
+                if (lastColumnRenderedSlots != mostRenderedRows) {
+                    blit(gui, 4 + 18 * (columns - 1), 4 + 18 * mostRenderedRows, 22, 22, 4, 4);
                 }
 
                 // Bottom right corner (last column)
-                blit(gui, 4 + 18 * renderColumns, 4 + 18 * lastColumnSlots, 22, 22, 4, 4);
+                blit(gui, 4 + 18 * columns, 4 + 18 * lastColumnRenderedSlots, 22, 22, 4, 4);
 
                 // Intersecting corner
-                if (lastColumnSlots != mostSlotsPerColumn) {
-                    blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots, 19, 22, 3, 3);
-                    blit(gui, 5 + 18 * (renderColumns - 1), 4 + 18 * lastColumnSlots + 1, 21, 22, 1, 1);
+                if (lastColumnRenderedSlots != mostRenderedRows) {
+                    blit(gui, 5 + 18 * (columns - 1), 4 + 18 * lastColumnRenderedSlots, 19, 22, 3, 3);
+                    blit(gui, 5 + 18 * (columns - 1), 4 + 18 * lastColumnRenderedSlots + 1, 21, 22, 1, 1);
                 }
             }
         }
@@ -226,36 +257,47 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension imple
     }
 
     @Override
-    public boolean hasClickedOutside(double mx, double my) {
+    public boolean isMouseOver(double mx, double my) {
         // Left border
         if (mx < 0) {
-            return true;
+            return false;
         }
 
         // Right border
-        if (mx > 8 + renderColumns * 18) {
-            return true;
+        if (mx > 8 + columns * 18) {
+            return false;
         }
 
         // Top border
         if (my < 0) {
-            return true;
+            return false;
         }
 
         // Bottom border
-        if (my > 8 + mostSlotsPerColumn * 18) {
-            return true;
+        if (my > 8 + mostRenderedRows * 18) {
+            return false;
         }
 
         // Bottom border for an incomplete last column
-        if (lastColumnSlots != mostSlotsPerColumn) {
-            if (OhmegaClientConfig.getData().fillDirection().getObject() == FillDirection.LEFT) {
-                return mx < 18 && my > 8 + lastColumnSlots * 18;
+        if (lastColumnRenderedSlots != mostRenderedRows) {
+            if (OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT) {
+                return mx >= 18 || my <= 8 + lastColumnRenderedSlots * 18;
             } else {
-                return mx > 4 + 18 * (renderColumns - 1) && my > 8 + lastColumnSlots * 18;
+                return mx <= 4 + 18 * (columns - 1) || my <= 8 + lastColumnRenderedSlots * 18;
             }
         }
 
-        return false;
+        return true;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        DoubleDoublePair localPosition = convertToLocalCoordinates(mx, my);
+
+        if (isMouseOver(localPosition.firstDouble(), localPosition.secondDouble()) && scrollArea != null) {
+            return scrollArea.mouseScrolled(mx, my, scrollX, scrollY);
+        }
+
+        return super.mouseScrolled(mx, my, scrollX, scrollY);
     }
 }

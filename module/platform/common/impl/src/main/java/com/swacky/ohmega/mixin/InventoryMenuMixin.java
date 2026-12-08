@@ -45,8 +45,8 @@ abstract class InventoryMenuMixin extends AbstractCraftingMenu implements IMixin
             at = @At(
                     value = "RETURN"),
             order = 7777)
-    private void init(Inventory inventory, boolean active, Player owner, CallbackInfo ci) {
-        AccessoryMenus.attachExtension(this, owner, this);
+    private void init(Inventory inventory, boolean active, Player player, CallbackInfo ci) {
+        AccessoryMenus.attachExtension(this, player, this);
     }
 
     // todo: this bad

@@ -1,7 +1,7 @@
 package com.swacky.ohmega.client.config;
 
 import com.swacky.ohmega.api.client.config.ButtonStyle;
-import com.swacky.ohmega.api.client.config.FillDirection;
+import com.swacky.ohmega.api.client.config.HorizontalSide;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.common.util.struct.BooleanLazySavedValue;
 import com.swacky.ohmega.api.common.util.struct.IntLazySavedValue;
@@ -28,18 +28,18 @@ public final class OhmegaClientConfigImpl extends OhmegaConfigImpl implements Oh
         LazySavedValue<String> accessoryExtensionId = wrap(builder
                 .comment(ACCESSORY_EXTENSION_ID_DESCRIPTION)
                 .define(ACCESSORY_EXTENSION_ID_KEY, ACCESSORY_EXTENSION_ID_DEFAULT, ACCESSORY_EXTENSION_ID_VALIDATOR));
-        LazySavedValue<FillDirection> fillDirection = wrap(builder
+        LazySavedValue<HorizontalSide> fillDirection = wrap(builder
                 .comment(FILL_DIRECTION_DESCRIPTION)
                 .defineEnum(FILL_DIRECTION_KEY, FILL_DIRECTION_DEFAULT));
         IntLazySavedValue maxColumns = wrap(builder
                 .comment(MAX_COLUMNS_DESCRIPTION)
                 .defineInRange(MAX_COLUMNS_KEY, MAX_COLUMNS_DEFAULT, MAX_COLUMNS_MIN, MAX_COLUMNS_MAX));
-        IntLazySavedValue maxColumnSlots = wrap(builder
-                .comment(MAX_COLUMN_SLOTS_DESCRIPTION)
-                .defineInRange(MAX_COLUMN_SLOTS_KEY, MAX_COLUMN_SLOTS_DEFAULT, MAX_COLUMN_SLOTS_MIN, MAX_COLUMN_SLOTS_MAX));
-        IntLazySavedValue maxColumnRenderSlots = wrap(builder
-                .comment(MAX_COLUMN_RENDER_SLOTS_DESCRIPTION)
-                .defineInRange(MAX_COLUMN_RENDER_SLOTS_KEY, MAX_COLUMN_RENDER_SLOTS_DEFAULT, MAX_COLUMN_RENDER_SLOTS_MIN, MAX_COLUMN_RENDER_SLOTS_MAX));
+        IntLazySavedValue maxRows = wrap(builder
+                .comment(MAX_ROWS_DESCRIPTION)
+                .defineInRange(MAX_ROWS, MAX_ROWS_DEFAULT, MAX_ROWS_MIN, MAX_ROWS_MAX));
+        IntLazySavedValue maxRenderedRows = wrap(builder
+                .comment(MAX_RENDERED_ROWS_DESCRIPTION)
+                .defineInRange(MAX_RENDERED_ROWS, MAX_RENDERED_ROWS_DEFAULT, MAX_RENDERED_ROWS_MIN, MAX_RENDERED_ROWS_MAX));
         BooleanLazySavedValue showHoverTooltip = wrap(builder
                 .comment(SHOW_HOVER_TOOLTIP_DESCRIPTION)
                 .define(SHOW_HOVER_TOOLTIP_KEY, SHOW_HOVER_TOOLTIP_DEFAULT));
@@ -155,8 +155,8 @@ public final class OhmegaClientConfigImpl extends OhmegaConfigImpl implements Oh
                 accessoryExtensionId,
                 fillDirection,
                 maxColumns,
-                maxColumnSlots,
-                maxColumnRenderSlots,
+                maxRows,
+                maxRenderedRows,
                 showHoverTooltip,
                 renderAccessories,
                 backgroundAlpha,

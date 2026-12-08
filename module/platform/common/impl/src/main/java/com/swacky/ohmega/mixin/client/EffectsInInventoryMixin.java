@@ -28,7 +28,7 @@ abstract class EffectsInInventoryMixin {
                     value = "MIXINEXTRAS:EXPRESSION"))
     public int extractRenderState(int original) {
         if (screen instanceof IAccessoryScreen accessoryScreen && accessoryScreen.isAccessoryExtensionVisible()) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
                 return original + extension.getExtraWidthRight() + 2;

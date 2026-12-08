@@ -78,13 +78,13 @@ public final class OhmegaRuRuProvider extends OhmegaLangProvider {
                 "Максимум Столбцов",
                 "Максимальное количество отображаемых столбцов");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_ROWS,
                 "Максимум Ячеек в Столбце",
                 """
                         Максимальное количество ячеек в одном столбце
                         Если превышено, будет создана новая колонка, если не превышено максимальное количество столбцов""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
                 "Максимум Видимых Ячеек в Столбце",
                 "Максимальное количество отображаемых ячеек в одном столбце");
 

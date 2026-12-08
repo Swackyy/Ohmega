@@ -181,16 +181,24 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
                 """
                         Максимальна кількість стовпців для промальовування""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_ROWS,
                 "Макс. слотів для стовпців",
                 """
                         Максимальна кількість слотів на стовпець.
                         Якщо перевищено, буде створено новий стовпець, якщо він не перевищує «maxColumns»""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
                 "Макс. слотів для промальовування стовпців",
                 """
                         Максимальна кількість слотів для промальовування в стовпцю""");
+        /*internalHelper.addConfigOption(OhmegaClientConfig.Service.SCROLLBAR_SIDE,
+                "...",
+                """
+                        ...""");*/
+        /*internalHelper.addConfigOption(OhmegaClientConfig.Service.ALWAYS_RENDER_SCROLLBAR,
+                "..",
+                """
+                        ...""");*/
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SHOW_HOVER_TOOLTIP_KEY,
                 "Показати спливну підказку наведення",

@@ -1,12 +1,14 @@
 package com.swacky.ohmega.api.common.menu;
 
 import com.swacky.ohmega.api.client.screen.AccessoryScreens;
+import com.swacky.ohmega.api.client.screen.LazyPosition;
 import com.swacky.ohmega.api.common.accessorytype.AccessoryType;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
 import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.item.Accessories;
 import com.swacky.ohmega.api.common.item.Accessory;
 import com.swacky.ohmega.api.common.item.AccessoryContext;
+import it.unimi.dsi.fastutil.ints.IntIntBiConsumer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -21,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -40,6 +43,9 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
     private final int originalX;
     private final int originalY;
     private @Nullable WeakReference<@NonNull Slot> slotWrapperReference = null;
+    private final @NonNull ArrayList<@NonNull IntIntBiConsumer> offsetListeners = new ArrayList<>();
+
+    private boolean active = true;
 
     @ApiStatus.Internal
     public AccessorySlot(@NonNull Player player, int index, int x, int y) {
@@ -53,17 +59,21 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
 
     @Override
     public boolean isActive() {
-        if (player.containerMenu instanceof IAccessoryMenu menu) {
-            if (!menu.isAccessoryExtensionVisible()) {
-                return false;
+        if (active) {
+            if (player.containerMenu instanceof IAccessoryMenu accessoryMenu) {
+                if (!accessoryMenu.isAccessoryExtensionVisible()) {
+                    return false;
+                }
             }
+
+            if (player.level().isClientSide()) {
+                return AccessoryScreens.areExtensionWidgetsVisible();
+            }
+
+            return super.isActive();
         }
 
-        if (player.level().isClientSide()) {
-            return AccessoryScreens.areExtensionWidgetsVisible();
-        }
-
-        return true;
+        return false;
     }
 
     @Override
@@ -227,19 +237,49 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
         return handler.getEntry(getContainerSlot()).getType();
     }
 
+    /**
+     * Adds a listener to invoking {@link #applyOffset(LazyPosition, int, int)}.
+     * This is mostly useful for keeping widgets in line with an accessory slot
+     * @param listener callback to add
+     * @apiNote The x and y offsets are raw values, and are not relative to anything
+     */
+    public void addOffsetListener(IntIntBiConsumer listener) {
+        offsetListeners.add(listener);
+    }
+
+    /**
+     * Removes a listener to invoking {@link #applyOffset(LazyPosition, int, int)}
+     * @param listener callback to remove
+     * @return {@code true} if the specified listener was found
+     */
+    public boolean removeOffsetListener(IntIntBiConsumer listener) {
+        return offsetListeners.remove(listener);
+    }
+
+    public void setActive(boolean value) {
+        active = value;
+    }
+
     @ApiStatus.Internal
-    public final void applyOffset(int xo, int yo) {
+    public final void applyOffset(LazyPosition extensionPosition, int xo, int yo) {
+        int translatedXo = extensionPosition.x().get() + xo;
+        int translatedYo = extensionPosition.y().get() + yo;
+
         if (slotWrapperReference != null) {
             Slot wrapperReference = slotWrapperReference.get();
 
             if (wrapperReference != null) {
-                wrapperReference.x = originalX + xo;
-                wrapperReference.y = originalY + yo;
+                wrapperReference.x = originalX + translatedXo;
+                wrapperReference.y = originalY + translatedYo;
             }
         }
 
-        x = originalX + xo;
-        y = originalY + yo;
+        x = originalX + translatedXo;
+        y = originalY + translatedYo;
+
+        for (IntIntBiConsumer listener : offsetListeners) {
+            listener.accept(xo, yo);
+        }
     }
 
     @ApiStatus.Internal

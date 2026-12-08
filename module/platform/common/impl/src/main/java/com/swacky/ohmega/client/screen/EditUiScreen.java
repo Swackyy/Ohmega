@@ -49,7 +49,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
 
     private final Screen parentScreen;
     private final AbstractContainerScreen<?> embeddedScreen;
-    private final AccessoryScreenExtension screenExtension;
+    private final AccessoryScreenExtension<?> screenExtension;
     private final AccessoryMenuExtension menuExtension;
     private final boolean originalVisibility;
     private final long startMillis;
@@ -74,7 +74,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
     private double cumulativeYo = 0;
 
     @SuppressWarnings("DataFlowIssue")
-    public EditUiScreen(Screen parentScreen, LocalPlayer owner) {
+    public EditUiScreen(Screen parentScreen, LocalPlayer player) {
         super(Component.translatable(Ohmega.MODID + ".configuration.edit_ui.title"));
 
         this.parentScreen = parentScreen;
@@ -82,10 +82,10 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
         if (parentScreen instanceof IAccessoryScreen && parentScreen instanceof AbstractContainerScreen<?> containerScreen) {
             this.embeddedScreen = containerScreen;
         } else {
-            if (owner.hasInfiniteMaterials()) {
-                this.embeddedScreen = new CreativeModeInventoryScreen(owner, owner.connection.enabledFeatures(), minecraft.options.operatorItemsTab().get());
+            if (player.hasInfiniteMaterials()) {
+                this.embeddedScreen = new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), minecraft.options.operatorItemsTab().get());
             } else {
-                this.embeddedScreen = new InventoryScreen(owner);
+                this.embeddedScreen = new InventoryScreen(player);
             }
         }
 

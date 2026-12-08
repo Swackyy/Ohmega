@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
+import java.util.ArrayList;
 
 @Mixin(CreativeModeInventoryScreen.ItemPickerMenu.class)
 abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractContainerMenu implements IMixinAccessoryMenu {
@@ -48,8 +48,12 @@ abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractC
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable List<AccessorySlot> getSlots() {
-        return ((IAccessoryMenu) inventoryMenu).getSlots();
+    public @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
+        if (inventoryMenu instanceof IAccessoryMenu accessoryMenu) {
+            return accessoryMenu.getSlots();
+        }
+
+        return null;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
@@ -70,7 +74,7 @@ abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractC
             at = @At(
                     value = "RETURN"),
             order = -7777)
-    private void init(Player owner, CallbackInfo ci) {
-        AccessoryMenus.attachExtension(this, owner, this);
+    private void init(Player player, CallbackInfo ci) {
+        AccessoryMenus.attachExtension(this, player, this);
     }
 }

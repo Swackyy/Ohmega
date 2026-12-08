@@ -19,7 +19,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 /**
@@ -36,17 +35,27 @@ public final class AccessoryScreens {
      * Applies the offset to the {@link AccessorySlot}s so they appear in the correct place in the inventory
      * @param accessoryMenu parent menu as an {@link IAccessoryMenu}
      * @param accessoryScreen parent screen as an {@link IAccessoryScreen}
+     * @param xo additional slot x-coordinate offset to apply
+     * @param yo additional slot y-coordinate offset to apply
      */
-    public static void applySlotOffsets(@NonNull IAccessoryMenu accessoryMenu, @NonNull IAccessoryScreen accessoryScreen) {
-        List<AccessorySlot> slots = accessoryMenu.getSlots();
+    public static void applySlotOffsets(@NonNull IAccessoryMenu accessoryMenu, @NonNull IAccessoryScreen accessoryScreen, int xo, int yo) {
+        ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
 
         if (slots != null) {
-            LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
-
             for (AccessorySlot slot : slots) {
-                slot.applyOffset(position.x().get(), position.y().get());
+                slot.applyOffset(accessoryScreen.getAccessoryExtensionPosition(), xo, yo);
             }
         }
+    }
+
+    /**
+     * Applies the offset to the {@link AccessorySlot}s so they appear in the correct place in the inventory.
+     * This is a shortcut method to {@link #applySlotOffsets(IAccessoryMenu, IAccessoryScreen, int, int)}, passing {@code 0} for the additional offsets
+     * @param accessoryMenu parent menu as an {@link IAccessoryMenu}
+     * @param accessoryScreen parent screen as an {@link IAccessoryScreen}
+     */
+    public static void applySlotOffsets(@NonNull IAccessoryMenu accessoryMenu, @NonNull IAccessoryScreen accessoryScreen) {
+        applySlotOffsets(accessoryMenu, accessoryScreen, 0, 0);
     }
 
     /**
@@ -84,9 +93,9 @@ public final class AccessoryScreens {
      * @param accessoryScreen cast version of the {@code screen} to {@link IAccessoryScreen}
      * @return the screen extension that has been attached to the given {@link IAccessoryScreen}
      */
-    public static AccessoryScreenExtension attachExtension(
+    public static AccessoryScreenExtension<?> attachExtension(
             @NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryMenuExtension menuExtension, @NonNull IAccessoryScreen accessoryScreen) {
-        AccessoryScreenExtension extension = AccessoryExtensions.getActiveScreenFactory().construct(screen, menuExtension);
+        AccessoryScreenExtension<?> extension = AccessoryExtensions.constructActiveScreenExtension(screen, menuExtension);
 
         accessoryScreen.setAccessoryExtension(extension);
         return extension;
@@ -99,7 +108,7 @@ public final class AccessoryScreens {
      * @param consumer a callback used to add widgets to the parent screen
      */
     public static void doExtensionInit(
-            @NonNull Screen screen, @NonNull AccessoryScreenExtension extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
+            @NonNull Screen screen, @NonNull AccessoryScreenExtension<?> extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
         ArrayList<AbstractWidget> overlayWidgets = extension.getOverlayWidgets();
 
         overlayWidgets.clear();
@@ -110,8 +119,7 @@ public final class AccessoryScreens {
             extension.initExtension(adder);
 
             for (AbstractWidget widget : overlayWidgets) {
-                screen.children.add(widget);
-                screen.narratables.add(widget);
+                screen.addWidget(widget);
             }
 
             OhmegaClientHooks.extensionInitPost(extension, adder);
@@ -181,7 +189,7 @@ public final class AccessoryScreens {
         if (menuExtension != null) {
             applySlotOffsets(accessoryMenu, accessoryScreen);
 
-            AccessoryScreenExtension extension = attachExtension(screen, menuExtension, accessoryScreen);
+            AccessoryScreenExtension<?> extension = attachExtension(screen, menuExtension, accessoryScreen);
 
             if (OhmegaClientConfig.getData().compatibilityMode().get() && accessoryScreen.isAccessoryExtensionVisible()) {
                 screen.imageWidth += extension.getExtraWidth();
@@ -200,7 +208,7 @@ public final class AccessoryScreens {
 
             AccessoryScreens.applySlotOffsets(accessoryMenu, accessoryScreen);
 
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
                 doExtensionInit(screen, extension, screen::addRenderableWidget);

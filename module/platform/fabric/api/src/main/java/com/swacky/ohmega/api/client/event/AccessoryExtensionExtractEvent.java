@@ -16,7 +16,7 @@ public final class AccessoryExtensionExtractEvent {
                 }
         );
 
-        void process(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension);
+        void process(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension);
     }
 
     public interface Pre {
@@ -32,6 +32,6 @@ public final class AccessoryExtensionExtractEvent {
             }
         );
 
-        boolean process(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension);
+        boolean process(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension);
     }
 }

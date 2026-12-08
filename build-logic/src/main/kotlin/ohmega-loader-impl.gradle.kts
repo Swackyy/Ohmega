@@ -28,8 +28,8 @@ repositories {
 dependencies {
     moduleDependency(this, commonImplProject())
 
-    if (commonUtilitySparkEnabledRuntime.toBoolean()) {
-        runtimeOnly("maven.modrinth:spark:${libs.versions.common.utility.spark.get()}-${project.parent?.name}")
+    if (platformCommonUtilitySparkEnabledRuntime.toBoolean()) {
+        runtimeOnly("maven.modrinth:spark:${libs.versions.platform.common.utility.spark.get()}-${project.parent?.name}")
     }
 }
 

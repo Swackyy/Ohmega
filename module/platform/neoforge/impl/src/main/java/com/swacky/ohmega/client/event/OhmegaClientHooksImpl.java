@@ -16,22 +16,22 @@ import org.jspecify.annotations.NonNull;
 @SuppressWarnings("unused")
 public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
-    public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         NeoForge.EVENT_BUS.post(new AccessoryExtensionExtractEvent.Post(gui, extension));
     }
 
     @Override
-    public boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         return NeoForge.EVENT_BUS.post(new AccessoryExtensionExtractEvent.Pre(gui, extension)).isCanceled();
     }
 
     @Override
-    public void extensionInitPost(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+    public void extensionInitPost(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
         NeoForge.EVENT_BUS.post(new AccessoryExtensionInitEvent.Post(extension, adder));
     }
 
     @Override
-    public boolean extensionInitPre(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+    public boolean extensionInitPre(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
         return NeoForge.EVENT_BUS.post(new AccessoryExtensionInitEvent.Pre(extension, adder)).isCanceled();
     }
 

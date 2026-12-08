@@ -151,7 +151,7 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
                 OhmegaClientConfig.Service.COMPATIBILITY_MODE_KEY,
                 "Compatibility Mode",
                 """
-                        Disables or reworks some useful yet mostly infrequent occur'nces that might improve yer magic jar compatibility in rare cases""");
+                        Disables or reworks some useful yet mostly infrequent occur'nces thar might improve yer magic jar compatibility in rare cases""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SHOW_TRANSLATION_TOAST_KEY,
                 "Fly Translation Flag",
@@ -164,7 +164,7 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
                 """
                         Style o' th' doubloon chest press'r
                         DEFAULT: Th' typical Ohmega press'r style
-                        LEGACY: A Curios/Baubles inspired press'r that draws next t' th' player model in th' loot bag
+                        LEGACY: A Curios/Baubles inspired press'r thar draws next t' th' player model in th' loot bag
                         TAG_LEFT: A small tag-like press'r appearing just off th' top left corner o' th' loot bag
                         TAG_RIGHT: A small tag-like press'r appearing just off th' top right corner o' th' loot bag
                         HIDDEN: Will not draw, use th' dedicated keybind t' open th' doubloon chest instead""");
@@ -175,25 +175,35 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
                         Th' doubloon chest type t' use, other magic jars can register custom doubloon chests, which can be put here""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.FILL_DIRECTION_KEY,
-                "Fill bearin'",
+                "Fill Bearin'",
                 """
-                        Th' bearin' that doubloon slots will fill up in""");
+                        Th' bearin' thar doubloon slots will fill up in""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.MAX_COLUMNS_KEY,
                 "Most Masts",
                 """
                         Th' most masts t' render""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
-                "Most Mast Slots",
+                OhmegaClientConfig.Service.MAX_ROWS,
+                "Most Rows",
                 """
                         Th' most number o' slots per mast
                         If buckled, a new mast will be made if it does not be more than 'maxColumns'""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
-                "Most Mast Draw Slots",
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
+                "Most Draw Rows",
                 """
                         Th' maximum number o' slots t' draw per mast""");
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.SCROLLBAR_SIDE,
+                "Scroll-bar Bearin'",
+                """
+                        Th' bearin' thar a scroll-bar will be placed (when profitabl')""");
+        internalHelper.addConfigOption(
+                OhmegaClientConfig.Service.ALWAYS_RENDER_SCROLLBAR,
+                "Most Draw Rows",
+                """
+                        Wheth'r we should always render th' scroll-bar""");
         internalHelper.addConfigOption(
                 OhmegaClientConfig.Service.SHOW_HOVER_TOOLTIP_KEY,
                 "Show Look Scribble",
@@ -358,12 +368,12 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
                 "Shrink Typical Slot Types",
                 """
                         If aye, will automatically shrink th' default slot types thinkin' on known treasures' types.
-                        Thar means that if a doubloon type exists but no treasures be tagged with it, all things o' th' type will be removed from th' default slot list""");
+                        Thar means thar if a doubloon type exists but no treasures be tagged with it, all things o' th' type will be removed from th' default slot list""");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.KEYBOUND_SLOT_TYPES_KEY,
                 "Key-bound Slot Types",
                 """
-                        Defines th' types o' doubloons that can be key-bound""");
+                        Defines th' types o' doubloons thar can be key-bound""");
         internalHelper.addConfigButton(OhmegaServerConfig.Service.KEYBOUND_SLOT_TYPES_KEY, "Steer");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.KEEP_ACCESSORIES_BEHAVIOUR_KEY,
@@ -377,12 +387,12 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
                 OhmegaServerConfig.Service.DISABLE_ACCESSORY_TYPES_KEY,
                 "Disable Doubloon Types",
                 """
-                        If aye, there be no doubloon types that will be used, and they will all be overridden by cap'n's orders, changing them all t' 'ohmega:generic'""");
+                        If aye, there be no doubloon types thar will be used, and they will all be overridden by cap'n's orders, changing them all t' 'ohmega:generic'""");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.ALLOW_HIDE_ACCESSORIES_KEY,
                 "Allow Hide Doubloons",
                 """
-                        Will prevent ye crew from hidin' doubloons if nay, so that they always be out""");
+                        Will prevent ye crew from hidin' doubloons if nay, so thar they always be out""");
         internalHelper.addConfigOption(
                 OhmegaServerConfig.Service.INJECT_VANILLA_CLEAR_KEY,
                 "Inject Vanilla Clear",

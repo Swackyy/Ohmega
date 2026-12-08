@@ -51,28 +51,22 @@ public final class OhmegaServerConfig {
     @ApiStatus.Internal
     public static void revalidateCached() {
         Data data = getData();
-        List<? extends String> slotTypes = data.defaultSlotTypes().getObject();
-        List<AccessoryType> list;
+        List<? extends String> slotTypes = data.defaultSlotTypes().getObjectOrThrow();
+        int size = slotTypes.size();
+        List<AccessoryType> list = new ArrayList<>(size);
 
-        if (slotTypes != null) {
-            int size = slotTypes.size();
-            list = new ArrayList<>(size);
-
-            if (data.disableAccessoryTypes().get()) {
-                for (int i = 0; i < size; i++) {
-                    list.add(AccessoryType.GENERIC.get());
-                }
-            } else {
-                for (String id : slotTypes) {
-                    AccessoryType type = AccessoryTypeManager.get(Identifier.parse(id));
-
-                    if (type != AccessoryType.NONE && (!data.shrinkDefaultSlotTypes().get() || Accessories.isTypeUsed(type))) {
-                        list.add(type);
-                    }
-                }
+        if (data.disableAccessoryTypes().get()) {
+            for (int i = 0; i < size; i++) {
+                list.add(AccessoryType.GENERIC.get());
             }
         } else {
-            list = List.of();
+            for (String id : slotTypes) {
+                AccessoryType type = AccessoryTypeManager.get(Identifier.parse(id));
+
+                if (type != AccessoryType.NONE && (!data.shrinkDefaultSlotTypes().get() || Accessories.isTypeUsed(type))) {
+                    list.add(type);
+                }
+            }
         }
 
         if (!list.equals(defaultSlotTypes)) {
@@ -83,19 +77,13 @@ public final class OhmegaServerConfig {
             }
         }
 
-        List<? extends String> types = data.keyboundSlotTypes().getObject();
+        ImmutableSet.Builder<AccessoryType> builder = new ImmutableSet.Builder<>();
 
-        if (types != null) {
-            ImmutableSet.Builder<AccessoryType> builder = new ImmutableSet.Builder<>();
-
-            for (String id : types) {
-                builder.add(AccessoryTypeManager.get(Identifier.parse(id)));
-            }
-
-            keyboundSlotTypes = builder.build();
-        } else {
-            keyboundSlotTypes = ImmutableSet.of();
+        for (String id : data.keyboundSlotTypes().getObjectOrThrow()) {
+            builder.add(AccessoryTypeManager.get(Identifier.parse(id)));
         }
+
+        keyboundSlotTypes = builder.build();
     }
 
     /**

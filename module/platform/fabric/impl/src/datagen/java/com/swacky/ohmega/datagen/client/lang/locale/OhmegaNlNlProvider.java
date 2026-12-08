@@ -79,13 +79,13 @@ public final class OhmegaNlNlProvider extends OhmegaLangProvider {
                 "Maximaal Aantal Kolommen",
                 "Het maximaal aantal kolommen om te renderen");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_ROWS,
                 "Maximaal Kolom Vakken",
                 """
                         Het maximaal aantal vakken per kolom
                         Bij overschrijding zal een nieuwe kolom gemaakt worden als het niet "maxColumns" overschrijdt""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
                 "Maximaal Kolom Renderende Vakken",
                 "Het maximaal aantal slots dat per kolom wordt gerenderd");
 

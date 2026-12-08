@@ -23,7 +23,7 @@ public abstract class ExtensionScreenButton extends HoverableButton {
      * @param width width of the button
      * @param height height of the button
      * @param textureLocation {@link Identifier} location of the texture to render for the button
-     * @param component a {@link Component} that will be used for narration and possibly some other stuff
+     * @param component a {@link Component} that will be used for narration
      */
     public ExtensionScreenButton(
             @NonNull AbstractContainerScreen<?> screen, @NonNull LazyPosition position, int width, int height, @NonNull Identifier textureLocation,
@@ -40,7 +40,7 @@ public abstract class ExtensionScreenButton extends HoverableButton {
      * @return the adjusted {@code x} coordinate for the next render
      * @apiNote This is called on every {@link #extractContents(GuiGraphicsExtractor, int, int, float)} invocation
      */
-    public int getAdjustedX() {
+    protected int getAdjustedX() {
         return position.x().get() + screen.leftPos;
     }
 
@@ -49,21 +49,27 @@ public abstract class ExtensionScreenButton extends HoverableButton {
      * @return the adjusted {@code y} coordinate for the next render
      * @apiNote This is called on every {@link #extractContents(GuiGraphicsExtractor, int, int, float)} invocation
      */
-    public int getAdjustedY() {
+    protected int getAdjustedY() {
         return position.y().get() + screen.topPos;
+    }
+
+    /**
+     * Wraps the {@link #visible} {@code boolean} inside of a method so that extra behaviour can be added
+     * @return {@code true} if the widget should be visible, {@code false} otherwise
+     * @apiNote As a result of using this, setting the value of {@link #visible} will not do anything, and you should instead
+     */
+    protected boolean isVisible() {
+        return accessoryScreen.areAccessoryExtensionWidgetsVisible();
     }
 
     @Override
     public final void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        visible = accessoryScreen.areAccessoryExtensionWidgetsVisible();
+        visible = isVisible();
 
-        super.extractRenderState(gui, mx, my, partialTicks);
-    }
-
-    @Override
-    protected final void extractContents(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        setX(getAdjustedX());
-        setY(getAdjustedY());
-        super.extractContents(gui, mx, my, partialTicks);
+        if (isVisible()) {
+            setX(getAdjustedX());
+            setY(getAdjustedY());
+            super.extractRenderState(gui, mx, my, partialTicks);
+        }
     }
 }

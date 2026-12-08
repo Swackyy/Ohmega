@@ -30,10 +30,10 @@ abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends A
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
     private void extractRenderState(GuiGraphicsExtractor gui, int mx, int my, float partialTicks, CallbackInfo ci) {
-        if (this instanceof IAccessoryScreen screen) {
-            AccessoryScreenExtension extension = screen.getAccessoryExtension();
+        if (this instanceof IAccessoryScreen accessoryScreen) {
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
-            if (extension != null && screen.isAccessoryExtensionVisible()) {
+            if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
                 for (AbstractWidget widget : extension.getOverlayWidgets()) {
                     widget.extractRenderState(gui, mx, my, partialTicks);
                 }
@@ -47,7 +47,7 @@ abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends A
                     value = "RETURN"))
     private boolean hasClickedOutside(boolean original, @Local(name = "mx") double mx, @Local(name = "my") double my) {
         if (original && this instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
                 LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();

@@ -22,7 +22,7 @@ import java.util.List;
 public final class ExclusionZoneProvider {
     public static List<Rect2i> getExclusionZones(AbstractContainerScreen<?> screen) {
         if (screen instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
                 List<Rect2i> rects = null;
@@ -57,9 +57,9 @@ public final class ExclusionZoneProvider {
                     rects = new ArrayList<>(2);
                 }
 
-                ButtonStyle buttonStyle = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObject();
+                ButtonStyle buttonStyle = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObjectOrThrow();
 
-                if (buttonStyle != null && buttonStyle != ButtonStyle.HIDDEN) {
+                if (buttonStyle != ButtonStyle.HIDDEN) {
                     Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
                             accessoryScreen, buttonStyle);
                     buttonStyle = pair.first();

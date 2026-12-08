@@ -20,11 +20,11 @@ import java.util.List;
 public final class ToggleExtensionButton extends ExtensionScreenButton implements IEditUiElement {
     public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("toggle_extension");
 
-    private final AccessoryScreenExtension extension;
+    private final AccessoryScreenExtension<?> extension;
     private final LazyPosition position;
     private final boolean highlightWhenHovered;
 
-    public ToggleExtensionButton(AbstractContainerScreen<?> screen, AccessoryScreenExtension extension, ButtonStyle style, LazyPosition position) {
+    public ToggleExtensionButton(AbstractContainerScreen<?> screen, AccessoryScreenExtension<?> extension, ButtonStyle style, LazyPosition position) {
         super(screen, position, style.width, style.height, style.textureLocation, Component.translatable(TRANSLATION_KEY));
 
         this.extension = extension;
@@ -48,7 +48,7 @@ public final class ToggleExtensionButton extends ExtensionScreenButton implement
     }
 
     @Override
-    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         for (Renderable renderable : screen.renderables) {
             if (renderable instanceof ImageButton button && button.sprites == RecipeBookComponent.RECIPE_BUTTON_SPRITES) {
                 int x = button.getX();

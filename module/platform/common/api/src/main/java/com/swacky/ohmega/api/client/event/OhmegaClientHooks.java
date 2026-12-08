@@ -22,19 +22,19 @@ public final class OhmegaClientHooks {
     @ApiStatus.Internal
     public static void bootstrap() {}
 
-    public static void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public static void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         IMPL.extensionExtractPost(gui, extension);
     }
 
-    public static boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension) {
+    public static boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
         return IMPL.extensionExtractPre(gui, extension);
     }
 
-    public static void extensionInitPost(AccessoryScreenExtension extension, AccessoryScreenExtension.WidgetAdder adder) {
+    public static void extensionInitPost(AccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
         IMPL.extensionInitPost(extension, adder);
     }
 
-    public static boolean extensionInitPre(AccessoryScreenExtension extension, AccessoryScreenExtension.WidgetAdder adder) {
+    public static boolean extensionInitPre(AccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
         return IMPL.extensionInitPre(extension, adder);
     }
 
@@ -51,13 +51,13 @@ public final class OhmegaClientHooks {
     }
 
     public interface Service {
-        void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension);
+        void extensionExtractPost(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension);
 
-        boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension extension);
+        boolean extensionExtractPre(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension);
 
-        void extensionInitPost(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        void extensionInitPost(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
 
-        boolean extensionInitPre(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        boolean extensionInitPre(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
 
         boolean renderAccessoryLayer(@NonNull LivingEntityRenderState state, PoseStack stack);
 

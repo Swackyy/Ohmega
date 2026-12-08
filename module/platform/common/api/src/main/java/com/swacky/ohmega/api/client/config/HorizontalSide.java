@@ -3,7 +3,7 @@ package com.swacky.ohmega.api.client.config;
 /**
  * Direction the accessory extension will follow to fill slots up in (when applicable)
  */
-public enum FillDirection {
+public enum HorizontalSide {
     LEFT,
     RIGHT
 }

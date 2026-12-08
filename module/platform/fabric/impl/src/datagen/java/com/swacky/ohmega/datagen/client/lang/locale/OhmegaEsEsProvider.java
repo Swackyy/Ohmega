@@ -79,13 +79,13 @@ public final class OhmegaEsEsProvider extends OhmegaLangProvider {
                 "Columnas Máximas",
                 "Las columnas máximas a renderizar");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_ROWS,
                 "Espacios Máximos por Columna",
                 """
                         Máxima cantidad de espacios por columna
                         Si se excede, una nueva columna se creará si no excede "maxColumns\"""");
         internalHelper.addConfigOption(
-                OhmegaClientConfig.Service.MAX_COLUMN_RENDER_SLOTS_KEY,
+                OhmegaClientConfig.Service.MAX_RENDERED_ROWS,
                 "Columnas de Espacios Máximas a Renderizar",
                 "Cantidad Máxima de Espacios a Renderizar por Columna");
 

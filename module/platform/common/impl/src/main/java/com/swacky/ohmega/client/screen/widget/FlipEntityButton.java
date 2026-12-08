@@ -47,7 +47,7 @@ public final class FlipEntityButton extends ExtensionScreenButton implements IEd
     }
 
     @Override
-    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         List<SnapLine> lines = ((IEntityRenderingScreen) screen).getSnapLines(screen, extension);
 
         if (lines != null) {

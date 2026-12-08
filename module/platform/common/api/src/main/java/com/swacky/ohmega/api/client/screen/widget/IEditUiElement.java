@@ -72,7 +72,7 @@ public interface IEditUiElement {
      * @param extension the screen's {@link AccessoryScreenExtension} instance
      * @return the list of {@link SnapLine}s that should be snapped to for use in magnetics
      */
-    default @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    default @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         if (isExtensionRelative() && extension.isVisible()) {
             LazyPosition position = extension.getElementPosition();
             int x = screen.leftPos + position.x().get();

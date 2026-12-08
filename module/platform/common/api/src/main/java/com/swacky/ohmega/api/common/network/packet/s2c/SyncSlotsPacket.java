@@ -19,7 +19,7 @@ import java.util.Optional;
  * Depending on the {@code action}, only specific fields may be required
  * @param entityId the entity holding the slots to synchronise
  * @param action the action to use for applying changes
- * @param data general {@code int} data, usage depends on the given {@code action}
+ * @param data general integer data, usage depends on the given {@code action}
  * @param accessoryType general {@link AccessoryType}, or {@link Optional#empty()} if unneeded for the passed {@code action}
  * @param context context surrounding the slot synchronisation
  */

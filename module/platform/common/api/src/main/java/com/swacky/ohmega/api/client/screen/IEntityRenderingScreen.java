@@ -28,7 +28,7 @@ public interface IEntityRenderingScreen {
      * @return the list of {@link SnapLine}s that should be snapped to for use in magnetics,
      * or {@code null} to use the default {@link SnapLine}s ({@link IEditUiElement#getSnapLines(AbstractContainerScreen, AccessoryScreenExtension)}
      */
-    default @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension extension) {
+    default @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
         return null;
     }
 }

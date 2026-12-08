@@ -35,8 +35,8 @@ public final class OhmegaPacketHandlers {
     }
 
     public static void handleSetExtensionVisible(SetExtensionVisiblePacket packet, ServerPlayer player) {
-        if (player.containerMenu instanceof IAccessoryMenu menu) {
-            menu.setAccessoryExtensionVisible(packet.value());
+        if (player.containerMenu instanceof IAccessoryMenu accessoryMenu) {
+            accessoryMenu.setAccessoryExtensionVisible(packet.value());
         }
     }
 

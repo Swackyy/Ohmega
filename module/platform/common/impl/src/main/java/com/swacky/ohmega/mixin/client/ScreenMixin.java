@@ -31,7 +31,7 @@ abstract class ScreenMixin extends AbstractContainerEventHandler implements Rend
         Screen screen = AccessoryScreens.getEffectiveScreen();
 
         if (screen instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null && accessoryScreen.isAccessoryExtensionVisible() && (Object) screen instanceof AbstractContainerScreen<?> containerScreen) {
                 Matrix3x2fStack pose = gui.pose();

@@ -15,7 +15,7 @@ public final class AccessoryExtensionInitEvent {
                 }
         );
 
-        void process(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        void process(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
     }
 
     public interface Pre {
@@ -31,6 +31,6 @@ public final class AccessoryExtensionInitEvent {
             }
         );
 
-        boolean process(@NonNull AccessoryScreenExtension extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        boolean process(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
     }
 }

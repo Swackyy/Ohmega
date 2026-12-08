@@ -43,7 +43,7 @@ public final class OhmegaClientPacketHandlers {
                 AccessoryMenuExtension extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtension();
 
                 if (extension != null) {
-                    extension.setSlots(AccessoryMenus.createSlots(menu, player, extension::createSlot, menu::addSlot));
+                    extension.setSlots(AccessoryMenus.createSlots(menu, player, extension));
                 }
 
                 OhmegaKeyMappings.reloadRegisteredKeybinds(mc.options::load);

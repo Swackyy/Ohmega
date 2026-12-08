@@ -25,14 +25,14 @@ public interface IAccessoryScreen {
      * If using this, you should almost always check for nullability
      * @return bound accessory extension
      */
-    @Nullable AccessoryScreenExtension getAccessoryExtension();
+    @Nullable AccessoryScreenExtension<?> getAccessoryExtension();
 
     /**
      * Set the accessory extension bound to this screen.
      * This is called in {@link AccessoryScreens#onConstruct(AbstractContainerScreen)} (which you should be calling) for you
      * @param extension accessory extension to set to
      */
-    void setAccessoryExtension(@NonNull AccessoryScreenExtension extension);
+    void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension);
 
     /**
      * The position, relative to {@link AbstractContainerScreen#leftPos}, where the extension will be placed.
@@ -56,7 +56,7 @@ public interface IAccessoryScreen {
      * @return {@code true} if the accessory extension should be displayed, {@code false} otherwise
      */
     default boolean isAccessoryExtensionVisible() {
-        AccessoryScreenExtension extension = getAccessoryExtension();
+        AccessoryScreenExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension.isVisible() && areAccessoryExtensionWidgetsVisible();
@@ -70,7 +70,7 @@ public interface IAccessoryScreen {
      * @return {@code true} if extension widgets should be rendered, {@code false} otherwise
      */
     default boolean areAccessoryExtensionWidgetsVisible() {
-        AccessoryScreenExtension extension = getAccessoryExtension();
+        AccessoryScreenExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension.areWidgetsVisible();
