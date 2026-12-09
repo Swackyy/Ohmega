@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.IAccessoryScreen;
-import com.swacky.ohmega.api.client.screen.LazyPosition;
+import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -45,16 +45,14 @@ abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends A
             method = "hasClickedOutside",
             at = @At(
                     value = "RETURN"))
-    private boolean hasClickedOutside(boolean original, @Local(name = "mx") double mx, @Local(name = "my") double my) {
+    private boolean hasClickedOutside(boolean original, @Local(name = "mx", argsOnly = true) double mx, @Local(name = "my", argsOnly = true) double my) {
         if (original && this instanceof IAccessoryScreen accessoryScreen) {
             AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null) {
-                LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+                DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
 
-                return extension.hasClickedOutside(
-                        mx - position.x().get() - leftPos,
-                        my - position.y().get() - topPos);
+                return extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
             }
         }
 

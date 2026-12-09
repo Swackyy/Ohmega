@@ -15,6 +15,7 @@ import com.swacky.ohmega.api.client.screen.SnapLine;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.api.common.menu.IAccessoryMenu;
 import com.swacky.ohmega.api.common.menu.IAccessorySlotProvider;
+import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
@@ -138,10 +139,8 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             AccessoryScreenExtension<?> extension = getAccessoryExtension();
 
             if (extension != null) {
-                LazyPosition position = getAccessoryExtensionPosition();
-                hasClickedOutside = extension.hasClickedOutside(
-                        mx - position.x().get() - leftPos,
-                        my - position.y().get() - topPos);
+                DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
+                hasClickedOutside = extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
 
                 return hasClickedOutside;
             }
