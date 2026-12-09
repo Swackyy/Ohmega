@@ -8,6 +8,10 @@ plugins {
     signing
 }
 
+val extraMixinConfigs: MutableList<String> = mutableListOf()
+
+extra.set("ohmegaPlatformExtraMixinConfigs", extraMixinConfigs)
+
 base {
     archivesName.set("${modId}-${project.name}")
 }
@@ -25,17 +29,82 @@ tasks.register<Jar> ("pseudoJavadocJar") {
     archiveClassifier = "javadoc"
 }
 
-tasks.processResources {
-    val replacements: Map<String, String> = mapOf(
-            "minecraftPackFormatVersionRangeMax" to libs.versions.minecraft.packFormat.range.max.get(),
-            "minecraftPackFormatVersionRangeMin" to libs.versions.minecraft.packFormat.range.min.get()
+tasks.withType<ProcessResources>().configureEach {
+    var extraMixinConfigsProcessed = ""
+
+    for (config: String in extraMixinConfigs) {
+        if (project.name == "fabric") {
+            extraMixinConfigsProcessed += ",\"$config\"\n"
+        } else if (project.name == "neoforge") {
+            extraMixinConfigsProcessed += "[[mixins]]\nconfig=\"$config\"\n"
+        }
+    }
+
+    var modDescription: String = modDescriptionSummary
+
+    if (project.name == "forge") {
+        modDescription += """
+                $modDescriptionSectionCrowdin: $modUrlCrowdin
+                $modDescriptionSectionDiscord: $modUrlDiscord
+                $modDescriptionSectionSource: $modUrlGithub
+                $modDescriptionSectionWiki: $modUrlWiki"""
+    }
+
+    if (modChanges.isNotEmpty()) {
+        modDescription += "\n\nChanges this version:\n$modChanges"
+    }
+
+    if (project.name == "fabric") {
+        modDescription = modDescription.replace("\n", "\\n").replace("\"", "\\\"")
+    }
+
+    val modLoaderMetaReplacements: Map<String, String> = mapOf(
+        "configurationJavaVersion"                               to libs.versions.configuration.java.get(),
+        "extraMixinConfigs"                                      to extraMixinConfigsProcessed,
+        "minecraftVersionRangeMax"                               to libs.versions.minecraft.asProvider().get(),
+        "minecraftVersionRangeMin"                               to libs.versions.minecraft.range.min.get(),
+        "modAuthors"                                             to modAuthors,
+        "modChanges"                                             to modChanges,
+        "modLicense"                                             to modLicense,
+        "modDescription"                                         to modDescription,
+        "modName"                                                to modName,
+        "modUrlCrowdin"                                          to modUrlCrowdin,
+        "modUrlCurseforge"                                       to modUrlCurseforge,
+        "modUrlDiscord"                                          to modUrlDiscord,
+        "modUrlGithub"                                           to modUrlGithub,
+        "modId"                                                  to modId,
+        "modUrlModrinth"                                         to modUrlModrinth,
+        "modUrlWiki"                                             to modUrlWiki,
+        "modVersion"                                             to libs.versions.mod.get(),
+        "platformFabricDependencyForgeConfigApiPortVersionRange" to libs.versions.platform.fabric.dependency.forgeConfigApiPort.range.get(),
+        "platformFabricVersionRange"                             to libs.versions.platform.fabric.range.get(),
+        "platformForgeVersion"                                   to libs.versions.platform.forge.asProvider().get(),
+        "platformForgeVersionRange"                              to libs.versions.platform.forge.range.get(),
+        "platformNeoforgeVersion"                                to libs.versions.platform.neoforge.asProvider().get(),
+        "platformNeoforgeVersionRange"                           to libs.versions.platform.neoforge.range.get()
     )
 
-    inputs.properties(replacements)
+    val modPackMetaReplacements: Map<String, String> = mapOf(
+        "minecraftPackFormatVersionRangeMax" to libs.versions.minecraft.packFormat.range.max.get(),
+        "minecraftPackFormatVersionRangeMin" to libs.versions.minecraft.packFormat.range.min.get(),
+    )
+
+    inputs.properties(modLoaderMetaReplacements)
+    inputs.properties(modPackMetaReplacements)
+
+    filesMatching (listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
+        expand(modLoaderMetaReplacements)
+    }
 
     filesMatching (listOf("pack.mcmeta", "resourcepacks/*/pack.mcmeta")) {
-        expand(replacements)
+        expand(modPackMetaReplacements)
     }
+
+    from(configurations.getByName("commonResources"))
+    // Fixes Forge and NeoForge not pulling in generated resources
+    from(commonImplProject().file("src/main/generated"))
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 if (rootDir.resolve("secrets.properties").exists()) {

@@ -33,6 +33,7 @@ import net.fabricmc.loader.impl.FabricLoaderImpl;
 import net.fabricmc.loader.impl.util.ExceptionUtil;
 import net.fabricmc.loader.impl.util.log.Log;
 import net.fabricmc.loader.impl.util.log.LogCategory;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.packs.PackType;
 import net.neoforged.fml.config.ModConfig;
 import org.apache.logging.log4j.LogManager;
@@ -55,16 +56,21 @@ public final class OhmegaMain implements ModInitializer {
 
         // Networking
         // Send
+        PayloadTypeRegistry<RegistryFriendlyByteBuf> networkRegistry;
         // C2S
-        PayloadTypeRegistry.serverboundPlay().register(KeybindUsePacket.TYPE, KeybindUsePacket.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(SetExtensionVisiblePacket.TYPE, SetExtensionVisiblePacket.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(SetHiddenPacket.TYPE, SetHiddenPacket.CODEC);
+        networkRegistry = PayloadTypeRegistry.serverboundPlay();
+
+        networkRegistry.register(KeybindUsePacket.TYPE, KeybindUsePacket.CODEC);
+        networkRegistry.register(SetExtensionVisiblePacket.TYPE, SetExtensionVisiblePacket.CODEC);
+        networkRegistry.register(SetHiddenPacket.TYPE, SetHiddenPacket.CODEC);
         // S2C
-        PayloadTypeRegistry.clientboundPlay().register(SyncDataPacket.TYPE, SyncDataPacket.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(SyncHiddenPacket.TYPE, SyncHiddenPacket.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(SyncKeybindUsePacket.TYPE, SyncKeybindUsePacket.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(SyncSlotsPacket.TYPE, SyncSlotsPacket.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(SyncStacksPacket.TYPE, SyncStacksPacket.CODEC);
+        networkRegistry = PayloadTypeRegistry.clientboundPlay();
+
+        networkRegistry.register(SyncDataPacket.TYPE, SyncDataPacket.CODEC);
+        networkRegistry.register(SyncHiddenPacket.TYPE, SyncHiddenPacket.CODEC);
+        networkRegistry.register(SyncKeybindUsePacket.TYPE, SyncKeybindUsePacket.CODEC);
+        networkRegistry.register(SyncSlotsPacket.TYPE, SyncSlotsPacket.CODEC);
+        networkRegistry.register(SyncStacksPacket.TYPE, SyncStacksPacket.CODEC);
         PayloadTypeRegistry.clientboundConfiguration().register(SyncTypesPacket.TYPE, SyncTypesPacket.CODEC);
         // Receive
         ServerPlayNetworking.registerGlobalReceiver(KeybindUsePacket.TYPE, (packet, context) ->

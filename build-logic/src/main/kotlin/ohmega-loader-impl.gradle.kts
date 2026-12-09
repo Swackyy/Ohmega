@@ -5,14 +5,9 @@ plugins {
     alias(libs.plugins.common.utility.modPublish)
 }
 
-val configurationJavaVersion: String = libs.versions.configuration.java.get()
 val minecraftVersion: String = libs.versions.minecraft.asProvider().get()
 val minecraftVersionRangeMin: String = libs.versions.minecraft.range.min.get()
 val modVersion: String = libs.versions.mod.get()
-
-val extraMixinConfigs: MutableList<String> = mutableListOf()
-
-extra.set("ohmegaPlatformExtraMixinConfigs", extraMixinConfigs)
 
 // Fixes some strange behaviour
 // Remove when project isolation viable
@@ -31,74 +26,6 @@ dependencies {
     if (platformCommonUtilitySparkEnabledRuntime.toBoolean()) {
         runtimeOnly("maven.modrinth:spark:${libs.versions.platform.common.utility.spark.get()}-${project.parent?.name}")
     }
-}
-
-tasks.withType<ProcessResources>().configureEach {
-    var extraMixinConfigsProcessed = ""
-
-    for (config: String in extraMixinConfigs) {
-        if (project.name == "fabric") {
-            extraMixinConfigsProcessed += ",\"$config\"\n"
-        } else if (project.name == "neoforge") {
-            extraMixinConfigsProcessed += "[[mixins]]\nconfig=\"$config\"\n"
-        }
-    }
-
-    var modDescription: String = modDescriptionSummary
-
-    if (project.name == "forge") {
-        modDescription += """
-                $modDescriptionSectionCrowdin: $modUrlCrowdin
-                $modDescriptionSectionDiscord: $modUrlDiscord
-                $modDescriptionSectionSource: $modUrlGithub
-                $modDescriptionSectionWiki: $modUrlWiki"""
-    }
-
-    if (modChanges.isNotEmpty()) {
-        modDescription += "\n\nChanges this version:\n$modChanges"
-    }
-
-    if (project.name == "fabric") {
-        modDescription = modDescription.replace("\n", "\\n").replace("\"", "\\\"")
-    }
-
-    val replacements: Map<String, String> = mapOf(
-        "configurationJavaVersion"                               to configurationJavaVersion,
-        "extraMixinConfigs"                                      to extraMixinConfigsProcessed,
-        "minecraftVersionRangeMax"                               to minecraftVersion,
-        "minecraftVersionRangeMin"                               to minecraftVersionRangeMin,
-        "modAuthors"                                             to modAuthors,
-        "modChanges"                                             to modChanges,
-        "modLicense"                                             to modLicense,
-        "modDescription"                                         to modDescription,
-        "modName"                                                to modName,
-        "modUrlCrowdin"                                          to modUrlCrowdin,
-        "modUrlCurseforge"                                       to modUrlCurseforge,
-        "modUrlDiscord"                                          to modUrlDiscord,
-        "modUrlGithub"                                           to modUrlGithub,
-        "modId"                                                  to modId,
-        "modUrlModrinth"                                         to modUrlModrinth,
-        "modUrlWiki"                                             to modUrlWiki,
-        "modVersion"                                             to modVersion,
-        "platformFabricDependencyForgeConfigApiPortVersionRange" to libs.versions.platform.fabric.dependency.forgeConfigApiPort.range.get(),
-        "platformFabricVersionRange"                             to libs.versions.platform.fabric.range.get(),
-        "platformForgeVersion"                                   to libs.versions.platform.forge.asProvider().get(),
-        "platformForgeVersionRange"                              to libs.versions.platform.forge.range.get(),
-        "platformNeoforgeVersion"                                to libs.versions.platform.neoforge.asProvider().get(),
-        "platformNeoforgeVersionRange"                           to libs.versions.platform.neoforge.range.get()
-    )
-
-    inputs.properties(replacements)
-
-    filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml")) {
-        expand(replacements)
-    }
-
-    from(configurations.getByName("commonResources"))
-    // Fixes Forge and NeoForge not pulling in generated resources
-    from(commonImplProject().file("src/main/generated"))
-
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 tasks.named<Jar> ("jar") {
@@ -172,7 +99,7 @@ if (rootProject.file("secrets.properties").exists()) {
                 projectId = "889368"
                 server = true
 
-                javaVersions.add(JavaVersion.toVersion(configurationJavaVersion))
+                javaVersions.add(JavaVersion.toVersion(libs.versions.configuration.java.get()))
 
                 minecraftVersionRange {
                     start = minecraftVersionRangeMin
