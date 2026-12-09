@@ -58,6 +58,8 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(hover)");
         builder.add(CommandUtils.EXCEPTION_ARGUMENT_LIVING, "Only a living entity may be specified for this argument, however the provided selector returns a non-living entity");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, "Argument '%s' of value %s is out of bounds, must be greater than or equal to argument '%s'");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_SLOTS, "Argument '%s' of value %s is out of bounds, must be less than or equal to entity %s's number of accessory slots");
         // Exceptions
         builder.add(AccessoryTypeArgument.EXCEPTION_UNKNOWN_TYPE_KEY, "Unknown accessory type: '%s'");
         builder.add(AccessoryTypeArgument.EXCEPTION_UNSPECIFIABLE_TYPE_KEY, "Accessory type '%s' is marked as non-specifiable, and this argument only accepts specifiable types");
@@ -114,8 +116,6 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.INSERT_FEEDBACK_SINGLE, "Inserted %s accessory slot(s) of type '%s' at index %s in entity %s's accessory inventory");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_MULTIPLE, "Removed %s accessory slot(s) from %s entities");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_SINGLE, "Removed %s accessory slot(s) from entity %s");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_ARGUMENT, "Argument '%s' of value %s is out of bounds, must be greater than or equal to argument '%s'");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_SLOTS, "Argument '%s' of value %s is out of bounds, must be less than or equal to entity %s's number of accessory slots");
         builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Set accessory slot with index %s in %s entities' accessory inventories to type '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Set accessory slots with indexes %s to %s in %s entities' accessory inventories to type '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Set accessory slots with indexes %s to %s in entity %s's accessory inventory to type '%s'");

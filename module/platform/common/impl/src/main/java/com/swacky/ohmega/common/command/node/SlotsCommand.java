@@ -73,8 +73,6 @@ public final class SlotsCommand {
     public static final String INSERT_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_INSERT).feedback("single");
     public static final String REMOVE_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("multiple");
     public static final String REMOVE_FEEDBACK_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_REMOVE).feedback("single");
-    public static final String ROOT_EXCEPTION_BOUNDS_ARGUMENT = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("bounds_argument");
-    public static final String ROOT_EXCEPTION_BOUNDS_SLOTS = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).exception("bounds_slots");
     public static final String SET_FEEDBACK_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("multiple");
     public static final String SET_FEEDBACK_RANGED_MULTIPLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_multiple");
     public static final String SET_FEEDBACK_RANGED_SINGLE = CommandKeyBuilder.command(Ohmega.MODID, ELEMENT_ROOT).add(ELEMENT_SET).feedback("ranged_single");
@@ -335,7 +333,7 @@ public final class SlotsCommand {
                         Component.literal(data.getEntry(index).getType().toString()).withStyle(ChatFormatting.GREEN)
                 ), broadcast);
             } else {
-                source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
+                source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
             }
         }
 
@@ -396,7 +394,7 @@ public final class SlotsCommand {
                         ), true);
                     }
                 } else {
-                    source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_MAX, max, name));
+                    source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_MAX, max, name));
                 }
             } else {
                 for (LivingEntity target : targets) {
@@ -420,7 +418,7 @@ public final class SlotsCommand {
                 }
             }
         } else {
-            source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_ARGUMENT, ARGUMENT_MAX, max, ARGUMENT_MIN));
+            source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, ARGUMENT_MAX, max, ARGUMENT_MIN));
         }
 
         return Command.SINGLE_SUCCESS;
@@ -483,7 +481,7 @@ public final class SlotsCommand {
                         name
                 ), true);
             } else {
-                source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
+                source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
             }
         } else {
             for (LivingEntity target : targets) {
@@ -540,7 +538,7 @@ public final class SlotsCommand {
                         name
                 ), true);
             } else {
-                source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
+                source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
             }
         } else {
             int[] count = {0};
@@ -617,10 +615,10 @@ public final class SlotsCommand {
                             ), true);
                         }
                     } else {
-                        source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_MAX, max, name));
+                        source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_MAX, max, name));
                     }
                 } else {
-                    source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
+                    source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_SLOTS, ARGUMENT_INDEX, index, name));
                 }
             } else {
                 for (LivingEntity target : targets) {
@@ -646,7 +644,7 @@ public final class SlotsCommand {
                 }
             }
         } else {
-            source.sendFailure(Component.translatable(ROOT_EXCEPTION_BOUNDS_ARGUMENT, ARGUMENT_MAX, max, ARGUMENT_INDEX));
+            source.sendFailure(Component.translatable(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, ARGUMENT_MAX, max, ARGUMENT_INDEX));
         }
 
         return Command.SINGLE_SUCCESS;

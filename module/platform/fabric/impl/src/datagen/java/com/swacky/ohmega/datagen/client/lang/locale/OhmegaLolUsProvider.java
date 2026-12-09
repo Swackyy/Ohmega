@@ -69,7 +69,9 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         // Commands
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(meow)");
-        builder.add(CommandUtils.EXCEPTION_ARGUMENT_LIVING, "Cat iz ded cat doezn't wan ded cat");
+        builder.add(CommandUtils.EXCEPTION_ARGUMENT_LIVING, "Cat iz ded n cat doezn't wan ded cat");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, "Fing '%s' dat iz %s iz out ov bounds, shud be bigr or samez as fing '%s'");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_SLOTS, "Fing '%s' ov dat iz %s iz out ov bounds, shud be smolr or samez as cat %s'z numbr ov kit-cat slotz");
         // Exceptions
         builder.add(AccessoryTypeArgument.EXCEPTION_UNKNOWN_TYPE_KEY, "Cat doezn't know diz kit-cat flavr: '%s'");
         builder.add(AccessoryTypeArgument.EXCEPTION_UNSPECIFIABLE_TYPE_KEY, "Kit-cat flavr '%s' izn't speakablez, diz only want speakablez flavrz");
@@ -126,8 +128,6 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.INSERT_FEEDBACK_SINGLE, "Putted in %s kit-cat slot(z) ov flavr '%s' at place %s in cat %s'z kit-cat inventori");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_MULTIPLE, "SWIPD %s kit-cat slot(z) from %s catz");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_SINGLE, "SWIPD %s kit-cat slot(z) from cat %s");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_ARGUMENT, "Fing '%s' dat iz %s iz out ov bounds, shud be bigr or samez as fing '%s'");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_SLOTS, "Fing '%s' ov dat iz %s iz out ov bounds, shud be smolr or samez as cat %s'z numbr ov kit-cat slotz");
         builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Maded kit-cat slot wif place %s in %s catz' kit-cat inventoriz 2 flavr '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Maded kit-cat slotz wif placez %s 2 %s in %s catz' kit-cat inventoriz 2 flavr '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Maded kit-cat slotz wif placez %s 2 %s in cat %s'z kit-cat inventori 2 flavr '%s'");

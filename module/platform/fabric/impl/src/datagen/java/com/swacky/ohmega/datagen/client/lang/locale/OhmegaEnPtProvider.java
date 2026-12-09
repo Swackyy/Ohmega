@@ -70,6 +70,8 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(look)");
         builder.add(CommandUtils.EXCEPTION_ARGUMENT_LIVING, "Only a livin' lubber may be giv'n fer this thing, but th' giv'n selector gives a non-livin' lubber");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, "Thing '%s' o' value %s be out o' bounds, must be greater than or equal t' thing '%s'");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_SLOTS, "Thing '%s' o' value %s be out o' bounds, must be less than or equal t' lubber %s's number o' doubloon slots");
         // Exceptions
         builder.add(AccessoryTypeArgument.EXCEPTION_UNKNOWN_TYPE_KEY, "Unknown doubloon type: '%s'");
         builder.add(AccessoryTypeArgument.EXCEPTION_UNSPECIFIABLE_TYPE_KEY, "Doubloon type '%s' be marked as non-specifiable, and this thing only accepts specifiable types");
@@ -126,8 +128,6 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.INSERT_FEEDBACK_SINGLE, "Inserted %s doubloon slot(s) o' type '%s' at index %s in lubber %s's doubloon chest");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_MULTIPLE, "Took %s doubloon slot(s) from %s lubbers");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_SINGLE, "Took %s doubloon slot(s) from lubber %s");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_ARGUMENT, "Thing '%s' o' value %s be out o' bounds, must be greater than or equal t' thing '%s'");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_SLOTS, "Thing '%s' o' value %s be out o' bounds, must be less than or equal t' lubber %s's number o' doubloon slots");
         builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Set doubloon slot with index %s in %s lubbers' doubloon chests t' type '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Set doubloon slots with indexes %s t' %s in %s lubbers' doubloon chests t' type '%s'");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Set doubloon slots with indexes %s t' %s in lubber %s's doubloon chest t' type '%s'");

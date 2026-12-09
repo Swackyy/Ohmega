@@ -32,14 +32,14 @@ public final class DebugCommand extends AbstractDebugCommand {
     private static int data(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
 
-        return doData(source::sendSuccess, source.getPlayer(), -1, false);
+        return doData(source::sendSuccess, source::sendFailure, source.getPlayer(), -1, false);
     }
 
     private static int dataWithEntity(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         Entity target = EntityArgument.getEntity(context, ARGUMENT_TARGET);
 
-        return doData(source::sendSuccess, target, -1, !Objects.equals(source.getEntity(), target));
+        return doData(source::sendSuccess, source::sendFailure, target, -1, !Objects.equals(source.getEntity(), target));
     }
 
     private static int dataWithEntityIndex(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -47,6 +47,6 @@ public final class DebugCommand extends AbstractDebugCommand {
         LivingEntity target = CommandUtils.castLiving(EntityArgument.getEntity(context, ARGUMENT_TARGET));
         int index = IntegerArgumentType.getInteger(context, ARGUMENT_INDEX);
 
-        return doData(source::sendSuccess, target, index, !Objects.equals(source.getEntity(), target));
+        return doData(source::sendSuccess, source::sendFailure, target, index, !Objects.equals(source.getEntity(), target));
     }
 }

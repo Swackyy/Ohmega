@@ -25,13 +25,17 @@ public final class CommandKeyBuilder {
         return new CommandKeyBuilder(namespace).add("context").add(suffix).toString();
     }
 
+    private static @NonNull CommandKeyBuilder exceptionBuilder(@NonNull String namespace, @NonNull String suffix) {
+        return new CommandKeyBuilder(namespace).add("exception").add(suffix);
+    }
+
     /**
      * Creates a key for a general top-level exception with the provided string specifier as the key suffix
      * @param suffix a final suffix to end the key with
      * @return the full string key for the exception
      */
     public static @NonNull String exception(@NonNull String namespace, @NonNull String suffix) {
-        return new CommandKeyBuilder(namespace).add("exception").add(suffix).toString();
+        return exceptionBuilder(namespace, "command").add(suffix).toString();
     }
 
     /**
@@ -40,7 +44,7 @@ public final class CommandKeyBuilder {
      * @return the full string key for the exception
      */
     public static @NonNull String exceptionArgument(@NonNull String namespace, @NonNull String suffix) {
-        return exception(namespace, "argument." + suffix);
+        return exceptionBuilder(namespace, "argument").add(suffix).toString();
     }
 
     /**

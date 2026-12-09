@@ -18,6 +18,8 @@ import java.util.List;
 public final class CommandUtils {
     public static final @NonNull String CONTEXT_HOVER = CommandKeyBuilder.context(Ohmega.MODID, "hover");
     public static final @NonNull String EXCEPTION_ARGUMENT_LIVING = CommandKeyBuilder.exceptionArgument(Ohmega.MODID, "living");
+    public static final @NonNull String EXCEPTION_BOUNDS_ARGUMENT = CommandKeyBuilder.exceptionArgument(Ohmega.MODID, "bounds_argument");
+    public static final @NonNull String EXCEPTION_BOUNDS_SLOTS = CommandKeyBuilder.exceptionArgument(Ohmega.MODID, "bounds_slots");
 
     public static final @NonNull SimpleCommandExceptionType EXCEPTION_NO_LIVING = new SimpleCommandExceptionType(
             Component.translatable(EXCEPTION_ARGUMENT_LIVING));

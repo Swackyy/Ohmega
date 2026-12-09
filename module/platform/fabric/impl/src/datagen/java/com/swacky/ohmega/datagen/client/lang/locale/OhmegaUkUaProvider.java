@@ -67,6 +67,8 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         // Misc
         builder.add(CommandUtils.CONTEXT_HOVER, "(наведення)");
         builder.add(CommandUtils.EXCEPTION_ARGUMENT_LIVING, "Для цього аргументу можна вказати лише живі сутності, однак наданий селектор уключає неживих сутностей");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_ARGUMENT, "Аргумент «%s» зі значенням %s виходить за межі допустимого діапазону, має бути більшим або рівним аргументу «%s»");
+        builder.add(CommandUtils.EXCEPTION_BOUNDS_SLOTS, "Аргумент «%s» зі значенням %s виходить за межі допустимого діапазону, він має бути меншим або рівним кількости слотів для аксесуарів %s");
         // Exceptions
         builder.add(AccessoryTypeArgument.EXCEPTION_UNKNOWN_TYPE_KEY, "Невідомий тип аксесуара: «%s»");
         builder.add(AccessoryTypeArgument.EXCEPTION_UNSPECIFIABLE_TYPE_KEY, "Тип аксесуара «%s» позначено як невизначений, і цей аргумент приймає лише визначені типи");
@@ -123,8 +125,6 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         builder.add(SlotsCommand.INSERT_FEEDBACK_SINGLE, "Додано %s слотів для аксесуарів типу «%s» за індексом %s в інвентарі аксесуарів %s");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_MULTIPLE, "Видалено %s слотів для аксесуарів у %s сутностей");
         builder.add(SlotsCommand.REMOVE_FEEDBACK_SINGLE, "Видалено %s слотів для аксесуарів у %s");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_ARGUMENT, "Аргумент «%s» зі значенням %s виходить за межі допустимого діапазону, має бути більшим або рівним аргументу «%s»");
-        builder.add(SlotsCommand.ROOT_EXCEPTION_BOUNDS_SLOTS, "Аргумент «%s» зі значенням %s виходить за межі допустимого діапазону, він має бути меншим або рівним кількости слотів для аксесуарів %s");
         builder.add(SlotsCommand.SET_FEEDBACK_MULTIPLE, "Установлено слот для аксесуарів з індексом %s в інвентарях аксесуарів %s сутностей тип «%s»");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_MULTIPLE, "Установлено слоти для аксесуарів з індексами %s на %s в інвентарях аксесуарів %s сутностей тип «%s»");
         builder.add(SlotsCommand.SET_FEEDBACK_RANGED_SINGLE, "Установлено слот для аксесуарів з індексами %s на %s в інвентарях аксесуарів %s тип «%s»");

@@ -41,7 +41,7 @@ platform-neoforge-mdg        = { id = "net.neoforged.moddev", version.ref = "plu
 [versions]
 # Utility inclusion
 ## Common
-platform-common-utility-spark   = "1.10.187"
+platform-common-utility-spark   = "1.10.199"
 
 ## Fabric
 platform-fabric-utility-hotwire = "dzKi0Piv"
@@ -55,7 +55,7 @@ compat-jei          = "30.14.0.89"
 compat-polymer      = "0.17.5+26.2"
 compat-polymer-sgui = "2.1.0+26.2"
 compat-rei          = "26.2.820"
-compat-rrv          = "9.0.1+26.2"
+compat-rrv          = "9.0.2+26.2"
 compat-trinkets     = "4.1.1+26.2"
 
 
