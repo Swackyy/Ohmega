@@ -54,7 +54,18 @@
     "fabric-api": "*",
     "forgeconfigapiport": "${platformFabricDependencyForgeConfigApiPortVersionRange}"
   },
+  "recommends": {
+    "modmenu": "*",
+    "modmenu-badges-lib": "*"
+  },
   "custom": {
+    "mcb": [
+      {
+        "name": "Duk Development",
+        "fillColor": -13348473,
+        "outlineColor": -10848807
+      }
+    ],
     "modmenu": {
       "links": {
         "modmenu.crowdin": "${modUrlCrowdin}",

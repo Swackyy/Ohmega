@@ -42,8 +42,9 @@ val Project.modUrlGithub: String get() = providers.gradleProperty("mod.url.githu
 val Project.modUrlModrinth: String get() = providers.gradleProperty("mod.url.modrinth").get()
 val Project.modUrlWiki: String get() = providers.gradleProperty("mod.url.wiki").get()
 val Project.platformCommonUtilitySparkEnabledRuntime: String get() = providers.gradleProperty("platform.common.utility.spark.enabled.runtime").get()
-val Project.platformFabricUtilityModMenuEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.modMenu.enabled.runtime").get()
 val Project.platformFabricUtilityHotwireEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.hotwire.enabled.runtime").get()
+val Project.platformFabricUtilityModMenuEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.modMenu.enabled.runtime").get()
+val Project.platformFabricUtilityModMenuBadgesLibEnabledRuntime: String get() = providers.gradleProperty("platform.fabric.utility.modMenuBadgesLib.enabled.runtime").get()
 
 fun Project.apiModuleDependency(handler: DependencyHandler, dependencyProject: Project) {
     val dependencyPath: String = dependencyProject.path

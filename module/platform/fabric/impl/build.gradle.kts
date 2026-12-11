@@ -83,6 +83,10 @@ dependencies {
 
     if (platformFabricUtilityModMenuEnabledRuntime.toBoolean()) {
         runtimeOnly(libs.platform.fabric.utility.modMenu)
+
+        if (platformFabricUtilityModMenuBadgesLibEnabledRuntime.toBoolean()) {
+            runtimeOnly(libs.platform.fabric.utility.modMenuBadgesLib)
+        }
     }
 
     if (compatFiguraEnabled.toBoolean()) {
