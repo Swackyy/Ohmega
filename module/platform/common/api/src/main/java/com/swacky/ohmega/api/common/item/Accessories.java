@@ -12,6 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.AirItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -58,6 +59,8 @@ public final class Accessories {
     /**
      * @param item the item to get the binding of
      * @return the {@link Accessory} binding
+     * @apiNote If you are checking for nullability on the result of an {@link ItemStack},
+     * perhaps consider testing for {@link ItemStack#isEmpty()} prior to calling this as it may invoke additional (although tiny) overhead
      */
     public static @Nullable Accessory get(@NonNull Item item) {
         Accessory candidate = BOUND_ACCESSORIES.get(item);

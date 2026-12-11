@@ -30,10 +30,13 @@ abstract class PowderSnowBlockMixin extends Block implements BucketPickup {
         if (entity instanceof LivingEntity living) {
             for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(living).getEntries()) {
                 ItemStack stack = entry.getStack();
-                Accessory accessory = Accessories.get(stack.getItem());
 
-                if (accessory != null && accessory.allowWalkOnPowderSnow(stack)) {
-                    return true;
+                if (!stack.isEmpty()) {
+                    Accessory accessory = Accessories.get(stack.getItem());
+
+                    if (accessory != null && accessory.allowWalkOnPowderSnow(stack)) {
+                        return true;
+                    }
                 }
             }
         }

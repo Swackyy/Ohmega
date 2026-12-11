@@ -216,17 +216,21 @@ public final class AccessoryData {
      * @return {@code true} if both are compatible with each other, {@code false} otherwise
      */
     public static boolean compatibleWith(@NonNull ItemStack first, @NonNull ItemStack second) {
-        Accessory firstAccessory = Accessories.get(first.getItem());
+        if (!first.isEmpty() && !second.isEmpty()) {
+            Accessory firstAccessory = Accessories.get(first.getItem());
 
-        if (firstAccessory != null) {
-            Accessory secondAccessory = Accessories.get(second.getItem());
+            if (firstAccessory != null) {
+                Accessory secondAccessory = Accessories.get(second.getItem());
 
-            if (secondAccessory != null) {
-                return firstAccessory.compatibleWith(first, second) && secondAccessory.compatibleWith(second, first);
+                if (secondAccessory != null) {
+                    return firstAccessory.compatibleWith(first, second) && secondAccessory.compatibleWith(second, first);
+                }
             }
+
+            return false;
         }
 
-        return false;
+        return true;
     }
 
     /**
@@ -234,12 +238,12 @@ public final class AccessoryData {
      * @param stack accessory {@link ItemStack} to test against every other accessory currently worn by the entity
      * @return {@code true} if the target accessory is compatible with every other worn accessory, {@code false} otherwise
      */
-
+    // todo: evaluate if this should check the index it is trying to place into or not
     public boolean compatibleWith(@NonNull ItemStack stack) {
         for (AccessoryDataEntry entry : getEntries()) {
             ItemStack other = entry.getStack();
 
-            if (!other.isEmpty() && !compatibleWith(stack, other))  {
+            if (!compatibleWith(stack, other))  {
                 return false;
             }
         }
@@ -271,21 +275,17 @@ public final class AccessoryData {
      * @param entity {@link LivingEntity} to equip the accessory on
      * @param stack the right-clicked held {@link ItemStack}
      * @return {@link InteractionResult#SUCCESS} if equipped successfully, else {@link InteractionResult#PASS}
+     * @apiNote This does not verify that the provided {@link ItemStack} is an accessory, you must do that prior to calling instead
      */
     public @NonNull InteractionResult tryEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack) {
-        Item item = stack.getItem();
-        Accessory accessory = Accessories.get(item);
+        int index = getFirstOpenSlot(Accessories.getType(entity, stack.getItem()));
 
-        if (accessory != null) {
-            int index = getFirstOpenSlot(Accessories.getType(entity, item));
+        if (index >= 0) {
+            ItemStack stack0 = stack.copyWithCount(1);
 
-            if (index >= 0) {
-                ItemStack stack0 = stack.copyWithCount(1);
-
-                if (getEntry(index).setStack(entity, stack0, index, AccessoryContext.USE_HELD)) {
-                    stack.consume(1, entity);
-                    return InteractionResult.SUCCESS;
-                }
+            if (getEntry(index).setStack(entity, stack0, index, AccessoryContext.USE_HELD)) {
+                stack.consume(1, entity);
+                return InteractionResult.SUCCESS;
             }
         }
 
@@ -354,29 +354,32 @@ public final class AccessoryData {
 
         for (int i = 0; i < size; i++) {
             ItemStack stack = entries.get(i).getStack();
-            Item item = stack.getItem();
-            Accessory accessory = Accessories.get(item);
 
-            if (accessory != null) {
-                if (accessory.preferInventoryTick(stack)) {
-                    if (level != null) {
-                        item.inventoryTick(stack, level, entity, null);
-                    }
-                } else {
-                    accessory.accessoryTick(entity, stack);
-                }
+            if (!stack.isEmpty()) {
+                Item item = stack.getItem();
+                Accessory accessory = Accessories.get(item);
 
-                if (level != null && accessory.autoSync(stack) && tickIndex > 0) {
-                    byte operand = accessory.autoSyncModulo(stack);
-
-                    if (operand != 0 && tickIndex % operand == 0) {
-                        if (indexes == null) {
-                            indexes = new IntArrayList(size);
-                            stacks = new ArrayList<>(size);
+                if (accessory != null) {
+                    if (accessory.preferInventoryTick(stack)) {
+                        if (level != null) {
+                            item.inventoryTick(stack, level, entity, null);
                         }
+                    } else {
+                        accessory.accessoryTick(entity, stack);
+                    }
 
-                        indexes.add(i);
-                        stacks.add(stack);
+                    if (level != null && accessory.autoSync(stack) && tickIndex > 0) {
+                        byte operand = accessory.autoSyncModulo(stack);
+
+                        if (operand != 0 && tickIndex % operand == 0) {
+                            if (indexes == null) {
+                                indexes = new IntArrayList(size);
+                                stacks = new ArrayList<>(size);
+                            }
+
+                            indexes.add(i);
+                            stacks.add(stack);
+                        }
                     }
                 }
             }

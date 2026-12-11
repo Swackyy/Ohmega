@@ -143,13 +143,16 @@ public final class CommonEvents {
 
     private static InteractionResult onUseItem(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        Accessory accessory = Accessories.get(stack.getItem());
 
-        if (accessory != null && !accessory.preferVanillaUse(stack)) {
-            InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+        if (!stack.isEmpty()) {
+            Accessory accessory = Accessories.get(stack.getItem());
 
-            if (candidate.consumesAction()) {
-                return candidate;
+            if (accessory != null && !accessory.preferVanillaUse(stack)) {
+                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+
+                if (candidate.consumesAction()) {
+                    return candidate;
+                }
             }
         }
 

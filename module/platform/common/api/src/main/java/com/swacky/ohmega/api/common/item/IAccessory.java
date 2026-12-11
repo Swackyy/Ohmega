@@ -99,10 +99,12 @@ public interface IAccessory {
      * @return {@code true} if compatible, {@code false} otherwise
      */
     default boolean compatibleWith(@NonNull ItemStack stack, @NonNull ItemStack other) {
-        Accessory accessory = Accessories.get(other.getItem());
+        if (!other.isEmpty()) {
+            Accessory accessory = Accessories.get(other.getItem());
 
-        if (accessory != null) {
-            return accessory.unwrap() != this;
+            if (accessory != null) {
+                return accessory.unwrap() != this;
+            }
         }
 
         return true;
@@ -130,7 +132,7 @@ public interface IAccessory {
      * Could be useful for stack data component changes, which are not automatically discovered.
      * @param stack the {@link ItemStack} of this accessory item being worn
      * @return {@code true} if the server should send updates to clients every tick, {@code false} otherwise
-     * @apiNote If possible, let Ohmega do the syncing internally instead of using this which adds additional network overhead
+     * @apiNote If possible, let Ohmega do the syncing internally instead of using this, which adds additional network overhead
      */
     default boolean autoSync(@NonNull ItemStack stack) {
         return false;
@@ -143,8 +145,7 @@ public interface IAccessory {
      * @return the modulo operand to use checking for which 'n' ticks the {@link ItemStack} should be updated
      * @apiNote This will only have an effect if {@link #autoSync(ItemStack)} returns {@code true}.
      * Higher values may have more noticeable lag on clients, but will incur less network overhead.
-     * This has a {@code byte} return type as to discourage using particularly large numbers, as they shouldn't have any use in the first place.
-     * A consequence of this choice is that slightly less memory is used per tick, of course, which is always good
+     * This has a {@code byte} return type as to discourage using particularly large numbers, as they shouldn't have any use in the first place
      */
     default byte autoSyncModulo(@NonNull ItemStack stack) {
         return 5;

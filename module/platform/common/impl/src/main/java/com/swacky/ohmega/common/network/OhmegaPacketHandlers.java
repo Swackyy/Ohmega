@@ -22,14 +22,17 @@ public final class OhmegaPacketHandlers {
 
         if (index < data.size()) {
             ItemStack stack = data.getEntry(index).getStack();
-            Accessory accessory = Accessories.get(stack.getItem());
 
-            if (accessory != null) {
-                accessory.onKeybindUse(player, stack);
-            }
+            if (!stack.isEmpty()) {
+                Accessory accessory = Accessories.get(stack.getItem());
 
-            for (ServerPlayer receiver : player.level().getPlayers(player0 -> player0 != player)) {
-                OhmegaNetworking.sendS2C(receiver, new SyncKeybindUsePacket(player.getId(), index));
+                if (accessory != null) {
+                    accessory.onKeybindUse(player, stack);
+                }
+
+                for (ServerPlayer receiver : player.level().getPlayers(player0 -> player0 != player)) {
+                    OhmegaNetworking.sendS2C(receiver, new SyncKeybindUsePacket(player.getId(), index));
+                }
             }
         }
     }

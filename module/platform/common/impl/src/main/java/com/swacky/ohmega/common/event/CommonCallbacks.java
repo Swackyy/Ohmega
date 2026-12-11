@@ -39,10 +39,13 @@ public final class CommonCallbacks {
 
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(entity).getEntries()) {
             ItemStack stack = entry.getStack();
-            Accessory accessory = Accessories.get(stack.getItem());
 
-            if (accessory != null) {
-                multiplier *= accessory.getMobVisibilityMultiplier(stack, targetingEntity);
+            if (!stack.isEmpty()) {
+                Accessory accessory = Accessories.get(stack.getItem());
+
+                if (accessory != null) {
+                    multiplier *= accessory.getMobVisibilityMultiplier(stack, targetingEntity);
+                }
             }
         }
 
@@ -78,17 +81,20 @@ public final class CommonCallbacks {
             for (int i = 0; i < size; i++) {
                 AccessoryDataEntry entry = data.getEntry(i);
                 ItemStack stack = entry.getStack();
-                Accessory accessory = Accessories.get(stack.getItem());
 
-                if (accessory != null && accessory.shouldDropOnDeath(stack, entity)) {
-                    ItemEntity itemEntity = entity.createItemStackToDrop(stack, true, false);
+                if (!stack.isEmpty()) {
+                    Accessory accessory = Accessories.get(stack.getItem());
 
-                    if (itemEntity != null) {
-                        itemEntity.setDefaultPickUpDelay();
-                        itemDrops.add(itemEntity);
+                    if (accessory != null && accessory.shouldDropOnDeath(stack, entity)) {
+                        ItemEntity itemEntity = entity.createItemStackToDrop(stack, true, false);
+
+                        if (itemEntity != null) {
+                            itemEntity.setDefaultPickUpDelay();
+                            itemDrops.add(itemEntity);
+                        }
+
+                        entry.setStack(entity, ItemStack.EMPTY, i, AccessoryContext.DEATH, true, false);
                     }
-
-                    entry.setStack(entity, ItemStack.EMPTY, i, AccessoryContext.DEATH, true, false);
                 }
             }
         }

@@ -22,10 +22,13 @@ abstract class PiglinAiMixin {
     private static boolean isWearingSafeArmor(boolean original, @Local(argsOnly = true) LivingEntity entity) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(entity).getEntries()) {
             ItemStack stack = entry.getStack();
-            Accessory accessory = Accessories.get(stack.getItem());
 
-            if (accessory != null && accessory.isPiglinSafe(stack)) {
-                return true;
+            if (!stack.isEmpty()) {
+                Accessory accessory = Accessories.get(stack.getItem());
+
+                if (accessory != null && accessory.isPiglinSafe(stack)) {
+                    return true;
+                }
             }
         }
 

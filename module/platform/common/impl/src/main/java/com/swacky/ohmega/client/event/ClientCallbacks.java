@@ -223,13 +223,16 @@ public final class ClientCallbacks {
 
                         if (j < data.size()) {
                             ItemStack stack = data.getEntry(j).getStack();
-                            Accessory accessory = Accessories.get(stack.getItem());
 
-                            if (accessory != null) {
-                                boolean shouldNotifyServer = accessory.onKeybindUse(player, stack);
+                            if (!stack.isEmpty()) {
+                                Accessory accessory = Accessories.get(stack.getItem());
 
-                                if (shouldNotifyServer) {
-                                    OhmegaClientNetworking.sendC2S(new KeybindUsePacket(j));
+                                if (accessory != null) {
+                                    boolean shouldNotifyServer = accessory.onKeybindUse(player, stack);
+
+                                    if (shouldNotifyServer) {
+                                        OhmegaClientNetworking.sendC2S(new KeybindUsePacket(j));
+                                    }
                                 }
                             }
                         }

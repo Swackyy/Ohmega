@@ -113,18 +113,18 @@ public final class AccessoryDataEntry {
      * @return {@code true} if valid, {@code false} if invalid
      */
     public boolean isItemValid(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryType type, @NonNull AccessoryContext context) {
-        if (stack.isEmpty()) {
-            return true;
+        if (!stack.isEmpty()) {
+            Item item = stack.getItem();
+            Accessory accessory = Accessories.get(item);
+
+            if (accessory != null && (OhmegaDataAttachments.getData(entity).compatibleWith(stack) || ItemStack.isSameItem(this.stack, stack))) {
+                return Accessories.getType(entity, item).equals(type) && accessory.canEquip(entity, stack, context);
+            }
+
+            return false;
         }
 
-        Item item = stack.getItem();
-        Accessory accessory = Accessories.get(item);
-
-        if (accessory != null && (OhmegaDataAttachments.getData(entity).compatibleWith(stack) || ItemStack.isSameItem(this.stack, stack))) {
-            return Accessories.getType(entity, item).equals(type) && accessory.canEquip(entity, stack, context);
-        }
-
-        return false;
+        return true;
     }
 
     /**
@@ -215,12 +215,14 @@ public final class AccessoryDataEntry {
      * @param context the context surrounding this invocation
      */
     public static void doUnequip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
-        Accessory accessory = Accessories.get(stack.getItem());
+        if (!stack.isEmpty()) {
+            Accessory accessory = Accessories.get(stack.getItem());
 
-        if (accessory != null) {
-            stack.remove(OhmegaDataComponents.getSlotIndex());
-            AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), false);
-            accessory.onUnequip(entity, stack, context);
+            if (accessory != null) {
+                stack.remove(OhmegaDataComponents.getSlotIndex());
+                AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), false);
+                accessory.onUnequip(entity, stack, context);
+            }
         }
     }
 
@@ -251,25 +253,27 @@ public final class AccessoryDataEntry {
      * @param context the context surrounding this invocation
      */
     public void doEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context) {
-        Accessory accessory = Accessories.get(stack.getItem());
+        if (!stack.isEmpty()) {
+            Accessory accessory = Accessories.get(stack.getItem());
 
-        if (accessory != null) {
-            stack.set(OhmegaDataComponents.getSlotIndex(), index);
-            AccessoryData.changeModifiers(entity, getType().getAttributeModifiers().getPassive(), true);
-            AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), true);
-            accessory.onEquip(entity, stack, context);
+            if (accessory != null) {
+                stack.set(OhmegaDataComponents.getSlotIndex(), index);
+                AccessoryData.changeModifiers(entity, getType().getAttributeModifiers().getPassive(), true);
+                AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), true);
+                accessory.onEquip(entity, stack, context);
 
-            if (context == AccessoryContext.USE_HELD) {
-                SoundData data = accessory.getEquipSound(stack);
+                if (context == AccessoryContext.USE_HELD) {
+                    SoundData data = accessory.getEquipSound(stack);
 
-                if (data != null) {
-                    entity.playSound(data.sound().value(), data.volume(), data.pitch());
+                    if (data != null) {
+                        entity.playSound(data.sound().value(), data.volume(), data.pitch());
+                    }
                 }
-            }
 
-            // To all reading the source code here, ignore this :)
-            if (entity instanceof ServerPlayer player && player.getUUID().equals(secretUuid)) {
-                player.sendSystemMessage(Component.literal("Fuck you offset"));
+                // To all reading the source code here, ignore this :)
+                if (entity instanceof ServerPlayer player && player.getUUID().equals(secretUuid)) {
+                    player.sendSystemMessage(Component.literal("Fuck you offset"));
+                }
             }
         }
     }

@@ -78,15 +78,13 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
 
     @Override
     public final boolean mayPlace(@NonNull ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
+        if (!stack.isEmpty()) {
+            Item item = stack.getItem();
+            Accessory accessory = Accessories.get(item);
 
-        Item item = stack.getItem();
-        Accessory accessory = Accessories.get(item);
-
-        if (accessory != null) {
-            return handler.getEntry(getContainerSlot()).isItemValid(player, stack, AccessoryContext.SLOT);
+            if (accessory != null) {
+                return handler.getEntry(getContainerSlot()).isItemValid(player, stack, AccessoryContext.SLOT);
+            }
         }
 
         return false;
@@ -96,21 +94,21 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
     public final boolean mayPickup(@NonNull Player player) {
         ItemStack stack = getItem();
 
-        if (stack.isEmpty()) {
-            return true;
+        if (!stack.isEmpty()) {
+            if (!EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) {
+                Accessory accessory = Accessories.get(stack.getItem());
+
+                if (accessory != null) {
+                    return accessory.canUnequip(player, getItem());
+                }
+
+                return super.mayPickup(player);
+            } else {
+                return false;
+            }
         }
 
-        if (EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE)) {
-            return false;
-        }
-
-        Accessory accessory = Accessories.get(stack.getItem());
-
-        if (accessory != null) {
-            return accessory.canUnequip(player, getItem());
-        }
-
-        return super.mayPickup(player);
+        return true;
     }
 
     @Override

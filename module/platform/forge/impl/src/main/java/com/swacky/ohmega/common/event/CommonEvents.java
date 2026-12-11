@@ -144,14 +144,17 @@ public final class CommonEvents {
     public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
         Player player = event.getEntity();
         ItemStack stack = player.getItemInHand(event.getHand());
-        Item item = stack.getItem();
-        Accessory accessory = Accessories.get(item);
 
-        if (accessory != null && !accessory.preferVanillaUse(stack)) {
-            InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+        if (!stack.isEmpty()) {
+            Item item = stack.getItem();
+            Accessory accessory = Accessories.get(item);
 
-            if (candidate.consumesAction()) {
-                event.setCancellationResult(candidate);
+            if (accessory != null && !accessory.preferVanillaUse(stack)) {
+                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+
+                if (candidate.consumesAction()) {
+                    event.setCancellationResult(candidate);
+                }
             }
         }
     }

@@ -81,10 +81,13 @@ public final class OhmegaClientPacketHandlers {
 
         if (level != null && level.getEntity(packet.entityId()) instanceof AbstractClientPlayer player) {
             ItemStack stack = OhmegaDataAttachments.getData(player).getEntry(packet.index()).getStack();
-            Accessory accessory = Accessories.get(stack.getItem());
 
-            if (accessory != null) {
-                accessory.onKeybindUse(player, stack);
+            if (!stack.isEmpty()) {
+                Accessory accessory = Accessories.get(stack.getItem());
+
+                if (accessory != null) {
+                    accessory.onKeybindUse(player, stack);
+                }
             }
         }
     }

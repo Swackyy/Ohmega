@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 // todo: see if this can be moved to one ItemStackMixin or something
 @Mixin(MultiPlayerGameMode.class)
 abstract class MultiPlayerGameModeMixin {
+    // todo: use lambda targeting
     @WrapOperation(
             method = "lambda$useItem$0",
             at = @At(
@@ -25,7 +26,7 @@ abstract class MultiPlayerGameModeMixin {
     private InteractionResult useItem(ItemStack stack, Level level, Player player, InteractionHand hand, Operation<InteractionResult> handle) {
         InteractionResult original = handle.call(stack, level, player, hand);
 
-        if (!original.consumesAction()) {
+        if (!stack.isEmpty() && !original.consumesAction()) {
             Accessory accessory = Accessories.get(stack.getItem());
 
             if (accessory != null && accessory.preferVanillaUse(stack)) {
