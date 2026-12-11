@@ -56,7 +56,7 @@ public abstract class ExtensionScreenButton extends HoverableButton {
     /**
      * Wraps the {@link #visible} {@code boolean} inside of a method so that extra behaviour can be added
      * @return {@code true} if the widget should be visible, {@code false} otherwise
-     * @apiNote As a result of using this, setting the value of {@link #visible} will not do anything, and you should instead
+     * @apiNote As a result of using this, setting the value of {@link #visible} will not do anything, and you should instead override this method
      */
     protected boolean isVisible() {
         return accessoryScreen.areAccessoryExtensionWidgetsVisible();
@@ -66,7 +66,7 @@ public abstract class ExtensionScreenButton extends HoverableButton {
     public final void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
         visible = isVisible();
 
-        if (isVisible()) {
+        if (visible) {
             setX(getAdjustedX());
             setY(getAdjustedY());
             super.extractRenderState(gui, mx, my, partialTicks);

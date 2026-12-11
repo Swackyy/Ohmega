@@ -41,7 +41,8 @@ public final class AccessoryMenus {
         if (menu instanceof IAccessoryMenu accessoryMenu) {
             return accessoryMenu;
         } else {
-            throw new IllegalArgumentException("Menu " + menu.getClass().getCanonicalName() + " does not implement " + IAccessoryMenu.class.getCanonicalName());
+            throw new IllegalArgumentException(
+                    "Menu " + menu.getClass().getCanonicalName() + " does not implement " + IAccessoryMenu.class.getCanonicalName());
         }
     }
 
@@ -52,7 +53,8 @@ public final class AccessoryMenus {
      * @param accessoryMenu cast version of the {@code menu} to {@link IAccessoryMenu}
      * @return the menu extension that has been attached to the given {@link IAccessoryMenu}
      */
-    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player, @NonNull IAccessoryMenu accessoryMenu) {
+    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player,
+                                                         @NonNull IAccessoryMenu accessoryMenu) {
         AccessoryMenuExtension extension;
 
         if (player.level().isClientSide()) {
@@ -92,7 +94,8 @@ public final class AccessoryMenus {
             int actualCount = slots.size();
 
             if (actualCount != requiredCount) {
-                throw new IllegalStateException("Slots added by extension '" + menuExtension + "' (" + actualCount + ") differ in length from required " + requiredCount);
+                throw new IllegalStateException(
+                        "Slots added by extension '" + menuExtension + "' (" + actualCount + ") differ in length from required " + requiredCount);
             }
         } else {
             for (int i = 0; i < requiredCount; i++) {
@@ -184,7 +187,8 @@ public final class AccessoryMenus {
      * @param reverseDirection move back to front, starting from the end index -1 (to retain exclusivity)
      * @return the {@link ItemStack} that has been moved, or {@link ItemStack#EMPTY} if nothing changed
      */
-    public static @NonNull ItemStack tryMoveItemStackTo(@NonNull Player player, @NonNull AbstractContainerMenu menu, @NonNull ItemStack stack, int startIndex, int endIndex, boolean reverseDirection) {
+    public static @NonNull ItemStack tryMoveItemStackTo(@NonNull Player player, @NonNull AbstractContainerMenu menu, @NonNull ItemStack stack,
+                                                        int startIndex, int endIndex, boolean reverseDirection) {
         int i = startIndex;
 
         if (reverseDirection) {
@@ -274,7 +278,8 @@ public final class AccessoryMenus {
     }
 
     /**
-     * Attempts to re-build the accessory slots for the {@link InventoryMenu} and the currently opened menu if the passed {@code entity} is a {@link Player}.
+     * Attempts to re-build the accessory slots for the {@link InventoryMenu} and the currently opened menu
+     * if the passed {@code entity} is a {@link Player}
      * @param entity owner of the menu(s),this takes in a {@link LivingEntity}, as to reduce code verbosity
      *               by eliminating the need to assert the entity is a {@link Player} on every invocation
      * @apiNote If successful and on the client, this will also call {@link AccessoryScreens#onRebuildSlots(IAccessoryMenu)}
@@ -347,7 +352,8 @@ public final class AccessoryMenus {
                     } else {
                         EquipmentSlot equipmentSlot = player.getEquipmentSlotForItem(stack0);
 
-                        if (equipmentSlot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && !menu.getSlot(8 - equipmentSlot.getIndex()).hasItem() && player.isEquippableInSlot(stack, equipmentSlot)) {
+                        if (equipmentSlot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && !menu.getSlot(8 - equipmentSlot.getIndex()).hasItem() &&
+                                player.isEquippableInSlot(stack, equipmentSlot)) {
                             int i = 8 - equipmentSlot.getIndex();
 
                             if (!menu.moveItemStackTo(stack, i, i + 1, false)) { // Item -> armour

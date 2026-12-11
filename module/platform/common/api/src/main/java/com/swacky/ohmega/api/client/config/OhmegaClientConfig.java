@@ -109,6 +109,8 @@ public final class OhmegaClientConfig {
             maxColumns.pull();
             maxRows.pull();
             maxRenderedRows.pull();
+            scrollbarSide.pull();
+            alwaysRenderScrollbar.pull();
             showHoverTooltip.pull();
             renderAccessories.pull();
             backgroundAlpha.pull();

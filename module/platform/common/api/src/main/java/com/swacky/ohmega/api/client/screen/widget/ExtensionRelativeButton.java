@@ -20,7 +20,8 @@ public abstract class ExtensionRelativeButton extends ExtensionScreenButton {
      * @param textureLocation {@link Identifier} location of the texture to render for the button
      * @param component a {@link Component} that will be used for narration
      */
-    public ExtensionRelativeButton(@NonNull AbstractContainerScreen<?> screen, LazyPosition position, int width, int height, @NonNull Identifier textureLocation, @NonNull Component component) {
+    public ExtensionRelativeButton(@NonNull AbstractContainerScreen<?> screen, LazyPosition position, int width, int height,
+                                   @NonNull Identifier textureLocation, @NonNull Component component) {
         super(screen, position, width, height, textureLocation, component);
     }
 

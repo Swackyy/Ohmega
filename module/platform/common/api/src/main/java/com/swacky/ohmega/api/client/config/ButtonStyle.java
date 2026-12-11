@@ -24,7 +24,7 @@ public enum ButtonStyle {
         this.name = name;
         this.width = width;
         this.height = height;
-        this.textureLocation = Ohmega.id("textures/gui/container/accessory_inventory/inventory_buttons/" + name + ".png");
+        this.textureLocation = Ohmega.id("textures/gui/container/accessory_extension/inventory_buttons/" + name + ".png");
         this.highlightWhenHovered = highlightWhenHovered;
     }
 }

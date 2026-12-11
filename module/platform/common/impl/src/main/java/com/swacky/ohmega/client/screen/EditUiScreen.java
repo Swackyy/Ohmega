@@ -45,7 +45,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public final class EditUiScreen extends Screen implements IEmbeddingScreen {
-    private static final Identifier BACKGROUND_LOCATION = Ohmega.id("textures/gui/sprites/edit_ui_background.png");
+    private static final Identifier BACKGROUND_LOCATION = Ohmega.id("textures/gui/edit_ui_background.png");
 
     private final Screen parentScreen;
     private final AbstractContainerScreen<?> embeddedScreen;

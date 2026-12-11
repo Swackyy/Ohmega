@@ -13,10 +13,10 @@ import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import com.swacky.ohmega.client.menu.DefaultMenuExtension;
 import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.NonNull;
@@ -28,12 +28,12 @@ import java.util.List;
  * Ohmega's default accessory screen extension implementation
  */
 public final class DefaultScreenExtension extends AccessoryScreenExtension<DefaultMenuExtension> implements IEntityRenderingExtension {
-    private static final Identifier SLOT_LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/slot.png");
+    private static final Identifier SLOT_LOCATION = Ohmega.id("textures/gui/container/accessory_extension/slot.png");
 
+    private int size = 0;
     private int mostRenderedRows = 0;
     private int columns = 0;
     private int lastColumnRenderedSlots = 0;
-    private int columnRenderedSlotsAvailable = 0;
     private boolean flipEntity = false;
     private List<Rect2i> rects = List.of();
     private ExtensionRelativeScrollArea scrollArea = null;
@@ -58,7 +58,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     @Override
     public void initExtension(WidgetAdder adder) {
         Player player = menuExtension.getPlayer();
-        int size = OhmegaDataAttachments.getData(player).size();
+        size = OhmegaDataAttachments.getData(player).size();
         OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
 
         if (size > 0) {
@@ -74,7 +74,13 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
             if (mostRows > mostRenderedRows) {
                 lastColumnRenderedSlots = mostRenderedRows;
             } else {
-                lastColumnRenderedSlots = Math.min(size % mostRows, mostRenderedRows);
+                int modulo = size % mostRenderedRows;
+
+                if (modulo == 0) {
+                    lastColumnRenderedSlots = mostRenderedRows;
+                } else {
+                    lastColumnRenderedSlots = modulo;
+                }
             }
 
             if (OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT) {
@@ -105,15 +111,28 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                 }
             }
 
-            columnRenderedSlotsAvailable = Math.min(columns * maxRenderedRows, size);
+            Identifier scrollerDisabledSprite;
+
+            if (data.alwaysRenderScrollbar().get()) {
+                scrollerDisabledSprite = ExtensionRelativeScrollArea.DEFAULT_SCROLLER_DISABLED_SPRITE;
+            } else {
+                scrollerDisabledSprite = null;
+            }
+
             scrollArea = new ExtensionRelativeScrollArea(
                     screen,
                     new LazyPosition(100, 4),
                     6,
-                    CommonComponents.EMPTY,
-                    18,
                     mostRenderedRows,
-                    mostRows,
+                    (width, scrollRate) -> new AbstractScrollArea.ScrollbarSettings(
+                            ExtensionRelativeScrollArea.DEFAULT_SCROLLER_SPRITE,
+                            scrollerDisabledSprite,
+                            ExtensionRelativeScrollArea.DEFAULT_BACKGROUND_SPRITE,
+                            width,
+                            32,
+                            scrollRate,
+                            true),
+                    18,
                     indexOffset -> applySlotActiveAndOffset(mostRows, indexOffset, maxRenderedRows));
 
             adder.addOverlay(scrollArea);
@@ -127,7 +146,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
 
     @Override
     public int getWidth() {
-        if (columnRenderedSlotsAvailable > 0) {
+        if (size > 0) {
             return 8 + columns * 18;
         }
 
@@ -136,7 +155,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
 
     @Override
     public int getHeight() {
-        if (columnRenderedSlotsAvailable > 0) {
+        if (size > 0) {
             return 8 + mostRenderedRows * 18;
         }
 
@@ -149,7 +168,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
 
     @Override
     public void extractExtension(GuiGraphicsExtractor gui) {
-        if (columnRenderedSlotsAvailable > 0) {
+        if (size > 0) {
             boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT;
 
             for (int i = 0; i < columns; i++) {
@@ -162,7 +181,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                 }
 
                 // Slots
-                for (int j = 0; j < mostRenderedRows && j < columnRenderedSlotsAvailable; j++) {
+                for (int j = 0; j < mostRenderedRows && i * mostRenderedRows + j < size; j++) {
                     blit(gui, x, 4 + j * 18, 4, 4, 18, 18);
                 }
 

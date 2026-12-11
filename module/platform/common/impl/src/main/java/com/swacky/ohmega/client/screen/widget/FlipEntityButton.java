@@ -18,7 +18,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public final class FlipEntityButton extends ExtensionScreenButton implements IEditUiElement {
-    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/flip_entity_button.png");
+    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_extension/flip_entity_button.png");
     public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("flip_entity");
 
     private final LazyPosition position;

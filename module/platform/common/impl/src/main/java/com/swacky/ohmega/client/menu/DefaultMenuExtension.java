@@ -3,7 +3,6 @@ package com.swacky.ohmega.client.menu;
 import com.swacky.ohmega.api.client.config.HorizontalSide;
 import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.common.dataattachment.AccessoryData;
-import com.swacky.ohmega.api.common.init.OhmegaDataAttachments;
 import com.swacky.ohmega.api.common.menu.AccessoryMenuExtension;
 import com.swacky.ohmega.api.common.menu.AccessorySlot;
 import net.minecraft.world.entity.player.Player;
@@ -16,8 +15,6 @@ import org.jspecify.annotations.NonNull;
 public final class DefaultMenuExtension extends AccessoryMenuExtension {
     public DefaultMenuExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
         super(menu, player);
-
-        System.out.println("size: " + OhmegaDataAttachments.getData(player).size());
     }
 
     @Override

@@ -15,7 +15,7 @@ import net.minecraft.util.Util;
 import org.jspecify.annotations.NonNull;
 
 public final class CrowdinButton extends HoverableButton {
-    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/crowdin_button.png");
+    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_extension/crowdin_button.png");
     public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("crowdin");
 
     private final Screen parentScreen;

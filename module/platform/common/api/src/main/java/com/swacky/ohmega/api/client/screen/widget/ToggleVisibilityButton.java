@@ -19,7 +19,7 @@ import org.jspecify.annotations.NonNull;
  * Button for toggling accessory visibility for items with an accessory renderer
  */
 public final class ToggleVisibilityButton extends ExtensionRelativeButton {
-    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_inventory/toggle_visibility_button.png");
+    private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_extension/toggle_visibility_button.png");
     public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("toggle_visibility");
 
     private final Player player;
@@ -51,12 +51,8 @@ public final class ToggleVisibilityButton extends ExtensionRelativeButton {
     }
 
     @Override
-    public boolean isActive() {
-        if (super.isActive()) {
-            return slot.isActive();
-        }
-
-        return false;
+    protected boolean isVisible() {
+        return slot.isActive();
     }
 
     @Override

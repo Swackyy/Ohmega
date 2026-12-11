@@ -324,7 +324,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
          * @apiNote This also adds an accessory slot offset listener so that when moving the slots themselves, the buttons will follow
          */
         public void addToggleVisibilityButton(int index, int x, int y) {
-            ArrayList<@NonNull AccessorySlot> slots = extension.menuExtension.getSlots();
+            ArrayList<@NonNull AccessorySlot> slots = extension.menuExtension.getAccessoryMenu().getSlots();
 
             if (slots != null) {
                 AccessorySlot slot = slots.get(index);

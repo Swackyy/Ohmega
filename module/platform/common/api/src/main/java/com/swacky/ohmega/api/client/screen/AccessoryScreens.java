@@ -82,7 +82,8 @@ public final class AccessoryScreens {
         if (screen instanceof IAccessoryScreen accessoryScreen) {
             return accessoryScreen;
         } else {
-            throw new IllegalArgumentException("Screen " + screen.getClass().getCanonicalName() + " does not implement " + IAccessoryScreen.class.getCanonicalName());
+            throw new IllegalArgumentException(
+                    "Screen " + screen.getClass().getCanonicalName() + " does not implement " + IAccessoryScreen.class.getCanonicalName());
         }
     }
 
