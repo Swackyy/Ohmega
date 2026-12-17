@@ -103,9 +103,9 @@ public final class OhmegaServerConfig {
     }
 
     public record Data(
-            @NonNull LazySavedValue<@NonNull List<? extends String>> defaultSlotTypes,
+            @NonNull LazySavedValue<@NonNull List<? extends @NonNull String>> defaultSlotTypes,
             @NonNull BooleanLazySavedValue shrinkDefaultSlotTypes,
-            @NonNull LazySavedValue<@NonNull List<? extends String>> keyboundSlotTypes,
+            @NonNull LazySavedValue<@NonNull List<? extends @NonNull String>> keyboundSlotTypes,
             @NonNull LazySavedValue<@NonNull KeepAccessoriesBehaviour> keepAccessoriesBehaviour,
             @NonNull BooleanLazySavedValue disableAccessoryTypes,
             @NonNull BooleanLazySavedValue allowHideAccessories,

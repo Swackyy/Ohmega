@@ -40,6 +40,12 @@ public final class OhmegaClientConfigImpl extends OhmegaConfigImpl implements Oh
         IntLazySavedValue maxRenderedRows = wrap(builder
                 .comment(MAX_RENDERED_ROWS_DESCRIPTION)
                 .defineInRange(MAX_RENDERED_ROWS, MAX_RENDERED_ROWS_DEFAULT, MAX_RENDERED_ROWS_MIN, MAX_RENDERED_ROWS_MAX));
+        LazySavedValue<HorizontalSide> scrollbarSide = wrap(builder
+                .comment(SCROLLBAR_SIDE_DESCRIPTION)
+                .defineEnum(SCROLLBAR_SIDE, SCROLLBAR_SIDE_DEFAULT));
+        BooleanLazySavedValue alwaysRenderScrollbar = wrap(builder
+                .comment(ALWAYS_RENDER_SCROLLBAR_DESCRIPTION)
+                .define(ALWAYS_RENDER_SCROLLBAR, ALWAYS_RENDER_SCROLLBAR_DEFAULT));
         BooleanLazySavedValue showHoverTooltip = wrap(builder
                 .comment(SHOW_HOVER_TOOLTIP_DESCRIPTION)
                 .define(SHOW_HOVER_TOOLTIP_KEY, SHOW_HOVER_TOOLTIP_DEFAULT));
@@ -157,6 +163,8 @@ public final class OhmegaClientConfigImpl extends OhmegaConfigImpl implements Oh
                 maxColumns,
                 maxRows,
                 maxRenderedRows,
+                scrollbarSide,
+                alwaysRenderScrollbar,
                 showHoverTooltip,
                 renderAccessories,
                 backgroundAlpha,

@@ -9,7 +9,7 @@ import java.util.function.IntSupplier;
 /**
  * Non-(un)boxing integer implementation of {@link AbstractLazySavedValue}
  */
-public final class IntLazySavedValue extends AbstractLazySavedValue<Integer> {
+public final class IntLazySavedValue extends AbstractLazySavedValue<@NonNull Integer> {
     private final @Nullable IntSupplier getter;
     private final @Nullable IntBooleanBiConsumer setter;
 

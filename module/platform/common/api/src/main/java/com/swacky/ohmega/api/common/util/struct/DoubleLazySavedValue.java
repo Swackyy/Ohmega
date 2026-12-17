@@ -9,7 +9,7 @@ import java.util.function.DoubleSupplier;
 /**
  * Non-(un)boxing double implementation of {@link AbstractLazySavedValue}
  */
-public final class DoubleLazySavedValue extends AbstractLazySavedValue<Double> {
+public final class DoubleLazySavedValue extends AbstractLazySavedValue<@NonNull Double> {
     private final @Nullable DoubleSupplier getter;
     private final @Nullable DoubleBooleanBiConsumer setter;
 
