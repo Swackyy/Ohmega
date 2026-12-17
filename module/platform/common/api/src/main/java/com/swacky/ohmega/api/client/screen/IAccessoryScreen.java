@@ -20,12 +20,27 @@ import org.jspecify.annotations.Nullable;
  * failing to call them may cause your screen to not have an extension applied
  */
 public interface IAccessoryScreen {
+    // todo: use the below possibly-throwing method instead in place of this elsewhere
     /**
      * Retrieve the accessory extension bound to this screen.
-     * If using this, you should almost always check for nullability
      * @return bound accessory extension
+     * @apiNote If using this, you should almost always check for nullability
      */
     @Nullable AccessoryScreenExtension<?> getAccessoryExtension();
+
+    /**
+     * Retrieve the (non-null) accessory extension bound to this screen or throws if {@code null}
+     * @return bound accessory extension
+     */
+    default @NonNull AccessoryScreenExtension<?> getAccessoryExtensionOrThrow() {
+        AccessoryScreenExtension<?> extension = getAccessoryExtension();
+
+        if (extension != null) {
+            return extension;
+        }
+
+        throw new NullPointerException("Accessory screen extension should not be null");
+    }
 
     /**
      * Set the accessory extension bound to this screen.

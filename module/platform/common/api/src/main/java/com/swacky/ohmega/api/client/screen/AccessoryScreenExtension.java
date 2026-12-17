@@ -126,17 +126,56 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
     }
 
     /**
+     * Retrieve the x and y coordinate offsets for the accessory extension.
+     * Used in:
+     * <ul>
+     *     <li>{@link #convertToGlobalCoordinates(int, int)}</li>
+     *     <li>{@link #convertToGlobalCoordinates(double, double)}</li>
+     *     <li>{@link #convertToLocalCoordinates(int, int)}</li>
+     *     <li>{@link #convertToLocalCoordinates(double, double)}</li>
+     * </ul>
+     * @return a pair of the x and y (respective) coordinate offsets, mainly for use in coordinate space conversions
+     */
+    protected IntIntPair getCoordinateOffset() {
+        LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+
+        return IntIntPair.of(position.x().get() + screen.leftPos, position.y().get() + screen.topPos);
+    }
+
+    /**
+     * Converts given accessory extension-local coordinates to global/screen coordinates
+     * @param x extension-relative x-coordinate
+     * @param y extension-relative y-coordinate
+     * @return a pair of the converted accessory global/screen coordinates x and y coordinates
+     */
+    public IntIntPair convertToGlobalCoordinates(int x, int y) {
+        IntIntPair offset = getCoordinateOffset();
+
+        return IntIntPair.of(x + offset.firstInt(), y + offset.secondInt());
+    }
+
+    /**
+     * Converts given accessory extension-local coordinates to global/screen coordinates
+     * @param x extension-relative x-coordinate
+     * @param y extension-relative y-coordinate
+     * @return a pair of the converted accessory global/screen coordinates x and y coordinates
+     */
+    public DoubleDoublePair convertToGlobalCoordinates(double x, double y) {
+        IntIntPair offset = getCoordinateOffset();
+
+        return DoubleDoublePair.of(x + offset.firstInt(), y + offset.secondInt());
+    }
+
+    /**
      * Converts given screen coordinates to accessory extension-relative coordinates
      * @param x raw screen x-coordinate
      * @param y raw screen y-coordinate
      * @return a pair of the converted accessory extension-relative x and y coordinates
      */
     public IntIntPair convertToLocalCoordinates(int x, int y) {
-        LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+        IntIntPair offset = getCoordinateOffset();
 
-        return IntIntPair.of(
-                x - position.x().get() - screen.leftPos,
-                y - position.y().get() - screen.topPos);
+        return IntIntPair.of(x - offset.firstInt(), y - offset.secondInt());
     }
 
     /**
@@ -146,11 +185,9 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * @return a pair of the converted accessory extension-relative x and y coordinates
      */
     public DoubleDoublePair convertToLocalCoordinates(double x, double y) {
-        LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+        IntIntPair offset = getCoordinateOffset();
 
-        return DoubleDoublePair.of(
-                x - position.x().get() - screen.leftPos,
-                y - position.y().get() - screen.topPos);
+        return DoubleDoublePair.of(x - offset.firstInt(), y - offset.secondInt());
     }
 
     /**

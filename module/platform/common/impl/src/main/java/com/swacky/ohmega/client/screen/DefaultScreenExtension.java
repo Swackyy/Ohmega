@@ -35,8 +35,8 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     private int columns = 0;
     private int lastColumnRenderedSlots = 0;
     private boolean flipEntity = false;
-    private List<Rect2i> rects = List.of();
     private ExtensionRelativeScrollArea scrollArea = null;
+    private ArrayList<Rect2i> rects = null;
 
     public DefaultScreenExtension(AbstractContainerScreen<?> screen, DefaultMenuExtension menuExtension) {
         super(screen, menuExtension);
@@ -83,14 +83,55 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                 }
             }
 
-            if (OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT) {
-                rects = List.of(
-                        new Rect2i(22, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8),
-                        new Rect2i(0, 0, 22, lastColumnRenderedSlots * 18 + 8));
+            int scrollAreaX;
+
+            if (data.scrollbarSide().getObject() == HorizontalSide.LEFT) {
+                scrollAreaX = -6;
             } else {
-                rects = List.of(
-                        new Rect2i(0, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8),
-                        new Rect2i((columns - 1) * 18 + 4, 0, 22, lastColumnRenderedSlots * 18 + 8));
+                scrollAreaX = columns * 18 + 10;
+            }
+
+            Identifier scrollerDisabledSprite;
+
+            if (data.alwaysRenderScrollbar().get()) {
+                scrollerDisabledSprite = ExtensionRelativeScrollArea.DEFAULT_SCROLLER_DISABLED_SPRITE;
+            } else {
+                scrollerDisabledSprite = null;
+            }
+
+            scrollArea = new ExtensionRelativeScrollArea(
+                    screen,
+                    new LazyPosition(scrollAreaX, 5),
+                    3,
+                    mostRenderedRows * 18 - 2,
+                    (width, scrollRate) -> new AbstractScrollArea.ScrollbarSettings(
+                            ExtensionRelativeScrollArea.DEFAULT_SCROLLER_SPRITE,
+                            scrollerDisabledSprite,
+                            ExtensionRelativeScrollArea.DEFAULT_BACKGROUND_SPRITE,
+                            width,
+                            ExtensionRelativeScrollArea.DEFAULT_MIN_HEIGHT_SETTING,
+                            scrollRate,
+                            true),
+                    18,
+                    mostRows * 18,
+                    true,
+                    indexOffset -> applySlotActiveAndOffset(mostRows, indexOffset, maxRenderedRows));
+
+            adder.addOverlay(scrollArea);
+
+            if (scrollArea.isActive()) {
+                rects = new ArrayList<>(3);
+                rects.add(new Rect2i(scrollArea.getX() - 1, scrollArea.getY() - 1, scrollArea.getWidth() + 2, scrollArea.getHeight() + 2));
+            } else {
+                rects = new ArrayList<>(2);
+            }
+
+            if (OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT) {
+                rects.add(new Rect2i(22, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8));
+                rects.add(new Rect2i(0, 0, 22, lastColumnRenderedSlots * 18 + 8));
+            } else {
+                rects.add(new Rect2i(0, 0, (columns - 1) * 18 + 4, mostRenderedRows * 18 + 8));
+                rects.add(new Rect2i((columns - 1) * 18 + 4, 0, 22, lastColumnRenderedSlots * 18 + 8));
             }
 
             if (OhmegaServerConfig.getData().allowHideAccessories().get()) {
@@ -110,32 +151,6 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                     }
                 }
             }
-
-            Identifier scrollerDisabledSprite;
-
-            if (data.alwaysRenderScrollbar().get()) {
-                scrollerDisabledSprite = ExtensionRelativeScrollArea.DEFAULT_SCROLLER_DISABLED_SPRITE;
-            } else {
-                scrollerDisabledSprite = null;
-            }
-
-            scrollArea = new ExtensionRelativeScrollArea(
-                    screen,
-                    new LazyPosition(100, 4),
-                    6,
-                    mostRenderedRows,
-                    (width, scrollRate) -> new AbstractScrollArea.ScrollbarSettings(
-                            ExtensionRelativeScrollArea.DEFAULT_SCROLLER_SPRITE,
-                            scrollerDisabledSprite,
-                            ExtensionRelativeScrollArea.DEFAULT_BACKGROUND_SPRITE,
-                            width,
-                            32,
-                            scrollRate,
-                            true),
-                    18,
-                    indexOffset -> applySlotActiveAndOffset(mostRows, indexOffset, maxRenderedRows));
-
-            adder.addOverlay(scrollArea);
         }
     }
 
@@ -168,6 +183,8 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
 
     @Override
     public void extractExtension(GuiGraphicsExtractor gui) {
+        scrollArea.extractOutlinedBackground(gui, accessoryScreen.getAccessoryExtensionOrThrow());
+
         if (size > 0) {
             boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT;
 
@@ -313,7 +330,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
         DoubleDoublePair localPosition = convertToLocalCoordinates(mx, my);
 
-        if (isMouseOver(localPosition.firstDouble(), localPosition.secondDouble()) && scrollArea != null) {
+        if (scrollArea != null && scrollArea.isActive() && (scrollArea.isMouseOver(mx, my) || isMouseOver(localPosition.firstDouble(), localPosition.secondDouble()))) {
             return scrollArea.mouseScrolled(mx, my, scrollX, scrollY);
         }
 

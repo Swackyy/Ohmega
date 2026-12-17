@@ -49,13 +49,11 @@ public interface IEditUiElement {
     /**
      * Get the {@link Rect2i} shapes that this element has, used mainly in highlighting
      * @return a list of the shapes this element occupies
+     * @apiNote Calls to this will be optimised in future versions,
+     * until then there is a minor performance impact when the result of this method is not cached
      */
     default @NonNull List<Rect2i> getRects() {
-        return List.of(new Rect2i(
-                0,
-                0,
-                getWidth(),
-                getHeight()));
+        return List.of(new Rect2i(0, 0, getWidth(), getHeight()));
     }
 
     /**

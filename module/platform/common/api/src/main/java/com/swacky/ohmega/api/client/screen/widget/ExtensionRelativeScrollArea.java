@@ -1,10 +1,11 @@
 package com.swacky.ohmega.api.client.screen.widget;
 
-import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import com.swacky.ohmega.api.client.config.OhmegaClientConfig;
 import com.swacky.ohmega.api.client.screen.AccessoryScreenExtension;
 import com.swacky.ohmega.api.client.screen.IAccessoryScreen;
 import com.swacky.ohmega.api.client.screen.LazyPosition;
 import com.swacky.ohmega.api.common.Ohmega;
+import it.unimi.dsi.fastutil.ints.IntIntPair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -27,13 +28,20 @@ import java.util.function.IntConsumer;
  */
 public class ExtensionRelativeScrollArea extends AbstractScrollArea {
     public static final @NonNull Identifier DEFAULT_BACKGROUND_SPRITE = Ohmega.id("widget/accessory_extension/scroll_area/background");
+    public static final int DEFAULT_MIN_HEIGHT_SETTING = 32;
     public static final @NonNull Identifier DEFAULT_SCROLLER_SPRITE = Ohmega.id("widget/accessory_extension/scroll_area/scroller");
     public static final @NonNull Identifier DEFAULT_SCROLLER_DISABLED_SPRITE = Ohmega.id("widget/accessory_extension/scroll_area/scroller_disabled");
+    // The outlined background is designed to be rendered separately as to be larger than the actual scrolling widget itself
+    public static final @NonNull Identifier OUTLINED_BACKGROUND_SPRITE = Ohmega.id("widget/accessory_extension/scroll_area/background_outlined");
+    public static final @NonNull Identifier PSEUDO_VANILLA_SCROLLER_SPRITE = Ohmega.id("widget/accessory_extension/scroll_area/scroller");
+    public static final @NonNull Identifier VANILLA_BACKGROUND_SPRITE = Identifier.withDefaultNamespace("widget/scroller_background");
+    public static final @NonNull Identifier VANILLA_SCROLLER_SPRITE = Identifier.withDefaultNamespace("widget/scroller");
 
     protected final @NonNull AbstractContainerScreen<?> screen;
     protected final @NonNull IAccessoryScreen accessoryScreen;
     private final @NonNull LazyPosition position;
     private final int contentHeight;
+    private final boolean fixedScrollerHeight;
     private final @NonNull DoubleConsumer callback;
 
     /**
@@ -48,7 +56,7 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
      * @param callback a callback function reference to invoke when calling {@link #setScrollAmount(double)}
      */
     public ExtensionRelativeScrollArea(@NonNull AbstractContainerScreen<?> screen, @NonNull LazyPosition position, int width, int height,
-                                       @NonNull Component component, @NonNull ScrollbarSettings settings, int contentHeight,
+                                       @NonNull Component component, @NonNull ScrollbarSettings settings, int contentHeight, boolean fixedScrollerHeight,
                                        @NonNull DoubleConsumer callback) {
         super(position.x().get(), position.y().get(), width, height, component, settings);
 
@@ -56,6 +64,7 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
         this.accessoryScreen = (IAccessoryScreen) screen;
         this.position = position;
         this.contentHeight = contentHeight;
+        this.fixedScrollerHeight = fixedScrollerHeight;
         this.callback = callback;
     }
 
@@ -65,15 +74,16 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
      * @param position desired position for the widget, will auto-adjust
      * @param width width of the widget
      * @param height height of the widget
-     * @param settings configuration options for the scrollbar, possibly see {@link AbstractScrollArea#defaultSettings(int)}
+     * @param settingsFactory factory for creating configuration options for the scrollbar, possibly see {@link AbstractScrollArea#defaultSettings(int)}
      * @param contentHeight total height of the content for this scroll area
      * @param callback a callback function reference to invoke when calling {@link #setScrollAmount(double)}.
      *                 The provided value is an integer slot index offset and not the raw scroll amount
      */
     public ExtensionRelativeScrollArea(@NonNull AbstractContainerScreen<?> screen, @NonNull LazyPosition position, int width, int height,
-                                       @NonNull ScrollbarSettings settings, int rowHeight, int contentHeight, @NonNull IntConsumer callback) {
-        this(screen, position, width, height, CommonComponents.EMPTY, settings, contentHeight, scrollAmount ->
-                callback.accept((int) Math.round(scrollAmount / rowHeight)));
+                                       @NonNull SettingsFactory settingsFactory, int rowHeight, int contentHeight, boolean fixedScrollerHeight,
+                                       @NonNull IntConsumer callback) {
+        this(screen, position, width, height, CommonComponents.EMPTY, settingsFactory.construct(width, rowHeight), contentHeight, fixedScrollerHeight,
+                scrollAmount -> callback.accept((int) Math.round(scrollAmount / rowHeight)));
     }
 
     /**
@@ -88,9 +98,9 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
      *                 The provided value is an integer slot index offset and not the raw scroll amount
      */
     public ExtensionRelativeScrollArea(@NonNull AbstractContainerScreen<?> screen, @NonNull LazyPosition position, int width, int visibleRows,
-                                       @NonNull SettingsFactory settingsFactory, int rowHeight, @NonNull IntConsumer callback) {
-        this(screen, position, width, visibleRows * rowHeight, settingsFactory.construct(width, rowHeight), rowHeight, rowHeight * visibleRows,
-                callback);
+                                       int totalRows, @NonNull SettingsFactory settingsFactory, int rowHeight, boolean fixedScrollerHeight,
+                                       @NonNull IntConsumer callback) {
+        this(screen, position, width, visibleRows * rowHeight, settingsFactory, rowHeight, totalRows * rowHeight, fixedScrollerHeight, callback);
     }
 
     @Override
@@ -100,16 +110,6 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
         }
 
         return super.mouseClicked(event, doubleClick);
-    }
-
-    @Override
-    protected int scrollBarX() {
-        return super.scrollBarX() + 2;
-    }
-
-    @Override
-    public int scrollBarY() {
-        return super.scrollBarY() + 2;
     }
 
     @Override
@@ -123,33 +123,10 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
         return contentHeight;
     }
 
+    // todo: remove the access widener entries for this (scrollbarSettings & scrolling)
     @Override
     protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        if (scrollable()) {
-            int scrollbarX = scrollBarX();
-            int scrollerHeight = scrollerHeight();
-
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarSettings.backgroundSprite(), scrollbarX, getY(), width, height);
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarSettings.scrollerSprite(), scrollbarX,  scrollBarY(), scrollbarWidth(), scrollerHeight);
-            if (isOverScrollbar(mx, my)) {
-                if (scrolling) {
-                    gui.requestCursor(CursorTypes.RESIZE_NS);
-                } else {
-                    gui.requestCursor(CursorTypes.POINTING_HAND);
-                }
-            }
-        } else if (scrollbarSettings.disabledScrollerSprite() != null) {
-            int scrollbarX = scrollBarX();
-            int scrollerHeight = scrollerHeight();
-
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarSettings.backgroundSprite(), scrollbarX, getY(), width, height);
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, scrollbarSettings.disabledScrollerSprite(), scrollbarX, getY(), scrollbarWidth() - 2,
-                    scrollerHeight - 2);
-
-            if (isOverScrollbar(mx, my)) {
-                gui.requestCursor(CursorTypes.NOT_ALLOWED);
-            }
-        }
+        extractScrollbar(gui, mx, my);
     }
 
     @Override
@@ -162,8 +139,32 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
     }
 
     @Override
+    public boolean isActive() {
+        if (super.isActive()) {
+            return !OhmegaClientConfig.getData().alwaysRenderScrollbar().get();
+        }
+
+        return false;
+    }
+
+    @Override
     protected void updateWidgetNarration(@NonNull NarrationElementOutput output) {
         defaultButtonNarrationText(output);
+    }
+
+    /**
+     * Extracts an outlined background sprite to be rendered below the scroll area
+     * @param gui bundled graphics extractor instance
+     * @param extension the accessory screen extension instance, used to convert from screen coordinates to accessory extension-relative coordinates
+     * @apiNote This method is separate from others as to maintain the validity of the {@link #width} and {@link #height} variables
+     */
+    public void extractOutlinedBackground(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
+        if (visible) {
+            IntIntPair localPosition = extension.convertToLocalCoordinates(getX() - 1, getY() - 1);
+
+            gui.blitSprite(RenderPipelines.GUI_TEXTURED, OUTLINED_BACKGROUND_SPRITE, localPosition.firstInt(), localPosition.secondInt(), width + 2,
+                    height + 2);
+        }
     }
 
     @FunctionalInterface

@@ -96,7 +96,7 @@ mod = "1.6.0-beta.20"
 
 
 # Plugin
-plugin-common-fabricLoom            = "1.19-SNAPSHOT"
+plugin-common-fabricLoom            = "1.20-SNAPSHOT"
 plugin-common-utility-modPublish    = "2.2.1"
 plugin-platform-forge-fg            = "7.0.41"
 plugin-platform-neoforge-mdg        = "2.0.148"

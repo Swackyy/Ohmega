@@ -34,22 +34,21 @@ abstract class ScreenMixin extends AbstractContainerEventHandler implements Rend
             AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
 
             if (extension != null && accessoryScreen.isAccessoryExtensionVisible() && (Object) screen instanceof AbstractContainerScreen<?> containerScreen) {
-                Matrix3x2fStack pose = gui.pose();
-
-                pose.pushMatrix();
-
-                LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
-
-                pose.translate(
-                        position.x().get() + containerScreen.leftPos,
-                        position.y().get() + containerScreen.topPos);
-
                 if (!OhmegaClientHooks.extensionExtractPre(gui, extension)) {
+
+                    Matrix3x2fStack pose = gui.pose();
+
+                    pose.pushMatrix();
+
+                    LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
+
+                    pose.translate(
+                            position.x().get() + containerScreen.leftPos,
+                            position.y().get() + containerScreen.topPos);
                     extension.extractExtension(gui);
                     OhmegaClientHooks.extensionExtractPost(gui, extension);
+                    pose.popMatrix();
                 }
-
-                pose.popMatrix();
             }
         }
     }

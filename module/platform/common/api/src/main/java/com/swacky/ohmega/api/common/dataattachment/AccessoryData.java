@@ -341,52 +341,54 @@ public final class AccessoryData {
     public void tick(@NonNull LivingEntity entity) {
         int size = size();
 
-        // Server only variables
-        ServerLevel level;
-        IntList indexes = null;
-        List<ItemStack> stacks = null;
+        if (size > 0) {
+            // Server only variables
+            ServerLevel level;
+            IntList indexes = null;
+            List<ItemStack> stacks = null;
 
-        if (entity.level() instanceof ServerLevel serverLevel) {
-            level = serverLevel;
-        } else {
-            level = null;
-        }
+            if (entity.level() instanceof ServerLevel serverLevel) {
+                level = serverLevel;
+            } else {
+                level = null;
+            }
 
-        for (int i = 0; i < size; i++) {
-            ItemStack stack = entries.get(i).getStack();
+            for (int i = 0; i < size; i++) {
+                ItemStack stack = entries.get(i).getStack();
 
-            if (!stack.isEmpty()) {
-                Item item = stack.getItem();
-                Accessory accessory = Accessories.get(item);
+                if (!stack.isEmpty()) {
+                    Item item = stack.getItem();
+                    Accessory accessory = Accessories.get(item);
 
-                if (accessory != null) {
-                    if (accessory.preferInventoryTick(stack)) {
-                        if (level != null) {
-                            item.inventoryTick(stack, level, entity, null);
-                        }
-                    } else {
-                        accessory.accessoryTick(entity, stack);
-                    }
-
-                    if (level != null && accessory.autoSync(stack) && tickIndex > 0) {
-                        byte operand = accessory.autoSyncModulo(stack);
-
-                        if (operand != 0 && tickIndex % operand == 0) {
-                            if (indexes == null) {
-                                indexes = new IntArrayList(size);
-                                stacks = new ArrayList<>(size);
+                    if (accessory != null) {
+                        if (accessory.preferInventoryTick(stack)) {
+                            if (level != null) {
+                                item.inventoryTick(stack, level, entity, null);
                             }
+                        } else {
+                            accessory.accessoryTick(entity, stack);
+                        }
 
-                            indexes.add(i);
-                            stacks.add(stack);
+                        if (level != null && accessory.autoSync(stack) && tickIndex > 0) {
+                            byte operand = accessory.autoSyncModulo(stack);
+
+                            if (operand != 0 && tickIndex % operand == 0) {
+                                if (indexes == null) {
+                                    indexes = new IntArrayList(size);
+                                    stacks = new ArrayList<>(size);
+                                }
+
+                                indexes.add(i);
+                                stacks.add(stack);
+                            }
                         }
                     }
                 }
             }
-        }
 
-        if (indexes != null) {
-            sendPacketToAll(level, new SyncStacksPacket(entity.getId(), indexes.toIntArray(), stacks, true));
+            if (indexes != null) {
+                sendPacketToAll(level, new SyncStacksPacket(entity.getId(), indexes.toIntArray(), stacks, true));
+            }
         }
 
         tickIndex++;
