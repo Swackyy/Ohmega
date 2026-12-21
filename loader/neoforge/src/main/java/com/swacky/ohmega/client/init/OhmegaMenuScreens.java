@@ -10,23 +10,21 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jspecify.annotations.NonNull;
 
-import java.util.function.Supplier;
-
 public final class OhmegaMenuScreens {
-    private static final DeferredClientRegister.MenuScreen MENUS = new DeferredClientRegister.MenuScreen(OhmegaCommon.MODID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(OhmegaCommon.MODID);
 
-    public static final Supplier<MenuScreens.ScreenConstructor<AccessoryInventoryMenu, AccessoryInventoryScreen>> ACCESSORY_INVENTORY = register(OhmegaMenusImpl.ACCESSORY_INVENTORY,
+    public static final DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.ScreenConstructor<AccessoryInventoryMenu, AccessoryInventoryScreen>> ACCESSORY_INVENTORY = register(OhmegaMenusImpl.ACCESSORY_INVENTORY,
             AccessoryInventoryScreen::new);
 
     private static <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.@NonNull ScreenConstructor<M, @NonNull S>>  register(DeferredHolder<MenuType<?>, MenuType<M>> holder, MenuScreens.ScreenConstructor<M, @NonNull S> screenConstructor) {
-        return MENUS.registerScreen(holder, screenConstructor);
+        return MENU_SCREENS.registerScreen(holder, screenConstructor);
     }
 
     public static void register(IEventBus bus) {
-        MENUS.register(bus);
+        MENU_SCREENS.register(bus);
     }
 }

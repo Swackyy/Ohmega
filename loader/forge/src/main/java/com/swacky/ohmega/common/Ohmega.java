@@ -1,5 +1,6 @@
 package com.swacky.ohmega.common;
 
+import com.swacky.ohmega.client.init.OhmegaMenuScreens;
 import com.swacky.ohmega.common.dataattachment.AccessoryContainer;
 import com.swacky.ohmega.common.init.OhmegaDataComponentsImpl;
 import com.swacky.ohmega.common.init.OhmegaItems;
@@ -36,6 +37,7 @@ public final class Ohmega {
             OhmegaCommon.bootstrapClient();
 
             context.registerConfig(ModConfig.Type.CLIENT, OhmegaConfigImpl.Client.getSpec());
+            OhmegaMenuScreens.register(group);
         }
     }
 }

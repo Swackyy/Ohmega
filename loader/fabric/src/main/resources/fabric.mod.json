@@ -33,7 +33,7 @@
   "accessWidener": "aw.accesswidener",
   "depends": {
     "fabricloader": "${loaderFabricVRange}",
-    "minecraft": "~${mcVMin}",
+    "minecraft": ">=${mcVMin} <=${mcVMax}",
     "java": ">=${javaV}",
     "fabric-api": "*",
     "forgeconfigapiport": "${loaderFabricForgeConfigApiPortVRange}"

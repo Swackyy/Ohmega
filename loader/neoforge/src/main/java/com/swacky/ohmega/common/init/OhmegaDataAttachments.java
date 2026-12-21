@@ -16,7 +16,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.function.Supplier;
 
 public final class OhmegaDataAttachments {
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, OhmegaCommon.MODID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, OhmegaCommon.MODID);
 
     private static final IAttachmentSerializer<AccessoryContainer> SERIALIZER = new IAttachmentSerializer<>() {
         @SuppressWarnings("deprecation")
