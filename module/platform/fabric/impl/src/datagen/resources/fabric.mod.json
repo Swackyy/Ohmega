@@ -6,7 +6,7 @@
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [
-      "com.swacky.ohmega.datagen.OhmegaDataGenerationMain"
+      "net.novatores.ohmega.datagen.OhmegaDataGenerationMain"
     ]
   }
 }

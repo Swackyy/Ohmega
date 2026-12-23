@@ -11,10 +11,7 @@ plugins {
 val extraMixinConfigs: MutableList<String> = mutableListOf()
 
 extra.set("ohmegaPlatformExtraMixinConfigs", extraMixinConfigs)
-
-base {
-    archivesName.set("${modId}-${project.name}")
-}
+base.archivesName.set("${modId}-${project.name}")
 
 tasks.withType<GenerateModuleMetadata>().configureEach {
     enabled = false
@@ -112,7 +109,8 @@ if (rootDir.resolve("secrets.properties").exists()) {
         publishing {
             publications {
                 create<MavenPublication> ("maven") {
-                    groupId = "com.swacky"
+                    // See if this is needed
+                    //groupId = "net.novatores"
                     artifactId = base.archivesName.get()
 
                     from(components.getByName("java"))

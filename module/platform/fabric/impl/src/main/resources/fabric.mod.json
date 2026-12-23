@@ -17,28 +17,28 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.swacky.ohmega.common.OhmegaMain"
+      "net.novatores.ohmega.common.OhmegaMain"
     ],
     "client": [
-      "com.swacky.ohmega.client.OhmegaClientMain"
+      "net.novatores.ohmega.client.OhmegaClientMain"
     ],
     "ohmega-client-unsafe": [
-      "com.swacky.ohmega.compat.figura.client.OhmegaFiguraClientMain"
+      "net.novatores.ohmega.compat.figura.client.OhmegaFiguraClientMain"
     ],
     "ohmega-common-unsafe": [
-      "com.swacky.ohmega.compat.polymer.OhmegaPolymerMain"
+      "net.novatores.ohmega.compat.polymer.OhmegaPolymerMain"
     ],
     "figura_api": [
-      "com.swacky.ohmega.compat.figura.client.api.OhmegaFiguraClientAPIMain"
+      "net.novatores.ohmega.compat.figura.client.api.OhmegaFiguraClientAPIMain"
     ],
     "figura_event": [
-      "com.swacky.ohmega.compat.figura.client.event.OhmegaFiguraClientEventsMain"
+      "net.novatores.ohmega.compat.figura.client.event.OhmegaFiguraClientEventsMain"
     ],
     "jei_mod_plugin": [
-      "com.swacky.ohmega.compat.jei.common.OhmegaJeiMain"
+      "net.novatores.ohmega.compat.jei.common.OhmegaJeiMain"
     ],
     "rei_client": [
-      "com.swacky.ohmega.compat.rei.client.OhmegaReiClientMain"
+      "net.novatores.ohmega.compat.rei.client.OhmegaReiClientMain"
     ]
   },
   "mixins": [

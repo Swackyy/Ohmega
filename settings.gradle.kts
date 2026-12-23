@@ -30,9 +30,9 @@ rootProject.name = getProperty("mod.name")
 include("module:platform:common:api")
 include("module:platform:common:impl")
 
-val platformEnabledFabric = getProperty("platform.fabric.enabled").toBoolean()
-val platformEnabledForge = getProperty("platform.forge.enabled").toBoolean()
-val platformEnabledNeoforge = getProperty("platform.neoforge.enabled").toBoolean()
+val platformEnabledFabric: Boolean = getProperty("platform.fabric.enabled").toBoolean()
+val platformEnabledForge: Boolean = getProperty("platform.forge.enabled").toBoolean()
+val platformEnabledNeoforge: Boolean = getProperty("platform.neoforge.enabled").toBoolean()
 
 if (platformEnabledFabric) {
     include("module:platform:fabric:api")
@@ -49,7 +49,6 @@ if (platformEnabledNeoforge) {
     include("module:platform:neoforge:impl")
 }
 
-// change when Figura officially ports
 if (getProperty("compat.figura.enabled").toBoolean() && platformEnabledFabric) {
     include("module:compat:figura:common")
     include("module:compat:figura:fabric")

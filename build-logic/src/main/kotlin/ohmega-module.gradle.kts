@@ -4,7 +4,6 @@ plugins {
 
 val configurationJavaVersion: String = libs.versions.configuration.java.get()
 
-group = "com.swacky"
 version = "${libs.versions.mod.get()}-mc${libs.versions.minecraft.asProvider().get()}"
 
 java {

@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.swacky.ohmega.api.mixin",
+  "package": "net.novatores.ohmega.api.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
   ],
