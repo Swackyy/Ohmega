@@ -109,8 +109,6 @@ if (rootDir.resolve("secrets.properties").exists()) {
         publishing {
             publications {
                 create<MavenPublication> ("maven") {
-                    // See if this is needed
-                    //groupId = "net.novatores"
                     artifactId = base.archivesName.get()
 
                     from(components.getByName("java"))
