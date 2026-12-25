@@ -32,12 +32,12 @@ import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
 import net.novatores.ohmega.api.client.network.OhmegaClientNetworking;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderStateData;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderers;
-import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.AccessoryScreens;
 import net.novatores.ohmega.api.client.screen.IAccessoryScreen;
-import net.novatores.ohmega.api.client.screen.IEntityRenderingExtension;
 import net.novatores.ohmega.api.client.screen.IEntityRenderingScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
+import net.novatores.ohmega.api.client.screen.WrappedEntityRenderingExtension;
 import net.novatores.ohmega.api.client.util.OhmegaClientUtil;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
@@ -70,15 +70,17 @@ import java.util.function.Consumer;
 
 public final class ClientCallbacks {
     public static void applyEntityInInventoryTranslation(EntityRenderState state, Quaternionf rotation) {
-        if (
-                AccessoryScreens.getEffectiveScreen() instanceof IAccessoryScreen accessoryScreen &&
-                accessoryScreen.getAccessoryExtension() instanceof IEntityRenderingExtension extension &&
-                extension.isEntityFlipped() &&
-                state instanceof LivingEntityRenderState livingState) {
-            livingState.bodyRot = -livingState.bodyRot;
-            livingState.yRot = -livingState.yRot;
+        Screen screen = AccessoryScreens.getEffectiveScreen();
 
-            rotation.rotationX((float) Math.PI);
+        if (screen instanceof IAccessoryScreen accessoryScreen && screen instanceof IEntityRenderingScreen) {
+            WrappedEntityRenderingExtension extension = accessoryScreen.getAccessoryExtensionOrThrow().getEntityRendering();
+
+            if (extension.isEntityRendering() && extension.isEntityFlipped() && state instanceof LivingEntityRenderState livingState) {
+                livingState.bodyRot = -livingState.bodyRot;
+                livingState.yRot = -livingState.yRot;
+
+                rotation.rotationX((float) Math.PI);
+            }
         }
     }
 
@@ -125,11 +127,7 @@ public final class ClientCallbacks {
     public static boolean onKeyPressedInMenu(AbstractContainerScreen<?> screen, KeyEvent event) {
         if (OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY.matches(event)) {
             if (screen instanceof IAccessoryScreen accessoryScreen) {
-                AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
-
-                if (extension != null) {
-                    extension.setVisible(false);
-                }
+                accessoryScreen.getAccessoryExtensionOrThrow().setVisible(false);
             }
 
             return true;
@@ -165,7 +163,7 @@ public final class ClientCallbacks {
         }
     }
 
-    @SuppressWarnings({"DataFlowIssue", "ConditionCoveredByFurtherCondition"})
+    @SuppressWarnings("ConstantValue")
     public static void onKeyInput(KeyEvent event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
@@ -191,10 +189,8 @@ public final class ClientCallbacks {
 
                         gui.setScreen(screen);
 
-                        AccessoryScreenExtension<?> extension = ((IAccessoryScreen) screen).getAccessoryExtension();
-
-                        if (extension != null) {
-                            extension.setVisible(true);
+                        if (screen instanceof IAccessoryScreen accessoryScreen) {
+                            accessoryScreen.getAccessoryExtensionOrThrow().setVisible(true);
                         }
                     }
                 }
@@ -239,7 +235,7 @@ public final class ClientCallbacks {
                     }
                 }
             } else {
-                if (!(screen instanceof EditUiScreen) && screen instanceof IAccessoryScreen && OhmegaKeyMappings.OPEN_EDIT_UI.matches(event) && !(screen.getFocused() instanceof EditBox)) {
+                if (screen instanceof IAccessoryScreen && OhmegaKeyMappings.OPEN_EDIT_UI.matches(event) && !(screen.getFocused() instanceof EditBox)) {
                     gui.setScreen(new EditUiScreen(screen, player));
                 }
             }
@@ -248,31 +244,31 @@ public final class ClientCallbacks {
 
     public static void onPostScreenInit(Screen screen, Consumer<AbstractWidget> consumer) {
         if (screen instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
+            WrappedAccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtensionOrThrow();
+            ArrayList<@NonNull AccessorySlot> slots = extension.getMenuExtension().getAccessoryMenu().getSlots();
+            ButtonStyle style = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObjectOrThrow();
+            AbstractContainerScreen<?> containerScreen = extension.getScreen();
 
-            if (extension != null) {
-                ButtonStyle style = OhmegaClientConfig.getData().toggleExtensionButtonStyle().getObjectOrThrow();
-                AbstractContainerScreen<?> containerScreen = extension.getScreen();
+            if (slots != null && !slots.isEmpty() && style != ButtonStyle.HIDDEN) {
+                Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
+                        accessoryScreen, style);
+                style = pair.first();
 
-                ArrayList<@NonNull AccessorySlot> slots = extension.getMenuExtension().getAccessoryMenu().getSlots();
-
-                if (slots != null && !slots.isEmpty() && style != ButtonStyle.HIDDEN) {
-                    Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
-                            accessoryScreen, style);
-                    style = pair.first();
-
-                    if (style != ButtonStyle.HIDDEN) {
-                        consumer.accept(new ToggleExtensionButton(containerScreen, extension, style, pair.second()));
-                    }
+                if (style != ButtonStyle.HIDDEN) {
+                    consumer.accept(new ToggleExtensionButton(containerScreen, extension, style, pair.second()));
                 }
-
-                if (screen instanceof IEntityRenderingScreen entityRenderingScreen &&
-                        extension instanceof IEntityRenderingExtension entityRenderingExtension) {
-                    consumer.accept(new FlipEntityButton(containerScreen, entityRenderingScreen.getFlipEntityButtonPosition(), entityRenderingExtension));
-                }
-
-                AccessoryScreens.doExtensionInit(screen, extension, consumer);
             }
+
+            if (screen instanceof IEntityRenderingScreen entityRenderingScreen) {
+                WrappedEntityRenderingExtension entityRenderingExtension = extension.getEntityRendering();
+
+                if (entityRenderingExtension.isEntityRendering()) {
+                    consumer.accept(new FlipEntityButton(containerScreen, entityRenderingScreen.getFlipEntityButtonPosition(),
+                            entityRenderingExtension.unwrapOrThrow()));
+                }
+            }
+
+            AccessoryScreens.doExtensionInit(extension, consumer);
         }
     }
 

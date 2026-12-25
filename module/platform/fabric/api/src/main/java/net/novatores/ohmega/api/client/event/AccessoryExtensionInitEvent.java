@@ -3,6 +3,7 @@ package net.novatores.ohmega.api.client.event;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import org.jspecify.annotations.NonNull;
 
 public final class AccessoryExtensionInitEvent {
@@ -15,7 +16,7 @@ public final class AccessoryExtensionInitEvent {
                 }
         );
 
-        void process(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        void process(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
     }
 
     public interface Pre {
@@ -31,6 +32,6 @@ public final class AccessoryExtensionInitEvent {
             }
         );
 
-        boolean process(@NonNull AccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        boolean process(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
     }
 }

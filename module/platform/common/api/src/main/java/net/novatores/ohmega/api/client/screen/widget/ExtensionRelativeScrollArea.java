@@ -14,6 +14,7 @@ import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.IAccessoryScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.common.Ohmega;
 import org.jspecify.annotations.NonNull;
 
@@ -158,7 +159,7 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
      * @param extension the accessory screen extension instance, used to convert from screen coordinates to accessory extension-relative coordinates
      * @apiNote This method is separate from others as to maintain the validity of the {@link #width} and {@link #height} variables
      */
-    public void extractOutlinedBackground(@NonNull GuiGraphicsExtractor gui, @NonNull AccessoryScreenExtension<?> extension) {
+    public void extractOutlinedBackground(@NonNull GuiGraphicsExtractor gui, @NonNull WrappedAccessoryScreenExtension<?> extension) {
         if (visible) {
             IntIntPair localPosition = extension.convertToLocalCoordinates(getX() - 1, getY() - 1);
 

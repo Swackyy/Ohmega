@@ -22,7 +22,6 @@ import net.novatores.ohmega.client.menu.DefaultMenuExtension;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Ohmega's default accessory screen extension implementation
@@ -56,7 +55,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     }
 
     @Override
-    public void initExtension(WidgetAdder adder) {
+    public void initExtension(@NonNull WidgetAdder adder) {
         Player player = menuExtension.getPlayer();
         size = OhmegaDataAttachments.getData(player).size();
         OhmegaClientConfig.Data data = OhmegaClientConfig.getData();
@@ -155,7 +154,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     }
 
     @Override
-    public @NonNull List<Rect2i> getRects() {
+    public @NonNull ArrayList<@NonNull Rect2i> getRects() {
         return rects;
     }
 

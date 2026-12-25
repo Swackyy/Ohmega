@@ -114,7 +114,8 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     public BooleanBooleanPair keybindUse(Player player, ItemStack stack) {
         MutableBoolean shouldSynchronise = new MutableBoolean(false);
 
-        return BooleanBooleanPair.of(AccessoryUseEvent.BUS.post(new AccessoryUseEvent(player, stack, shouldSynchronise)), shouldSynchronise.booleanValue());
+        return BooleanBooleanPair.of(AccessoryUseEvent.BUS.post(new AccessoryUseEvent(player, stack, shouldSynchronise)),
+                shouldSynchronise.booleanValue());
     }
 
     @Override

@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * An immutable decorator class for {@link IAccessory} that wraps functions with corresponding event invocations.
- * Every accessory will be wrapped with this class.
+ * Every accessory will be wrapped with this class
  * @apiNote This is not the accessory interface, but a wrapper class for it that is mostly handled internally by Ohmega,
  * you'll want to use {@link IAccessory} instead if creating an accessory
  */
@@ -20,17 +20,6 @@ public final class Accessory implements IAccessory {
 
     Accessory(@NonNull IAccessory inner) {
         this.inner = inner;
-    }
-
-    /**
-     * Retrieve the internally wrapped raw {@link IAccessory} instance stored within this wrapper
-     * @return the wrapped {@link IAccessory} instance stored within this class
-     * @apiNote Do not use this unless you have good reason.
-     * The decision of exposing the wrapped object instead of simply overriding {@link Object#equals(Object)} was to give developers
-     * more versatility with the API, such as for checking if other accessories are subclasses of this (wrapped) one
-     */
-    public @NonNull IAccessory unwrap() {
-        return inner;
     }
 
     @Override
@@ -124,5 +113,16 @@ public final class Accessory implements IAccessory {
     @Override
     public boolean isPiglinSafe(@NonNull ItemStack stack) {
         return OhmegaHooks.isPiglinSafe(stack, inner.isPiglinSafe(stack));
+    }
+
+    /**
+     * Retrieve the internally wrapped raw {@link IAccessory} instance stored within this wrapper
+     * @return the wrapped {@link IAccessory} instance stored within this class
+     * @apiNote Do not use this unless you have good reason.
+     * The decision of exposing the wrapped object instead of simply overriding {@link Object#equals(Object)} was to give developers
+     * more versatility with the API, such as for checking if other accessories are subclasses of this (wrapped) one
+     */
+    public @NonNull IAccessory unwrap() {
+        return inner;
     }
 }

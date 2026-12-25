@@ -7,6 +7,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.novatores.ohmega.api.client.OhmegaClient;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
@@ -81,19 +82,21 @@ public final class AccessoryExtensions {
             return fallbackCandidate.menuFactory.construct(menu, player);
         }
 
-        throw new NullPointerException("Could not find menu factory with ID '" + rawId + "' or the default fallback with ID '" + OhmegaClient.DEFAULT_EXTENSION_ID + '\'');
+        throw new NullPointerException("Could not find menu factory with ID '" + rawId + "' or the default fallback with ID '" +
+                OhmegaClient.DEFAULT_EXTENSION_ID + '\'');
     }
 
     @SuppressWarnings("unchecked")
-    private static <T extends AccessoryMenuExtension> @Nullable AccessoryScreenExtension<@NonNull T> internalConstructScreenExtension(
+    private static <T extends AccessoryMenuExtension> @Nullable WrappedAccessoryScreenExtension<@NonNull T> internalConstructScreenExtension(
             @Nullable FactoryPair<?> pair, @NonNull AbstractContainerScreen<?> screen, @NonNull T menuExtension, @NonNull String id) {
         if (pair != null) {
             AccessoryScreenExtension.Factory<?> factoryCandidate = pair.screenFactory;
 
             try {
-                return ((AccessoryScreenExtension.Factory<T>) factoryCandidate).construct(screen, menuExtension);
+                return new WrappedAccessoryScreenExtension<>(((AccessoryScreenExtension.Factory<T>) factoryCandidate).construct(screen, menuExtension));
             } catch (ClassCastException e) {
-                throw new RuntimeException("Screen extension registered with ID '" + id + "' is not assignable to " + menuExtension.getClass().getSimpleName(), e);
+                throw new RuntimeException("Screen extension registered with ID '" + id + "' is not assignable to " +
+                        menuExtension.getClass().getSimpleName(), e);
             }
         }
 
@@ -101,27 +104,28 @@ public final class AccessoryExtensions {
     }
 
     @ApiStatus.Internal
-    public static <T extends AccessoryMenuExtension> @NonNull AccessoryScreenExtension<@NonNull T> constructActiveScreenExtension(
+    public static <T extends AccessoryMenuExtension> @NonNull WrappedAccessoryScreenExtension<@NonNull T> constructActiveScreenExtension(
             @NonNull AbstractContainerScreen<?> screen, @NonNull T menuExtension) {
         String rawId = OhmegaClientConfig.getData().accessoryExtensionId().getObjectOrThrow();
         Identifier id = Identifier.tryParse(rawId);
 
         if (id != null) {
-            AccessoryScreenExtension<@NonNull T> candidate = internalConstructScreenExtension(EXTENSIONS.get(id), screen, menuExtension, rawId);
+            WrappedAccessoryScreenExtension<@NonNull T> candidate = internalConstructScreenExtension(EXTENSIONS.get(id), screen, menuExtension, rawId);
 
             if (candidate != null) {
                 return candidate;
             }
         }
 
-        AccessoryScreenExtension<@NonNull T> fallbackCandidate = internalConstructScreenExtension(
+        WrappedAccessoryScreenExtension<@NonNull T> fallbackCandidate = internalConstructScreenExtension(
                 EXTENSIONS.get(OhmegaClient.DEFAULT_EXTENSION_ID), screen, menuExtension, rawId);
 
         if (fallbackCandidate != null) {
             return fallbackCandidate;
         }
 
-        throw new NullPointerException("Could not find screen factory with ID '" + rawId + "' or the default fallback with ID '" + OhmegaClient.DEFAULT_EXTENSION_ID + '\'');
+        throw new NullPointerException("Could not find screen factory with ID '" + rawId + "' or the default fallback with ID '" +
+                OhmegaClient.DEFAULT_EXTENSION_ID + '\'');
     }
 
     private record FactoryPair<T extends AccessoryMenuExtension>(

@@ -23,12 +23,12 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
 import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
-import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.AccessoryScreens;
 import net.novatores.ohmega.api.client.screen.IAccessoryScreen;
 import net.novatores.ohmega.api.client.screen.IEmbeddingScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.widget.IEditUiElement;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
@@ -49,7 +49,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
 
     private final Screen parentScreen;
     private final AbstractContainerScreen<?> embeddedScreen;
-    private final AccessoryScreenExtension<?> screenExtension;
+    private final WrappedAccessoryScreenExtension<?> screenExtension;
     private final AccessoryMenuExtension menuExtension;
     private final boolean originalVisibility;
     private final long startMillis;
@@ -90,19 +90,11 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
         }
 
         IAccessoryScreen accessoryScreen = (IAccessoryScreen) this.embeddedScreen;
-        this.screenExtension = accessoryScreen.getAccessoryExtension();
-
-        if (this.screenExtension != null) {
-            this.menuExtension = screenExtension.getMenuExtension();
-            this.originalVisibility = this.screenExtension.isVisible();
-
-            this.screenExtension.setVisible(true);
-        } else {
-            this.menuExtension = null;
-            this.originalVisibility = false;
-        }
-
-        startMillis = Util.getMillis();
+        this.screenExtension = accessoryScreen.getAccessoryExtensionOrThrow();
+        this.menuExtension = this.screenExtension.getMenuExtension();
+        this.originalVisibility = this.screenExtension.isVisible();
+        this.screenExtension.setVisible(true);
+        this.startMillis = Util.getMillis();
     }
 
     private void extractHighlight(GuiGraphicsExtractor gui, IEditUiElement element, double mx, double my) {
@@ -268,7 +260,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
         mutatedElements.add(element);
 
         this.element = element;
-        snapLines = element.getSnapLines(embeddedScreen, screenExtension);
+        snapLines = element.getSnapLines(screenExtension);
         recordNudgeHistory = true;
         LazyPosition position = element.getElementPosition();
         previousSetX = position.x().get();

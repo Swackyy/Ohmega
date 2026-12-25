@@ -8,7 +8,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.novatores.ohmega.api.client.config.ButtonStyle;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
-import net.novatores.ohmega.api.client.event.OhmegaClientHooks;
 import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
 import net.novatores.ohmega.api.client.ui.AccessoryExtensions;
 import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
@@ -94,9 +93,10 @@ public final class AccessoryScreens {
      * @param accessoryScreen cast version of the {@code screen} to {@link IAccessoryScreen}
      * @return the screen extension that has been attached to the given {@link IAccessoryScreen}
      */
-    public static AccessoryScreenExtension<?> attachExtension(
-            @NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryMenuExtension menuExtension, @NonNull IAccessoryScreen accessoryScreen) {
-        AccessoryScreenExtension<?> extension = AccessoryExtensions.constructActiveScreenExtension(screen, menuExtension);
+    public static WrappedAccessoryScreenExtension<?> attachExtension(@NonNull AbstractContainerScreen<?> screen,
+                                                                     @NonNull AccessoryMenuExtension menuExtension,
+                                                                     @NonNull IAccessoryScreen accessoryScreen) {
+        WrappedAccessoryScreenExtension<?> extension = AccessoryExtensions.constructActiveScreenExtension(screen, menuExtension);
 
         accessoryScreen.setAccessoryExtension(extension);
         return extension;
@@ -104,27 +104,14 @@ public final class AccessoryScreens {
 
     /**
      * Initialises certain fields and other data that would usually be performed in {@link Screen#init()}
-     * @param screen parent screen
      * @param extension the {@link AccessoryScreenExtension} attached to the parent screen
      * @param consumer a callback used to add widgets to the parent screen
      */
-    public static void doExtensionInit(
-            @NonNull Screen screen, @NonNull AccessoryScreenExtension<?> extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
+    public static void doExtensionInit(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
         ArrayList<AbstractWidget> overlayWidgets = extension.getOverlayWidgets();
 
         overlayWidgets.clear();
-
-        AccessoryScreenExtension.WidgetAdder adder = new AccessoryScreenExtension.WidgetAdder(extension, consumer);
-
-        if (!OhmegaClientHooks.extensionInitPre(extension, adder)) {
-            extension.initExtension(adder);
-
-            for (AbstractWidget widget : overlayWidgets) {
-                screen.addWidget(widget);
-            }
-
-            OhmegaClientHooks.extensionInitPost(extension, adder);
-        }
+        extension.initExtension(new AccessoryScreenExtension.WidgetAdder(extension, consumer));
     }
 
     /**
@@ -190,7 +177,7 @@ public final class AccessoryScreens {
         if (menuExtension != null) {
             applySlotOffsets(accessoryMenu, accessoryScreen);
 
-            AccessoryScreenExtension<?> extension = attachExtension(screen, menuExtension, accessoryScreen);
+            WrappedAccessoryScreenExtension<?> extension = attachExtension(screen, menuExtension, accessoryScreen);
 
             if (OhmegaClientConfig.getData().compatibilityMode().get() && accessoryScreen.isAccessoryExtensionVisible()) {
                 screen.imageWidth += extension.getExtraWidth();
@@ -208,12 +195,7 @@ public final class AccessoryScreens {
             IAccessoryScreen accessoryScreen = AccessoryScreens.assertImplementation(screen);
 
             AccessoryScreens.applySlotOffsets(accessoryMenu, accessoryScreen);
-
-            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
-
-            if (extension != null) {
-                doExtensionInit(screen, extension, screen::addRenderableWidget);
-            }
+            doExtensionInit(accessoryScreen.getAccessoryExtensionOrThrow(), screen::addRenderableWidget);
         }
 
         OhmegaKeyMappings.reloadRegisteredKeybinds(Minecraft.getInstance().options::load);

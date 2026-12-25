@@ -20,20 +20,19 @@ import org.jspecify.annotations.Nullable;
  * failing to call them may cause your screen to not have an extension applied
  */
 public interface IAccessoryScreen {
-    // todo: use the below possibly-throwing method instead in place of this elsewhere
     /**
-     * Retrieve the accessory extension bound to this screen.
+     * Retrieve the (nullable) accessory extension bound to this screen.
      * @return bound accessory extension
      * @apiNote If using this, you should almost always check for nullability
      */
-    @Nullable AccessoryScreenExtension<?> getAccessoryExtension();
+    @Nullable WrappedAccessoryScreenExtension<?> getAccessoryExtension();
 
     /**
      * Retrieve the (non-null) accessory extension bound to this screen or throws if {@code null}
      * @return bound accessory extension
      */
-    default @NonNull AccessoryScreenExtension<?> getAccessoryExtensionOrThrow() {
-        AccessoryScreenExtension<?> extension = getAccessoryExtension();
+    default @NonNull WrappedAccessoryScreenExtension<?> getAccessoryExtensionOrThrow() {
+        WrappedAccessoryScreenExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension;
@@ -47,7 +46,7 @@ public interface IAccessoryScreen {
      * This is called in {@link AccessoryScreens#onConstruct(AbstractContainerScreen)} (which you should be calling) for you
      * @param extension accessory extension to set to
      */
-    void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension);
+    void setAccessoryExtension(@NonNull WrappedAccessoryScreenExtension<?> extension);
 
     /**
      * The position, relative to {@link AbstractContainerScreen#leftPos}, where the extension will be placed.
@@ -71,13 +70,7 @@ public interface IAccessoryScreen {
      * @return {@code true} if the accessory extension should be displayed, {@code false} otherwise
      */
     default boolean isAccessoryExtensionVisible() {
-        AccessoryScreenExtension<?> extension = getAccessoryExtension();
-
-        if (extension != null) {
-            return extension.isVisible() && areAccessoryExtensionWidgetsVisible();
-        }
-
-        return false;
+        return getAccessoryExtensionOrThrow().isVisible() && areAccessoryExtensionWidgetsVisible();
     }
 
     /**
@@ -85,12 +78,6 @@ public interface IAccessoryScreen {
      * @return {@code true} if extension widgets should be rendered, {@code false} otherwise
      */
     default boolean areAccessoryExtensionWidgetsVisible() {
-        AccessoryScreenExtension<?> extension = getAccessoryExtension();
-
-        if (extension != null) {
-            return extension.areWidgetsVisible();
-        }
-
-        return false;
+        return getAccessoryExtensionOrThrow().areWidgetsVisible();
     }
 }

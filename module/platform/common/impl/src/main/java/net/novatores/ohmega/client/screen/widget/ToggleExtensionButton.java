@@ -1,5 +1,6 @@
 package net.novatores.ohmega.client.screen.widget;
 
+import com.google.common.collect.Lists;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -10,12 +11,13 @@ import net.novatores.ohmega.api.client.config.ButtonStyle;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.widget.ExtensionScreenButton;
 import net.novatores.ohmega.api.client.screen.widget.IEditUiElement;
 import net.novatores.ohmega.api.client.util.OhmegaClientUtil;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public final class ToggleExtensionButton extends ExtensionScreenButton implements IEditUiElement {
     public static final String TRANSLATION_KEY = OhmegaClientUtil.widgetTranslationKey("toggle_extension");
@@ -48,13 +50,13 @@ public final class ToggleExtensionButton extends ExtensionScreenButton implement
     }
 
     @Override
-    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
+    public @NonNull ArrayList<@NonNull SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
         for (Renderable renderable : screen.renderables) {
             if (renderable instanceof ImageButton button && button.sprites == RecipeBookComponent.RECIPE_BUTTON_SPRITES) {
                 int x = button.getX();
                 int y = button.getY();
 
-                return List.of(
+                return Lists.newArrayList(
                         new SnapLine(true, x),
                         new SnapLine(false, y),
                         new SnapLine(true, x + button.getWidth() - 1),
@@ -62,6 +64,6 @@ public final class ToggleExtensionButton extends ExtensionScreenButton implement
             }
         }
 
-        return List.of();
+        return new ArrayList<>();
     }
 }

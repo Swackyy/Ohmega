@@ -17,7 +17,8 @@ abstract class FabricClientEntrypointMixin {
             method = "onInitializeClient -> *(Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;II)V",
             at = @At(
                     value = "HEAD"))
-    private static void onInitializeClient(Minecraft client, Screen screen, int scaledWidth, int scaledHeight, CallbackInfo ci, @Local(argsOnly = true) LocalRef<Screen> screenLocalRef) {
+    private static void onInitializeClient(Minecraft client, Screen screen, int scaledWidth, int scaledHeight, CallbackInfo ci,
+                                           @Local(argsOnly = true) LocalRef<Screen> screenLocalRef) {
         screenLocalRef.set(AccessoryScreens.getEffectiveScreen(screen));
     }
 }

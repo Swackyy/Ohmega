@@ -1,7 +1,6 @@
 package net.novatores.ohmega.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -31,10 +30,8 @@ abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends A
                     target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
     private void extractRenderState(GuiGraphicsExtractor gui, int mx, int my, float partialTicks, CallbackInfo ci) {
         if (this instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
-
-            if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
-                for (AbstractWidget widget : extension.getOverlayWidgets()) {
+            if (accessoryScreen.isAccessoryExtensionVisible()) {
+                for (AbstractWidget widget : accessoryScreen.getAccessoryExtensionOrThrow().getOverlayWidgets()) {
                     widget.extractRenderState(gui, mx, my, partialTicks);
                 }
             }
@@ -45,15 +42,12 @@ abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends A
             method = "hasClickedOutside",
             at = @At(
                     value = "RETURN"))
-    private boolean hasClickedOutside(boolean original, @Local(name = "mx", argsOnly = true) double mx, @Local(name = "my", argsOnly = true) double my) {
+    private boolean hasClickedOutside(boolean original, double mx, double my) {
         if (original && this instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtensionOrThrow();
+            DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
 
-            if (extension != null) {
-                DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
-
-                return extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
-            }
+            return extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
         }
 
         return original;

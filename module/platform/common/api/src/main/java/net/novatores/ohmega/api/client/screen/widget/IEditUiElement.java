@@ -1,12 +1,15 @@
 package net.novatores.ohmega.api.client.screen.widget;
 
+import com.google.common.collect.Lists;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -49,11 +52,14 @@ public interface IEditUiElement {
     /**
      * Get the {@link Rect2i} shapes that this element has, used mainly in highlighting
      * @return a list of the shapes this element occupies
-     * @apiNote Calls to this will be optimised in future versions,
+     * @apiNote Enforces an {@link ArrayList} return type to optimise event wrapping,
+     * it is recommended that you use {@link Lists#newArrayList(Object[])} in place of {@link List#of(Object[])}.
+     * <p>
+     * Calls to this will be optimised in future versions,
      * until then there is a minor performance impact when the result of this method is not cached
      */
-    default @NonNull List<Rect2i> getRects() {
-        return List.of(new Rect2i(0, 0, getWidth(), getHeight()));
+    default @NonNull ArrayList<@NonNull Rect2i> getRects() {
+        return Lists.newArrayList(new Rect2i(0, 0, getWidth(), getHeight()));
     }
 
     /**
@@ -66,24 +72,27 @@ public interface IEditUiElement {
      *     <li>If {@link #isExtensionRelative()} returns {@code true} and the extension is visible: the borders of the accessory extension</li>
      *     <li>Otherwise: the borders and the middle of the current screen</li>
      * </ul>
-     * @param screen parent screen
-     * @param extension the screen's {@link AccessoryScreenExtension} instance
+     * @param extension the screen's (wrapped) {@link AccessoryScreenExtension} instance
      * @return the list of {@link SnapLine}s that should be snapped to for use in magnetics
+     * @apiNote Enforces an {@link ArrayList} return type to optimise event wrapping,
+     * it is recommended that you use {@link Lists#newArrayList(Object[])} in place of {@link List#of(Object[])}.
      */
-    default @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
+    default @NonNull ArrayList<@NonNull SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
+        AbstractContainerScreen<?> screen = extension.getScreen();
+
         if (isExtensionRelative() && extension.isVisible()) {
             LazyPosition position = extension.getElementPosition();
             int x = screen.leftPos + position.x().get();
             int y = screen.topPos + position.y().get();
 
-            return List.of(
+            return Lists.newArrayList(
                     new SnapLine(true, x),
                     new SnapLine(false, y),
                     new SnapLine(true, x + extension.getWidth() - 1),
                     new SnapLine(false, y + extension.getHeight() - 1));
         }
 
-        return List.of(
+        return Lists.newArrayList(
                 new SnapLine(true, screen.width / 2),
                 new SnapLine(false, screen.height / 2),
                 new SnapLine(true, screen.leftPos),

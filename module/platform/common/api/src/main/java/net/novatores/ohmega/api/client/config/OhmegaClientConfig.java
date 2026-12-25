@@ -42,7 +42,6 @@ public final class OhmegaClientConfig {
         combinedArgs[0] = coordinate;
 
         System.arraycopy(args, 0, combinedArgs, 1, args.length);
-        // todo: change this
         return String.format(template, combinedArgs);
     }
 

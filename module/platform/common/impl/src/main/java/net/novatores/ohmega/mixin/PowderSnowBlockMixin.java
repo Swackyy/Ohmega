@@ -1,7 +1,6 @@
 package net.novatores.ohmega.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +25,7 @@ abstract class PowderSnowBlockMixin extends Block implements BucketPickup {
             at = @At(
                     value = "RETURN",
                     ordinal = 1))
-    private static boolean canEntityWalkOnPowderSnow(boolean original, @Local(argsOnly = true) Entity entity) {
+    private static boolean canEntityWalkOnPowderSnow(boolean original, Entity entity) {
         if (entity instanceof LivingEntity living) {
             for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(living).getEntries()) {
                 ItemStack stack = entry.getStack();

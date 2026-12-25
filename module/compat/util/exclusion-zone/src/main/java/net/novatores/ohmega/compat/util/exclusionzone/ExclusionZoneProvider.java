@@ -9,10 +9,10 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.novatores.ohmega.api.client.config.ButtonStyle;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
-import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.AccessoryScreens;
 import net.novatores.ohmega.api.client.screen.IAccessoryScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -23,7 +23,6 @@ import java.util.List;
 public final class ExclusionZoneProvider {
     public static List<Rect2i> getExclusionZones(AbstractContainerScreen<?> screen) {
         if (screen instanceof IAccessoryScreen accessoryScreen) {
-            AccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtension();
             ArrayList<Rect2i> rects = new ArrayList<>();
 
             // Extension toggle button
@@ -48,9 +47,10 @@ public final class ExclusionZoneProvider {
                 }
             }
 
-            if (extension != null && accessoryScreen.isAccessoryExtensionVisible()) {
+            if (accessoryScreen.isAccessoryExtensionVisible()) {
                 // Extension
-                List<Rect2i> extensionRects = extension.getRects();
+                WrappedAccessoryScreenExtension<?> extension = accessoryScreen.getAccessoryExtensionOrThrow();
+                ArrayList<@NonNull Rect2i> extensionRects = extension.getRects();
 
                 rects.ensureCapacity(rects.size() + extensionRects.size());
 

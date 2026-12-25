@@ -21,7 +21,7 @@ public interface IEntityRenderingExtension {
     /**
      * A helper method to toggle the entity flipping to the opposite of the current state
      */
-    default void toggleFlipEntity() {
+    default void toggleEntityFlipped() {
         setFlipEntity(!isEntityFlipped());
     }
 }

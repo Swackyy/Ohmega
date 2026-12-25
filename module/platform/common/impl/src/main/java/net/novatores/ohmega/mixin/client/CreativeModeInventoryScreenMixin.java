@@ -1,9 +1,9 @@
 package net.novatores.ohmega.mixin.client;
 
+import com.google.common.collect.Lists;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -21,6 +21,7 @@ import net.novatores.ohmega.api.client.screen.IMixinAccessoryScreen;
 import net.novatores.ohmega.api.client.screen.IMixinEntityRenderingScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
 import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
 import net.novatores.ohmega.api.common.menu.IAccessorySlotProvider;
@@ -34,13 +35,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
-import java.util.List;
 
 @Mixin(CreativeModeInventoryScreen.class)
 abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> implements
         IMixinAccessoryScreen, IMixinEntityRenderingScreen {
     @Unique
-    private @Nullable AccessoryScreenExtension<?> ohmega$extension = null;
+    private @Nullable WrappedAccessoryScreenExtension<?> ohmega$extension = null;
 
     @Shadow
     public static CreativeModeTab selectedTab;
@@ -54,13 +54,13 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable AccessoryScreenExtension<?> getAccessoryExtension() {
+    public @Nullable WrappedAccessoryScreenExtension<?> getAccessoryExtension() {
         return ohmega$extension;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void setAccessoryExtension(@NonNull AccessoryScreenExtension<?> extension) {
+    public void setAccessoryExtension(@NonNull WrappedAccessoryScreenExtension<?> extension) {
         ohmega$extension = extension;
     }
 
@@ -92,13 +92,8 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
     @Override
     public boolean areAccessoryExtensionWidgetsVisible() {
         // Forge complains with an interface super call
-        AccessoryScreenExtension<?> extension = getAccessoryExtension();
+        return getAccessoryExtensionOrThrow().areWidgetsVisible() && selectedTab.getType() == CreativeModeTab.Type.INVENTORY;
 
-        if (extension != null) {
-            return extension.areWidgetsVisible() && selectedTab.getType() == CreativeModeTab.Type.INVENTORY;
-        }
-
-        return false;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
@@ -111,11 +106,12 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
+    public @Nullable ArrayList<SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
+        AbstractContainerScreen<?> screen = extension.getScreen();
         int x = screen.leftPos;
         int y = screen.topPos;
 
-        return List.of(
+        return Lists.newArrayList(
                 new SnapLine(true, x + 72),
                 new SnapLine(false, y + 5),
                 new SnapLine(true, x + 105),
@@ -134,19 +130,16 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             method = "hasClickedOutside",
             at = @At(
                     value = "RETURN"))
-    private boolean hasClickedOutside(boolean original, @Local(name = "mx", argsOnly = true) double mx, @Local(name = "my", argsOnly = true) double my) {
+    private boolean hasClickedOutside(boolean original, double mx, double my) {
         if (original) {
-            AccessoryScreenExtension<?> extension = getAccessoryExtension();
+            AccessoryScreenExtension<?> extension = getAccessoryExtensionOrThrow();
+            DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
+            hasClickedOutside = extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
 
-            if (extension != null) {
-                DoubleDoublePair localPosition = extension.convertToLocalCoordinates(mx, my);
-                hasClickedOutside = extension.hasClickedOutside(localPosition.firstDouble(), localPosition.secondDouble());
-
-                return hasClickedOutside;
-            }
+            return hasClickedOutside;
         }
 
-        return original;
+        return false;
     }
 
     @WrapOperation(

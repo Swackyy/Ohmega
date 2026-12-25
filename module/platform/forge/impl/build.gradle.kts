@@ -8,7 +8,6 @@ val minecraftVersion: String = libs.versions.minecraft.asProvider().get()
 val commonImplProject: Project = commonImplProject()
 val nativeMixinConfigName: String = mixinConfigName(project)
 val apiProject: Project = apiProject()
-val nativeApiMixinConfigName: String = mixinConfigName(apiProject)
 val commonMixinConfigName: String = mixinConfigName(commonImplProject)
 
 tasks.withType<JavaCompile>().configureEach {
@@ -32,10 +31,8 @@ minecraft {
             }
 
             args("--mixin.config", nativeMixinConfigName)
-            args("--mixin.config", nativeApiMixinConfigName)
             args("--mixin.config", commonMixinConfigName)
             environment(mapOf("MOD_CLASSES" to "{source_roots}"))
-            systemProperty("eventbus.api.strictRuntimeChecks", "true")
             systemProperty("forge.enabledGameTestNamespaces", modId)
             systemProperty("mixin.debug.export", "true")
             workingDir.convention(layout.projectDirectory.dir("run"))
@@ -64,6 +61,6 @@ dependencies {
 
 tasks.named<Jar> ("jar") {
     manifest {
-        attributes(mapOf("MixinConfigs" to "$nativeMixinConfigName, $nativeApiMixinConfigName, $commonMixinConfigName"))
+        attributes(mapOf("MixinConfigs" to "$nativeMixinConfigName, $commonMixinConfigName"))
     }
 }

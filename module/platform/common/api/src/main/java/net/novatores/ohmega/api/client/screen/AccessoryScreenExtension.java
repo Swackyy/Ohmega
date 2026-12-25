@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.resources.Identifier;
@@ -21,12 +22,16 @@ import java.util.function.Consumer;
 /**
  * A way to add extra slots and functionality to the default inventory.
  * This does not override any vanilla behaviour such as inventory slots, it is purely an extension
+ * @param <T> corresponding accessory menu type
+ * @apiNote Implements {@link GuiEventListener} so you can handle input events to the extension
  */
-public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension> implements IEditUiElement {
+public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension> implements GuiEventListener, IEditUiElement {
     protected final @NonNull AbstractContainerScreen<?> screen;
     protected final @NonNull IAccessoryScreen accessoryScreen;
     protected final @NonNull T menuExtension;
     private final @NonNull ArrayList<@NonNull AbstractWidget> overlayWidgets = new ArrayList<>();
+
+    private boolean focused;
 
     /**
      * Constructs an instance of this screen extension, called internally by Ohmega.
@@ -39,6 +44,26 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
         this.screen = screen;
         this.accessoryScreen = (IAccessoryScreen) screen;
         this.menuExtension = menuExtension;
+    }
+
+    @Override
+    public void setFocused(boolean value) {
+        focused = value;
+    }
+
+    @Override
+    public boolean isFocused() {
+        return focused;
+    }
+
+    @Override
+    public @NonNull LazyPosition getElementPosition() {
+        return accessoryScreen.getAccessoryExtensionPosition();
+    }
+
+    @Override
+    public boolean isActive() {
+        return accessoryScreen.isAccessoryExtensionVisible();
     }
 
     /**
@@ -80,7 +105,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * @apiNote You should set all variables dependent on the number of accessory slots here,
      * as Ohmega will reinvoke this method when the accessory extension's slots are mutated
      */
-    public abstract void initExtension(WidgetAdder adder);
+    public abstract void initExtension(@NonNull WidgetAdder adder);
 
     /**
      * Get the width of the extension
@@ -100,14 +125,6 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * @param gui graphics extractor
      */
     public abstract void extractExtension(GuiGraphicsExtractor gui);
-
-    /**
-     * Checks if the mouse is over the accessory extension
-     * @param mx mouse x relative to the extension
-     * @param my mouse y relative to the extension
-     * @return {@code true} if the mouse is within the extension's bounds, {@code false} otherwise
-     */
-    public abstract boolean isMouseOver(double mx, double my);
 
     /**
      * Check if the player has clicked outside the accessory extension bounds.
@@ -245,32 +262,6 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
     }
 
     /**
-     * A callback from the parent screen to mouse scrolling
-     * @param mx mouse x relative to the parent screen
-     * @param my mouse y relative to the parent screen
-     * @param scrollX x-axis scroll amount
-     * @param scrollY y-axis scroll amount
-     * @return {@code true} if some scrolling action succeeded, and to "consume" the action, {@code false} otherwise
-     * @apiNote
-     * <ul>
-     *     <li>
-     *         This method is only called when {@link AbstractContainerScreen#mouseScrolled(double, double, double, double)} returns {@code false}
-     *     </li>
-     *     <li>
-     *         No checking is done to verify that the mouse is hovering over the accessory extension,
-     *         Ohmega leaves all functionality completely up to the extension's implementation
-     *     </li>
-     *     <li>
-     *         Widgets' scrolling methods are not called for {@link AbstractContainerScreen}s.
-     *         Any widgets you want to have scrolling behaviour must be called here
-     *     </li>
-     * </ul>
-     */
-    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-        return false;
-    }
-
-    /**
      * A per-extension function that determines whether the extension should be shown.
      * If you want to check this, call {@link IAccessoryScreen#isAccessoryExtensionVisible()} instead
      * @return {@code true} if the accessory extension should be displayed, {@code false} otherwise
@@ -308,21 +299,11 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
         return true;
     }
 
-    @Override
-    public final @NonNull LazyPosition getElementPosition() {
-        return accessoryScreen.getAccessoryExtensionPosition();
-    }
-
-    @Override
-    public final boolean isActive() {
-        return accessoryScreen.isAccessoryExtensionVisible();
-    }
-
     /**
      * A helper class to easily add widgets to the parent screen of the extension
      */
     public static final class WidgetAdder {
-        private final @NonNull AccessoryScreenExtension<?> extension;
+        private final @NonNull WrappedAccessoryScreenExtension<?> extension;
         private final @NonNull Consumer<@NonNull AbstractWidget> consumer;
 
         /**
@@ -330,7 +311,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
          * @param extension the accessory screen extension instance
          * @param consumer a callback to add widgets
          */
-        public WidgetAdder(@NonNull AccessoryScreenExtension<?> extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
+        public WidgetAdder(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull Consumer<@NonNull AbstractWidget> consumer) {
             this.extension = extension;
             this.consumer = consumer;
         }
@@ -350,7 +331,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
          * see {@link IAccessoryScreen#isAccessoryExtensionVisible()}
          */
         public void addOverlay(@NonNull AbstractWidget widget) {
-            extension.overlayWidgets.add(widget);
+            extension.getOverlayWidgets().add(widget);
         }
 
         /**

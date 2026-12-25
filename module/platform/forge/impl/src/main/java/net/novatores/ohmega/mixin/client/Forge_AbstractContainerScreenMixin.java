@@ -30,7 +30,7 @@ abstract class Forge_AbstractContainerScreenMixin<T extends AbstractContainerMen
         if (ClientCallbacks.onKeyPressedInMenu((AbstractContainerScreen<?>) (Object) this, event)) {
             return true;
         }
-
+        
         return handle.call(instance, key);
     }
 }

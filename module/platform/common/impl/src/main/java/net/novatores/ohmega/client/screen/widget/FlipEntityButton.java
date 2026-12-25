@@ -4,18 +4,18 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.IEntityRenderingExtension;
 import net.novatores.ohmega.api.client.screen.IEntityRenderingScreen;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
+import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.widget.ExtensionScreenButton;
 import net.novatores.ohmega.api.client.screen.widget.IEditUiElement;
 import net.novatores.ohmega.api.client.util.OhmegaClientUtil;
 import net.novatores.ohmega.api.common.Ohmega;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public final class FlipEntityButton extends ExtensionScreenButton implements IEditUiElement {
     private static final Identifier LOCATION = Ohmega.id("textures/gui/container/accessory_extension/flip_entity_button.png");
@@ -33,7 +33,7 @@ public final class FlipEntityButton extends ExtensionScreenButton implements IEd
 
     @Override
     public void onPress(@NonNull InputWithModifiers input) {
-        extension.toggleFlipEntity();
+        extension.toggleEntityFlipped();
     }
 
     @Override
@@ -47,13 +47,13 @@ public final class FlipEntityButton extends ExtensionScreenButton implements IEd
     }
 
     @Override
-    public @NonNull List<SnapLine> getSnapLines(@NonNull AbstractContainerScreen<?> screen, @NonNull AccessoryScreenExtension<?> extension) {
-        List<SnapLine> lines = ((IEntityRenderingScreen) screen).getSnapLines(screen, extension);
+    public @NonNull ArrayList<@NonNull SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
+        ArrayList<SnapLine> lines = ((IEntityRenderingScreen) screen).getSnapLines(extension);
 
         if (lines != null) {
             return lines;
         }
 
-        return IEditUiElement.super.getSnapLines(screen, extension);
+        return IEditUiElement.super.getSnapLines(extension);
     }
 }
