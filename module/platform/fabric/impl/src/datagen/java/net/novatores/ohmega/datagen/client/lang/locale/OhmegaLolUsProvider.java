@@ -437,5 +437,6 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
 
         // Misc
         builder.add(KEY_NAME, "Ohmegawd");
+        builder.add(KEY_ACCESSORY_EXTENSION, "Kit-cat Box");
     }
 }

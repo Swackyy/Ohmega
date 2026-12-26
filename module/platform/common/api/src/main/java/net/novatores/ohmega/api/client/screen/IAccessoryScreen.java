@@ -70,7 +70,7 @@ public interface IAccessoryScreen {
      * @return {@code true} if the accessory extension should be displayed, {@code false} otherwise
      */
     default boolean isAccessoryExtensionVisible() {
-        return getAccessoryExtensionOrThrow().isVisible() && areAccessoryExtensionWidgetsVisible();
+        return getAccessoryExtensionOrThrow().getMenuExtension().getAccessoryMenu().isAccessoryExtensionVisible() && areAccessoryExtensionWidgetsVisible();
     }
 
     /**

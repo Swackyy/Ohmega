@@ -437,5 +437,6 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
 
         // Misc
         builder.add(KEY_NAME, "Ohmega");
+        builder.add(KEY_ACCESSORY_EXTENSION, "Doubloon Quart'rs");
     }
 }

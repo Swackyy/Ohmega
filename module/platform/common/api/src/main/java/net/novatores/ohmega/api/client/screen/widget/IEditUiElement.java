@@ -80,7 +80,7 @@ public interface IEditUiElement {
     default @NonNull ArrayList<@NonNull SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
         AbstractContainerScreen<?> screen = extension.getScreen();
 
-        if (isExtensionRelative() && extension.isVisible()) {
+        if (isExtensionRelative() && extension.getAccessoryScreen().isAccessoryExtensionVisible()) {
             LazyPosition position = extension.getElementPosition();
             int x = screen.leftPos + position.x().get();
             int y = screen.topPos + position.y().get();

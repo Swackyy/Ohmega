@@ -181,7 +181,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     }
 
     @Override
-    public void extractExtension(GuiGraphicsExtractor gui) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
         scrollArea.extractOutlinedBackground(gui, accessoryScreen.getAccessoryExtensionOrThrow());
 
         if (size > 0) {

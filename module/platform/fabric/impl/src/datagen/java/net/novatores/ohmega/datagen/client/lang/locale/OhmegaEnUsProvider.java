@@ -429,5 +429,6 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
 
         // Misc
         builder.add(KEY_NAME, "Ohmega");
+        builder.add(KEY_ACCESSORY_EXTENSION, "Accessory Extension");
     }
 }

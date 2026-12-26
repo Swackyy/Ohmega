@@ -92,7 +92,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
         IAccessoryScreen accessoryScreen = (IAccessoryScreen) this.embeddedScreen;
         this.screenExtension = accessoryScreen.getAccessoryExtensionOrThrow();
         this.menuExtension = this.screenExtension.getMenuExtension();
-        this.originalVisibility = this.screenExtension.isVisible();
+        this.originalVisibility = accessoryScreen.isAccessoryExtensionVisible();
         this.screenExtension.setVisible(true);
         this.startMillis = Util.getMillis();
     }

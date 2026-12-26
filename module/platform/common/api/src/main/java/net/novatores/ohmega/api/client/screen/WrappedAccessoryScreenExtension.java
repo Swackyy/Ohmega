@@ -73,7 +73,7 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
     }
 
     @Override
-    public void extractExtension(GuiGraphicsExtractor gui) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
         if (!OhmegaClientHooks.extensionExtractPre(this, gui)) {
 
             Matrix3x2fStack pose = gui.pose();
@@ -83,7 +83,7 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
             LazyPosition position = accessoryScreen.getAccessoryExtensionPosition();
 
             pose.translate(position.x().get() + screen.leftPos, position.y().get() + screen.topPos);
-            inner.extractExtension(gui);
+            inner.extractRenderState(gui, mx, my, partialTicks);
             OhmegaClientHooks.extensionExtractPost(this, gui);
             pose.popMatrix();
         }

@@ -2,16 +2,21 @@ package net.novatores.ohmega.api.client.screen;
 
 import it.unimi.dsi.fastutil.doubles.DoubleDoublePair;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarratedElementType;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
 import net.novatores.ohmega.api.client.screen.widget.IEditUiElement;
 import net.novatores.ohmega.api.client.screen.widget.ToggleVisibilityButton;
 import net.novatores.ohmega.api.client.ui.AccessoryExtensions;
+import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
 import org.jspecify.annotations.NonNull;
@@ -25,13 +30,11 @@ import java.util.function.Consumer;
  * @param <T> corresponding accessory menu type
  * @apiNote Implements {@link GuiEventListener} so you can handle input events to the extension
  */
-public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension> implements GuiEventListener, IEditUiElement {
+public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension> implements GuiEventListener, IEditUiElement, NarratableEntry, Renderable {
     protected final @NonNull AbstractContainerScreen<?> screen;
     protected final @NonNull IAccessoryScreen accessoryScreen;
     protected final @NonNull T menuExtension;
     private final @NonNull ArrayList<@NonNull AbstractWidget> overlayWidgets = new ArrayList<>();
-
-    private boolean focused;
 
     /**
      * Constructs an instance of this screen extension, called internally by Ohmega.
@@ -47,13 +50,11 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
     }
 
     @Override
-    public void setFocused(boolean value) {
-        focused = value;
-    }
+    public void setFocused(boolean value) {}
 
     @Override
     public boolean isFocused() {
-        return focused;
+        return false;
     }
 
     @Override
@@ -64,6 +65,20 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
     @Override
     public boolean isActive() {
         return accessoryScreen.isAccessoryExtensionVisible();
+    }
+
+    @Override
+    public NarratableEntry.@NonNull NarrationPriority narrationPriority() {
+        if (accessoryScreen.isAccessoryExtensionVisible()) {
+            return NarrationPriority.HOVERED;
+        }
+
+        return NarrationPriority.NONE;
+    }
+
+    @Override
+    public void updateNarration(@NonNull NarrationElementOutput output) {
+        output.add(NarratedElementType.TITLE, Component.translatable(Ohmega.MODID + ".accessory_extension"));
     }
 
     /**
@@ -118,13 +133,6 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * @return height of this accessory extension
      */
     public abstract int getHeight();
-
-    /**
-     * Extract render data for the accessory extension, called in {@link AbstractContainerScreen#extractBackground(GuiGraphicsExtractor, int, int, float)}.
-     * The current pose is relative to the user's (adjusted) defined coordinates for the extension
-     * @param gui graphics extractor
-     */
-    public abstract void extractExtension(GuiGraphicsExtractor gui);
 
     /**
      * Check if the player has clicked outside the accessory extension bounds.
@@ -259,15 +267,6 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
     // todo: some references to this are wrong (may still be true, idk)
     public final int getExtraHeight() {
         return getExtraHeightTop() + getExtraHeightBottom();
-    }
-
-    /**
-     * A per-extension function that determines whether the extension should be shown.
-     * If you want to check this, call {@link IAccessoryScreen#isAccessoryExtensionVisible()} instead
-     * @return {@code true} if the accessory extension should be displayed, {@code false} otherwise
-     */
-    public final boolean isVisible() {
-        return menuExtension.getAccessoryMenu().isAccessoryExtensionVisible();
     }
 
     /**

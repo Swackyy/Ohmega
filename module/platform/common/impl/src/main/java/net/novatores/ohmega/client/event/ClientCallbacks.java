@@ -268,6 +268,8 @@ public final class ClientCallbacks {
                 }
             }
 
+            // todo: subject to change, should we just remove extensionInit altogether and try using constructor?
+            screen.addRenderableWidget(extension);
             AccessoryScreens.doExtensionInit(extension, consumer);
         }
     }
