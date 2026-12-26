@@ -250,8 +250,7 @@ public final class ClientCallbacks {
             AbstractContainerScreen<?> containerScreen = extension.getScreen();
 
             if (slots != null && !slots.isEmpty() && style != ButtonStyle.HIDDEN) {
-                Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(
-                        accessoryScreen, style);
+                Pair<@NonNull ButtonStyle, @Nullable LazyPosition> pair = AccessoryScreens.getEffectiveExtensionToggleButtonValues(accessoryScreen, style);
                 style = pair.first();
 
                 if (style != ButtonStyle.HIDDEN) {
@@ -268,7 +267,6 @@ public final class ClientCallbacks {
                 }
             }
 
-            // todo: subject to change, should we just remove extensionInit altogether and try using constructor?
             screen.addRenderableWidget(extension);
             AccessoryScreens.doExtensionInit(extension, consumer);
         }

@@ -81,29 +81,20 @@ public final class AccessoryMenus {
         int requiredCount = data.size();
         ArrayList<@NonNull AccessorySlot> slots = new ArrayList<>(requiredCount);
 
-        if (player.level().isClientSide()) {
-            menuExtension.addSlots((index, x, y) -> {
-                AccessorySlot slot = menuExtension.createSlot(index, x, y);
+        menuExtension.addSlots((index, x, y) -> {
+            AccessorySlot slot = menuExtension.createSlot(index, x, y);
 
-                slots.add(slot);
-                menu.addSlot(slot);
+            slots.add(slot);
+            menu.addSlot(slot);
 
-                return slot;
-            }, data);
+            return slot;
+        }, data);
 
-            int actualCount = slots.size();
+        int actualCount = slots.size();
 
-            if (actualCount != requiredCount) {
-                throw new IllegalStateException(
-                        "Slots added by extension '" + menuExtension + "' (" + actualCount + ") differ in length from required " + requiredCount);
-            }
-        } else {
-            for (int i = 0; i < requiredCount; i++) {
-                AccessorySlot slot = menuExtension.createSlot(i, 0, 0);
-
-                slots.add(slot);
-                menu.addSlot(slot);
-            }
+        if (actualCount != requiredCount) {
+            throw new IllegalStateException(
+                    "Slots added by extension '" + menuExtension + "' (" + actualCount + ") differ in length from required " + requiredCount);
         }
 
         return slots;

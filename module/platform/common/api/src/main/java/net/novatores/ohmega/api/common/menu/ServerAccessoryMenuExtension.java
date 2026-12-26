@@ -16,5 +16,11 @@ public final class ServerAccessoryMenuExtension extends AccessoryMenuExtension {
     }
 
     @Override
-    public void addSlots(@NonNull SlotAdder adder, @NonNull AccessoryData data) {}
+    public void addSlots(@NonNull SlotAdder adder, @NonNull AccessoryData data) {
+        int size = data.size();
+
+        for (int i = 0; i < size; i++) {
+            adder.add(i, 0, 0);
+        }
+    }
 }
