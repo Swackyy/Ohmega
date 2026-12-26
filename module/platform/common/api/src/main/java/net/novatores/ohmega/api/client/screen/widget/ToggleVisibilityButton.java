@@ -51,11 +51,6 @@ public final class ToggleVisibilityButton extends ExtensionRelativeButton {
     }
 
     @Override
-    protected boolean isVisible() {
-        return slot.isActive();
-    }
-
-    @Override
     public int getAdjustedX() {
         return super.getAdjustedX() + xo;
     }
@@ -63,6 +58,11 @@ public final class ToggleVisibilityButton extends ExtensionRelativeButton {
     @Override
     public int getAdjustedY() {
         return super.getAdjustedY() + yo;
+    }
+
+    @Override
+    protected boolean isVisible() {
+        return super.isVisible() && slot.isActive();
     }
 
     public void applyOffset(int xo, int yo) {

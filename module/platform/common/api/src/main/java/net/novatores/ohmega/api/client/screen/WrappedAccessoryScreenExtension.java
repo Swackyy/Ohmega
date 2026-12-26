@@ -74,7 +74,7 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
 
     @Override
     public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        if (!OhmegaClientHooks.extensionExtractPre(this, gui)) {
+        if (isActive() && !OhmegaClientHooks.extensionExtractPre(this, gui)) {
 
             Matrix3x2fStack pose = gui.pose();
 

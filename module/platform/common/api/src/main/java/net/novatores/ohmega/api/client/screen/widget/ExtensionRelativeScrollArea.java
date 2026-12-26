@@ -42,6 +42,7 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
     protected final @NonNull IAccessoryScreen accessoryScreen;
     private final @NonNull LazyPosition position;
     private final int contentHeight;
+    // todo: impl
     private final boolean fixedScrollerHeight;
     private final @NonNull DoubleConsumer callback;
 
@@ -141,11 +142,11 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
 
     @Override
     public boolean isActive() {
-        if (super.isActive()) {
-            return !OhmegaClientConfig.getData().alwaysRenderScrollbar().get();
+        if (accessoryScreen.isAccessoryExtensionVisible() && super.isActive()) {
+            return true;
         }
 
-        return false;
+        return OhmegaClientConfig.getData().alwaysRenderScrollbar().get();
     }
 
     @Override

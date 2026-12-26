@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ohmega_datagen",
   "version": "${modVersion}",
-  "name": "${modName}",
+  "name": "${modName} Datagen",
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [

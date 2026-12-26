@@ -327,10 +327,12 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
 
     @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-        DoubleDoublePair localPosition = convertToLocalCoordinates(mx, my);
+        if (isActive()) {
+            DoubleDoublePair localPosition = convertToLocalCoordinates(mx, my);
 
-        if (scrollArea != null && scrollArea.isActive() && (scrollArea.isMouseOver(mx, my) || isMouseOver(localPosition.firstDouble(), localPosition.secondDouble()))) {
-            return scrollArea.mouseScrolled(mx, my, scrollX, scrollY);
+            if (scrollArea != null && scrollArea.isActive() && (scrollArea.isMouseOver(mx, my) || isMouseOver(localPosition.firstDouble(), localPosition.secondDouble()))) {
+                return scrollArea.mouseScrolled(mx, my, scrollX, scrollY);
+            }
         }
 
         return super.mouseScrolled(mx, my, scrollX, scrollY);

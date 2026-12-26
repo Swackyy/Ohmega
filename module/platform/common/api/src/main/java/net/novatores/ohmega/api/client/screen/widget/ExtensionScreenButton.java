@@ -35,6 +35,22 @@ public abstract class ExtensionScreenButton extends HoverableButton {
         this.position = position;
     }
 
+    @Override
+    public final void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
+        visible = isVisible();
+
+        if (visible) {
+            setX(getAdjustedX());
+            setY(getAdjustedY());
+            super.extractRenderState(gui, mx, my, partialTicks);
+        }
+    }
+
+    @Override
+    public boolean isActive() {
+        return super.isActive() && isVisible();
+    }
+
     /**
      * Gets the new {@code x} position based on the original position and the screen's position
      * @return the adjusted {@code x} coordinate for the next render
@@ -60,16 +76,5 @@ public abstract class ExtensionScreenButton extends HoverableButton {
      */
     protected boolean isVisible() {
         return accessoryScreen.areAccessoryExtensionWidgetsVisible();
-    }
-
-    @Override
-    public final void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        visible = isVisible();
-
-        if (visible) {
-            setX(getAdjustedX());
-            setY(getAdjustedY());
-            super.extractRenderState(gui, mx, my, partialTicks);
-        }
     }
 }
