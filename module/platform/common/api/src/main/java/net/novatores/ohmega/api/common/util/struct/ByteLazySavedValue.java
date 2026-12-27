@@ -36,11 +36,13 @@ public final class ByteLazySavedValue extends AbstractLazySavedValue<@NonNull By
         return instance;
     }
 
+    @Deprecated
     @Override
     public @NonNull Byte getObject() {
         return get();
     }
 
+    @Deprecated
     @Override
     public void setObject(@Nullable Byte value) {
         if (value != null) {

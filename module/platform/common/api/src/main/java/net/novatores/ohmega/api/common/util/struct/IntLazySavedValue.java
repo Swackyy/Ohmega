@@ -37,11 +37,13 @@ public final class IntLazySavedValue extends AbstractLazySavedValue<@NonNull Int
         return instance;
     }
 
+    @Deprecated
     @Override
     public @NonNull Integer getObject() {
         return get();
     }
 
+    @Deprecated
     @Override
     public void setObject(@Nullable Integer value) {
         if (value != null) {

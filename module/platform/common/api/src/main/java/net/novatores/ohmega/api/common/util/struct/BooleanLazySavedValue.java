@@ -37,11 +37,13 @@ public final class BooleanLazySavedValue extends AbstractLazySavedValue<@NonNull
         return instance;
     }
 
+    @Deprecated
     @Override
     public @NonNull Boolean getObject() {
         return get();
     }
 
+    @Deprecated
     @Override
     public void setObject(@Nullable Boolean value) {
         if (value != null) {

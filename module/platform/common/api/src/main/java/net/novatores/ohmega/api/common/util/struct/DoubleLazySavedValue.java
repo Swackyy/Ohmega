@@ -37,11 +37,13 @@ public final class DoubleLazySavedValue extends AbstractLazySavedValue<@NonNull 
         return instance;
     }
 
+    @Deprecated
     @Override
     public @NonNull Double getObject() {
         return get();
     }
 
+    @Deprecated
     @Override
     public void setObject(@Nullable Double value) {
         if (value != null) {

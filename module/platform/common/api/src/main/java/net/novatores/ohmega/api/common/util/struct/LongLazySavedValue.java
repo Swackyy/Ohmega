@@ -37,11 +37,13 @@ public final class LongLazySavedValue extends AbstractLazySavedValue<@NonNull Lo
         return instance;
     }
 
+    @Deprecated
     @Override
     public @NonNull Long getObject() {
         return get();
     }
 
+    @Deprecated
     @Override
     public void setObject(@Nullable Long value) {
         if (value != null) {
