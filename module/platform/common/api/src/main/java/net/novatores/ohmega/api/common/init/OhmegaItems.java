@@ -31,17 +31,19 @@ public final class OhmegaItems {
 
     @ApiStatus.Internal
     public static Item.Properties getAngelRingProperties() {
+        String angelRingLanguageKey = OhmegaItemKeys.ANGEL_RING.identifier().toLanguageKey();
+
         return new Item.Properties()
                 .component(OhmegaDataComponents.getAccessoryActiveModifiers(), ItemAttributeModifiers.builder()
                         .add(Attributes.MAX_HEALTH, new AttributeModifier(
-                                Ohmega.id(Ohmega.id(Service.ANGEL_RING_KEY).toLanguageKey() + ".effect.health_boost"),
+                                Ohmega.id(angelRingLanguageKey + ".effect.health_boost"),
                                 4,
                                 AttributeModifier.Operation.ADD_VALUE
                         ), EquipmentSlotGroup.ANY)
                         .build())
                 .attributes(ItemAttributeModifiers.builder()
                         .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(
-                                Ohmega.id(Ohmega.id(Service.ANGEL_RING_KEY).toLanguageKey() + ".effect.strength"),
+                                Ohmega.id(angelRingLanguageKey + ".effect.strength"),
                                 1,
                                 AttributeModifier.Operation.ADD_VALUE
                         ), EquipmentSlotGroup.ANY)
@@ -51,8 +53,6 @@ public final class OhmegaItems {
 
     @LoaderService
     public interface Service {
-        String ANGEL_RING_KEY = "angel_ring";
-
         Item getAngelRing();
     }
 }
