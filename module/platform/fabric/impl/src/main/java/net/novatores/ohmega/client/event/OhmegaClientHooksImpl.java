@@ -4,21 +4,22 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionAreWidgetsVisibleEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionExtractEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionGetHeightEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionGetPositionEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionGetRectsEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionGetSnapLinesEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionGetWidthEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionHasClickedOutsideEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionInitEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionIsActiveEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionSetVisibleEvent;
-import net.novatores.ohmega.api.client.event.AccessoryLayerRenderEvent;
-import net.novatores.ohmega.api.client.event.AccessoryRenderEvent;
+import net.novatores.ohmega.api.client.event.AccessoryLayerSubmitEvent;
+import net.novatores.ohmega.api.client.event.AccessoryRendererSubmitEvent;
 import net.novatores.ohmega.api.client.event.OhmegaClientHooks;
+import net.novatores.ohmega.api.client.event.ScreenExtensionAreWidgetsVisibleEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionExtractEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetElementPositionEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetHeightEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetRectsEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetSnapLinesEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetWidthEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionHasClickedOutsideEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionInitEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionIsActiveEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionSetVisibleEvent;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderContext;
+import net.novatores.ohmega.api.client.renderer.IAccessoryRenderer;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
@@ -30,87 +31,89 @@ import java.util.ArrayList;
 @SuppressWarnings("unused")
 public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
-    public boolean extensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return AccessoryExtensionAreWidgetsVisibleEvent.EVENT.invoker().process(extension, original);
+    public boolean accessoryLayerSubmit(@NonNull LivingEntityRenderState state, @NonNull PoseStack stack) {
+        return AccessoryLayerSubmitEvent.EVENT.invoker().process(state, stack);
     }
 
     @Override
-    public void extensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        AccessoryExtensionExtractEvent.Post.EVENT.invoker().process(extension, gui);
+    public void accessoryRendererSubmitPost(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        AccessoryRendererSubmitEvent.Post.EVENT.invoker().process(renderer, context);
     }
 
     @Override
-    public boolean extensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        return AccessoryExtensionExtractEvent.Pre.EVENT.invoker().process(extension, gui);
+    public boolean accessoryRendererSubmitPre(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        return AccessoryRendererSubmitEvent.Pre.EVENT.invoker().process(renderer, context);
     }
 
     @Override
-    public int extensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return AccessoryExtensionGetHeightEvent.EVENT.invoker().process(extension, original);
+    public boolean screenExtensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return ScreenExtensionAreWidgetsVisibleEvent.EVENT.invoker().process(extension, original);
     }
 
     @Override
-    public @NonNull LazyPosition extensionGetPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
-        AccessoryExtensionGetPositionEvent.EVENT.invoker().process(extension, original);
+    public void screenExtensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                           float partialTicks) {
+        ScreenExtensionExtractEvent.Post.EVENT.invoker().process(extension, gui, mx, my, partialTicks);
+    }
+
+    @Override
+    public boolean screenExtensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                             float partialTicks) {
+        return ScreenExtensionExtractEvent.Pre.EVENT.invoker().process(extension, gui, mx, my, partialTicks);
+    }
+
+    @Override
+    public @NonNull LazyPosition screenExtensionGetElementPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
+        ScreenExtensionGetElementPositionEvent.EVENT.invoker().process(extension, original);
         return original;
     }
 
     @Override
-    public @NonNull ArrayList<@NonNull Rect2i> extensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                                 @NonNull ArrayList<@NonNull Rect2i> original) {
-        AccessoryExtensionGetRectsEvent.EVENT.invoker().process(extension, original);
+    public int screenExtensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return ScreenExtensionGetHeightEvent.EVENT.invoker().process(extension, original);
+    }
+
+    @Override
+    public @NonNull ArrayList<@NonNull Rect2i> screenExtensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                       @NonNull ArrayList<@NonNull Rect2i> original) {
+        ScreenExtensionGetRectsEvent.EVENT.invoker().process(extension, original);
         return original;
     }
 
     @Override
-    public @NonNull ArrayList<@NonNull SnapLine> extensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                                       @NonNull ArrayList<@NonNull SnapLine> original) {
-        AccessoryExtensionGetSnapLinesEvent.EVENT.invoker().process(extension, original);
+    public @NonNull ArrayList<@NonNull SnapLine> screenExtensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                             @NonNull ArrayList<@NonNull SnapLine> original) {
+        ScreenExtensionGetSnapLinesEvent.EVENT.invoker().process(extension, original);
         return original;
     }
 
     @Override
-    public int extensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return AccessoryExtensionGetWidthEvent.EVENT.invoker().process(extension, original);
+    public int screenExtensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return ScreenExtensionGetWidthEvent.EVENT.invoker().process(extension, original);
     }
 
     @Override
-    public boolean extensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
-        return AccessoryExtensionHasClickedOutsideEvent.EVENT.invoker().process(extension, mx, my, original);
+    public boolean screenExtensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
+        return ScreenExtensionHasClickedOutsideEvent.EVENT.invoker().process(extension, mx, my, original);
     }
 
     @Override
-    public void extensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
-        AccessoryExtensionInitEvent.Post.EVENT.invoker().process(extension, adder);
+    public void screenExtensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+        ScreenExtensionInitEvent.Post.EVENT.invoker().process(extension, adder);
     }
 
     @Override
-    public boolean extensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
-        return AccessoryExtensionInitEvent.Pre.EVENT.invoker().process(extension, adder);
+    public boolean screenExtensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+        return ScreenExtensionInitEvent.Pre.EVENT.invoker().process(extension, adder);
     }
 
     @Override
-    public boolean extensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return AccessoryExtensionIsActiveEvent.EVENT.invoker().process(extension, original);
+    public boolean screenExtensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return ScreenExtensionIsActiveEvent.EVENT.invoker().process(extension, original);
     }
 
     @Override
-    public boolean extensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return AccessoryExtensionSetVisibleEvent.EVENT.invoker().process(extension, original);
-    }
-
-    @Override
-    public boolean renderAccessoryLayer(@NonNull LivingEntityRenderState state, PoseStack stack) {
-        return AccessoryLayerRenderEvent.EVENT.invoker().process(state, stack);
-    }
-
-    @Override
-    public void renderAccessoryPost(@NonNull AccessoryRenderContext context) {
-        AccessoryRenderEvent.Post.EVENT.invoker().process(context);
-    }
-
-    @Override
-    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext context) {
-        return AccessoryRenderEvent.Pre.EVENT.invoker().process(context);
+    public boolean screenExtensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return ScreenExtensionSetVisibleEvent.EVENT.invoker().process(extension, original);
     }
 }

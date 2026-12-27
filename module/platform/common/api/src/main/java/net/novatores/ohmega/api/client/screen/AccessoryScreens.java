@@ -14,6 +14,7 @@ import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
 import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -94,9 +95,10 @@ public final class AccessoryScreens {
      * @return the screen extension that has been attached to the given {@link IAccessoryScreen}
      */
     public static WrappedAccessoryScreenExtension<?> attachExtension(@NonNull AbstractContainerScreen<?> screen,
-                                                                     @NonNull AccessoryMenuExtension menuExtension,
+                                                                     @NonNull WrappedAccessoryMenuExtension<?> menuExtension,
                                                                      @NonNull IAccessoryScreen accessoryScreen) {
-        WrappedAccessoryScreenExtension<?> extension = AccessoryExtensions.constructActiveScreenExtension(screen, menuExtension);
+        WrappedAccessoryScreenExtension<?> extension = new WrappedAccessoryScreenExtension<>(
+                AccessoryExtensions.constructActiveScreenExtension(screen, menuExtension));
 
         accessoryScreen.setAccessoryExtension(extension);
         return extension;
@@ -172,7 +174,7 @@ public final class AccessoryScreens {
     public static void onConstruct(@NonNull AbstractContainerScreen<?> screen) {
         IAccessoryMenu accessoryMenu = AccessoryMenus.assertImplementation(screen.getMenu());
         IAccessoryScreen accessoryScreen = assertImplementation(screen);
-        AccessoryMenuExtension menuExtension = accessoryMenu.getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> menuExtension = accessoryMenu.getAccessoryExtension();
 
         if (menuExtension != null) {
             applySlotOffsets(accessoryMenu, accessoryScreen);

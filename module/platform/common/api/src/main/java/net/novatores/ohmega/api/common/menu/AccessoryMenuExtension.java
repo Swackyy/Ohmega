@@ -40,7 +40,7 @@ public abstract class AccessoryMenuExtension {
      * Retrieve the actual {@link AbstractContainerMenu} instance which is also {@link #getAccessoryMenu()}
      * @return container menu bound to the extension interface holding this extension
      */
-    public @NonNull AbstractContainerMenu getMenu() {
+    public final @NonNull AbstractContainerMenu getMenu() {
         return menu;
     }
 
@@ -48,7 +48,7 @@ public abstract class AccessoryMenuExtension {
      * Retrieve the {@link IAccessoryMenu} which holds this as the active accessory menu extension
      * @return accessory menu interface holding this extension
      */
-    public @NonNull IAccessoryMenu getAccessoryMenu() {
+    public final @NonNull IAccessoryMenu getAccessoryMenu() {
         return accessoryMenu;
     }
 
@@ -56,7 +56,7 @@ public abstract class AccessoryMenuExtension {
      * Retrieve the owner of this accessory extension's parent inventory
      * @return owner of the menu linked to the accessory extension
      */
-    public @NonNull Player getPlayer() {
+    public final @NonNull Player getPlayer() {
         return player;
     }
 
@@ -66,7 +66,7 @@ public abstract class AccessoryMenuExtension {
      * @return a list of strictly {@link AccessorySlot}s added with the accessory extension
      * @apiNote You are probably intending to call {@link IAccessoryMenu#getSlots()}
      */
-    public @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
+    public final @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
         return slots;
     }
 
@@ -75,7 +75,7 @@ public abstract class AccessoryMenuExtension {
      * This is called internally and should most likely not be replicated
      * @param slots added slots
      */
-    public void setSlots(@NonNull ArrayList<@NonNull AccessorySlot> slots) {
+    public final void setSlots(@NonNull ArrayList<@NonNull AccessorySlot> slots) {
         this.slots = slots;
     }
 

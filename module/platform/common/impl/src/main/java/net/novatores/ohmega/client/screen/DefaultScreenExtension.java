@@ -18,6 +18,7 @@ import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.config.OhmegaServerConfig;
 import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import net.novatores.ohmega.client.menu.DefaultMenuExtension;
 import org.jspecify.annotations.NonNull;
 
@@ -37,7 +38,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
     private ExtensionRelativeScrollArea scrollArea = null;
     private ArrayList<Rect2i> rects = null;
 
-    public DefaultScreenExtension(AbstractContainerScreen<?> screen, DefaultMenuExtension menuExtension) {
+    public DefaultScreenExtension(AbstractContainerScreen<?> screen, WrappedAccessoryMenuExtension<DefaultMenuExtension> menuExtension) {
         super(screen, menuExtension);
     }
 

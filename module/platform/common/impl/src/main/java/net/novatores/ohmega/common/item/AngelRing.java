@@ -39,13 +39,13 @@ public class AngelRing extends Item implements IAccessory {
 
     // Activates the accessory upon equipping
     @Override
-    public void onEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
+    public void onEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
         OhmegaDataAttachments.getData(entity).setActive(entity, stack, true);
     }
 
     // Deactivates and prevents a player in survival from flying upon un-equipping
     @Override
-    public void onUnequip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
+    public void onUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
         if (entity instanceof Player player && !(player.isCreative() || player.isSpectator())) {
             player.getAbilities().mayfly = false;
             player.getAbilities().flying = false;
@@ -56,7 +56,7 @@ public class AngelRing extends Item implements IAccessory {
 
     // Tick method is needed here as there are so many edge cases to account for, it is easier to just use the tick method
     @Override
-    public void accessoryTick(@NonNull LivingEntity entity, @NonNull ItemStack stack) {
+    public void accessoryTick(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         if (entity instanceof Player player && !(player.isCreative() || player.isSpectator())) {
             if (OhmegaDataComponents.isActive(stack)) {
                 player.getAbilities().mayfly = true;
@@ -69,7 +69,7 @@ public class AngelRing extends Item implements IAccessory {
 
     // Toggle the accessory being active when the keybind is pressed
     @Override
-    public boolean onKeybindUse(@NonNull Player player, @NonNull ItemStack stack) {
+    public boolean onKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
         OhmegaDataAttachments.getData(player).setActive(player, stack, !OhmegaDataComponents.isActive(stack));
         return true;
     }

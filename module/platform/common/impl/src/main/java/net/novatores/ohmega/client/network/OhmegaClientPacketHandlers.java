@@ -19,8 +19,8 @@ import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
 import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
-import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncDataPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
@@ -40,7 +40,7 @@ public final class OhmegaClientPacketHandlers {
 
             if (entity instanceof LocalPlayer player) {
                 InventoryMenu menu = player.inventoryMenu;
-                AccessoryMenuExtension extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtension();
+                WrappedAccessoryMenuExtension<?> extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtension();
 
                 if (extension != null) {
                     extension.setSlots(AccessoryMenus.createSlots(menu, player, extension));
@@ -86,7 +86,7 @@ public final class OhmegaClientPacketHandlers {
                 Accessory accessory = Accessories.get(stack.getItem());
 
                 if (accessory != null) {
-                    accessory.onKeybindUse(player, stack);
+                    accessory.onKeybindUse(stack, player);
                 }
             }
         }

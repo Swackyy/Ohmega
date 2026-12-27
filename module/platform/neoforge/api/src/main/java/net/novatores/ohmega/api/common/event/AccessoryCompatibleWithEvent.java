@@ -2,16 +2,20 @@ package net.novatores.ohmega.api.common.event;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.Event;
+import net.novatores.ohmega.api.common.item.IAccessory;
+import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.NonNull;
 
 /**
- * Not fired upon auto-syncing, but instead fired to determine whether to auto-sync
+ * Event that is invoked for each call to {@link IAccessory#compatibleWith(ItemStack, ItemStack)}
  */
 public final class AccessoryCompatibleWithEvent extends Event {
-    public final ItemStack stack;
-    public final ItemStack other;
+    public final @NonNull ItemStack stack;
+    public final @NonNull ItemStack other;
     public boolean returnValue;
 
-    public AccessoryCompatibleWithEvent(ItemStack stack, ItemStack other, boolean original) {
+    @ApiStatus.Internal
+    public AccessoryCompatibleWithEvent(@NonNull ItemStack stack, @NonNull ItemStack other, boolean original) {
         this.stack = stack;
         this.other = other;
         this.returnValue = original;

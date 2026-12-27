@@ -6,7 +6,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.novatores.ohmega.api.common.Ohmega;
-import net.novatores.ohmega.api.common.init.OhmegaArgumentTypes;
+import net.novatores.ohmega.common.init.OhmegaArgumentTypes;
 import net.novatores.ohmega.api.common.util.LogicalSide;
 import net.novatores.ohmega.client.OhmegaClientMain;
 import net.novatores.ohmega.common.config.OhmegaServerConfigImpl;

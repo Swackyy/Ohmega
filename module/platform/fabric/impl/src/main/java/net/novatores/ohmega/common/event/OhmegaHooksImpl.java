@@ -1,9 +1,7 @@
 package net.novatores.ohmega.common.event;
 
-import com.google.common.collect.ImmutableMap;
 import it.unimi.dsi.fastutil.booleans.BooleanBooleanPair;
 import it.unimi.dsi.fastutil.booleans.BooleanObjectPair;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -11,156 +9,180 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
+import net.novatores.ohmega.api.common.event.AccessoriesBindEvent;
+import net.novatores.ohmega.api.common.event.AccessoriesOverrideTypesEvent;
+import net.novatores.ohmega.api.common.event.AccessoriesRegisterTypesEvent;
 import net.novatores.ohmega.api.common.event.AccessoryAllowWalkOnPowderSnowEvent;
-import net.novatores.ohmega.api.common.event.AccessoryAutoSyncEvent;
-import net.novatores.ohmega.api.common.event.AccessoryAutoSyncModuloEvent;
-import net.novatores.ohmega.api.common.event.AccessoryBindEvent;
+import net.novatores.ohmega.api.common.event.AccessoryShouldAutoSyncEvent;
+import net.novatores.ohmega.api.common.event.AccessoryAutoSyncTickIntervalEvent;
 import net.novatores.ohmega.api.common.event.AccessoryCanEquipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryCanUnequipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryCompatibleWithEvent;
-import net.novatores.ohmega.api.common.event.AccessoryDataAttachEvent;
-import net.novatores.ohmega.api.common.event.AccessoryEquipEvent;
-import net.novatores.ohmega.api.common.event.AccessoryEquipSoundEvent;
+import net.novatores.ohmega.api.common.event.EntityAttachAccessoryDataEvent;
+import net.novatores.ohmega.api.common.event.AccessoryGetEquipSoundEvent;
+import net.novatores.ohmega.api.common.event.AccessoryGetMobVisibilityMultiplierEvent;
 import net.novatores.ohmega.api.common.event.AccessoryIsPiglinSafeEvent;
-import net.novatores.ohmega.api.common.event.AccessoryMobVisibilityEvent;
-import net.novatores.ohmega.api.common.event.AccessoryOverrideTypesEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnEquipEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnKeybindUseEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnUnequipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryPreferInventoryTickEvent;
 import net.novatores.ohmega.api.common.event.AccessoryPreferVanillaUseEvent;
 import net.novatores.ohmega.api.common.event.AccessoryShouldDropOnDeathEvent;
 import net.novatores.ohmega.api.common.event.AccessoryTickEvent;
-import net.novatores.ohmega.api.common.event.AccessoryToggleExtensionEvent;
-import net.novatores.ohmega.api.common.event.AccessoryUnequipEvent;
-import net.novatores.ohmega.api.common.event.AccessoryUseEvent;
+import net.novatores.ohmega.api.common.event.MenuExtensionAddSlotsEvent;
+import net.novatores.ohmega.api.common.event.MenuExtensionCreateSlotEvent;
+import net.novatores.ohmega.api.common.event.MenuExtensionIsVisibleEvent;
+import net.novatores.ohmega.api.common.event.MenuExtensionSetVisibleEvent;
 import net.novatores.ohmega.api.common.event.OhmegaHooks;
-import net.novatores.ohmega.api.common.event.RegisterAccessoryTypesEvent;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.api.common.item.SoundData;
-import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
+import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
+import net.novatores.ohmega.api.common.menu.AccessorySlot;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
 @SuppressWarnings("unused")
 public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     @Override
-    public void accessoryBind() {
-        AccessoryBindEvent.EVENT.invoker().process();
+    public void accessoriesBind() {
+        AccessoriesBindEvent.EVENT.invoker().process();
     }
 
     @Override
-    public void accessoryTickPost(LivingEntity entity, ItemStack stack) {
-        AccessoryTickEvent.Post.EVENT.invoker().process(entity, stack);
-    }
-
-    @Override
-    public boolean accessoryTickPre(LivingEntity entity, ItemStack stack) {
-        return AccessoryTickEvent.Pre.EVENT.invoker().process(entity, stack);
-    }
-
-    @Override
-    public boolean allowWalkOnPowderSnow(ItemStack stack, boolean original) {
-        return AccessoryAllowWalkOnPowderSnowEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public void attachData(AccessoryData data, LivingEntity entity) {
-        AccessoryDataAttachEvent.EVENT.invoker().process(data, entity);
-    }
-
-    @Override
-    public boolean autoSync(ItemStack stack, boolean original) {
-        return AccessoryAutoSyncEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public byte autoSyncModulo(ItemStack stack, byte original) {
-        return AccessoryAutoSyncModuloEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public boolean canEquip(LivingEntity entity, ItemStack stack, AccessoryContext context, boolean original) {
-        return AccessoryCanEquipEvent.EVENT.invoker().process(entity, stack, context, original);
-    }
-
-    @Override
-    public boolean canUnequip(LivingEntity entity, ItemStack stack, boolean original) {
-        return AccessoryCanUnequipEvent.EVENT.invoker().process(entity, stack, original);
-    }
-
-    @Override
-    public boolean compatibleWith(ItemStack stack, ItemStack other, boolean original) {
-        return AccessoryCompatibleWithEvent.EVENT.invoker().process(stack, other, original);
-    }
-
-    @Override
-    public boolean equip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
-        return AccessoryEquipEvent.EVENT.invoker().process(entity, stack, context);
-    }
-
-    @Override
-    public SoundData equipSound(ItemStack stack, SoundData original) {
-        return AccessoryEquipSoundEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public boolean isPiglinSafe(ItemStack stack, boolean original) {
-        return AccessoryIsPiglinSafeEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public BooleanBooleanPair keybindUse(Player player, ItemStack stack) {
-        return AccessoryUseEvent.EVENT.invoker().process(player, stack);
-    }
-
-    @Override
-    public double mobVisibility(ItemStack stack, Entity targetingEntity, double original) {
-        return AccessoryMobVisibilityEvent.EVENT.invoker().process(stack, targetingEntity, original);
-    }
-
-    @Override
-    public Map<Item, BooleanObjectPair<AccessoryType>> overrideTypes() {
+    public @NonNull Map<@NonNull Item, @NonNull BooleanObjectPair<@NonNull AccessoryType>> accessoriesOverrideTypes() {
         Map<Item, BooleanObjectPair<AccessoryType>> map = new IdentityHashMap<>();
 
-        AccessoryOverrideTypesEvent.EVENT.invoker().process(map);
+        AccessoriesOverrideTypesEvent.EVENT.invoker().process(map);
         return map;
     }
 
     @Override
-    public boolean preferInventoryTick(ItemStack stack, boolean original) {
+    public @NonNull ArrayList<@NonNull AccessoryType> accessoriesRegisterTypes() {
+        ArrayList<AccessoryType> list = new ArrayList<>();
+
+        AccessoriesRegisterTypesEvent.EVENT.invoker().process(list);
+        return list;
+    }
+
+    @Override
+    public boolean accessoryAllowWalkOnPowderSnow(@NonNull ItemStack stack, boolean original) {
+        return AccessoryAllowWalkOnPowderSnowEvent.EVENT.invoker().process(stack, original);
+    }
+
+    @Override
+    public byte accessoryAutoSyncTickInterval(@NonNull ItemStack stack, byte original) {
+        return AccessoryAutoSyncTickIntervalEvent.EVENT.invoker().process(stack, original);
+    }
+
+    @Override
+    public boolean accessoryCanEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original) {
+        return AccessoryCanEquipEvent.EVENT.invoker().process(stack, entity, context, original);
+    }
+
+    @Override
+    public boolean accessoryCanUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original) {
+        return AccessoryCanUnequipEvent.EVENT.invoker().process(stack, entity, context, original);
+    }
+
+    @Override
+    public boolean accessoryCompatibleWith(@NonNull ItemStack stack, @NonNull ItemStack other, boolean original) {
+        return AccessoryCompatibleWithEvent.EVENT.invoker().process(stack, other, original);
+    }
+
+    @Override
+    public SoundData accessoryGetEquipSound(@NonNull ItemStack stack, SoundData original) {
+        return AccessoryGetEquipSoundEvent.EVENT.invoker().process(stack, original);
+    }
+
+    @Override
+    public double accessoryGetMobVisibilityMultiplier(@NonNull ItemStack stack, Entity targetingEntity, double original) {
+        return AccessoryGetMobVisibilityMultiplierEvent.EVENT.invoker().process(stack, targetingEntity, original);
+    }
+
+    @Override
+    public boolean accessoryIsPiglinSafe(@NonNull ItemStack stack, boolean original) {
+        return AccessoryIsPiglinSafeEvent.EVENT.invoker().process(stack, original);
+    }
+
+    @Override
+    public boolean accessoryOnEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return AccessoryOnEquipEvent.EVENT.invoker().process(stack, entity, context);
+    }
+
+    @Override
+    public @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
+        return AccessoryOnKeybindUseEvent.EVENT.invoker().process(stack, player);
+    }
+
+    @Override
+    public boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return AccessoryOnUnequipEvent.EVENT.invoker().process(stack, entity, context);
+    }
+
+    @Override
+    public boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
         return AccessoryPreferInventoryTickEvent.EVENT.invoker().process(stack, original);
     }
 
     @Override
-    public boolean preferVanillaUse(ItemStack stack, boolean original) {
+    public boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
         return AccessoryPreferVanillaUseEvent.EVENT.invoker().process(stack, original);
     }
 
     @Override
-    public Map<Identifier, AccessoryType> registerAccessoryTypes() {
-        ImmutableMap.Builder<Identifier, AccessoryType> builder = new ImmutableMap.Builder<>();
-
-        RegisterAccessoryTypesEvent.EVENT.invoker().process(builder);
-        return builder.build();
+    public boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
+        return AccessoryShouldAutoSyncEvent.EVENT.invoker().process(stack, original);
     }
 
     @Override
-    public boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
+    public boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
         return AccessoryShouldDropOnDeathEvent.EVENT.invoker().process(stack, entity, original);
     }
 
     @Override
-    public void toggleExtensionEventPost(@NonNull IAccessoryMenu accessoryMenu, boolean value) {
-        AccessoryToggleExtensionEvent.Post.EVENT.invoker().process(accessoryMenu, value);
+    public void accessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        AccessoryTickEvent.Post.EVENT.invoker().process(stack, entity);
     }
 
     @Override
-    public boolean toggleExtensionEventPre(@NonNull IAccessoryMenu accessoryMenu, boolean value) {
-        return AccessoryToggleExtensionEvent.Pre.EVENT.invoker().process(accessoryMenu, value);
+    public boolean accessoryTickPre(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        return AccessoryTickEvent.Pre.EVENT.invoker().process(stack, entity);
     }
 
     @Override
-    public boolean unequip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
-        return AccessoryUnequipEvent.EVENT.invoker().process(entity, stack, context);
+    public void entityAttachAccessoryData(@NonNull AccessoryData data, @NonNull LivingEntity entity) {
+        EntityAttachAccessoryDataEvent.EVENT.invoker().process(data, entity);
+    }
+
+    @Override
+    public void menuExtensionAddSlotsPost(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                                          @NonNull AccessoryData data) {
+        MenuExtensionAddSlotsEvent.Post.EVENT.invoker().process(extension, adder, data);
+    }
+
+    @Override
+    public boolean menuExtensionAddSlotsPre(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                                            @NonNull AccessoryData data) {
+        return MenuExtensionAddSlotsEvent.Pre.EVENT.invoker().process(extension, adder, data);
+    }
+
+    @Override
+    public @NonNull AccessorySlot menuExtensionCreateSlot(@NonNull WrappedAccessoryMenuExtension<?> extension, int index, int x, int y,
+                                                          @NonNull AccessorySlot original) {
+        return MenuExtensionCreateSlotEvent.EVENT.invoker().process(extension, index, x, y, original);
+    }
+
+    @Override
+    public boolean menuExtensionIsVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original) {
+        return MenuExtensionIsVisibleEvent.EVENT.invoker().process(extension, original);
+    }
+
+    @Override
+    public boolean menuExtensionSetVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original) {
+        return MenuExtensionSetVisibleEvent.EVENT.invoker().process(extension, original);
     }
 }

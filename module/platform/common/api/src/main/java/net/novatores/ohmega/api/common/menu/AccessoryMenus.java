@@ -53,14 +53,14 @@ public final class AccessoryMenus {
      * @param accessoryMenu cast version of the {@code menu} to {@link IAccessoryMenu}
      * @return the menu extension that has been attached to the given {@link IAccessoryMenu}
      */
-    public static AccessoryMenuExtension attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player,
+    public static WrappedAccessoryMenuExtension<?> attachExtension(@NonNull AbstractContainerMenu menu, @NonNull Player player,
                                                          @NonNull IAccessoryMenu accessoryMenu) {
-        AccessoryMenuExtension extension;
+        WrappedAccessoryMenuExtension<?> extension;
 
         if (player.level().isClientSide()) {
-            extension = AccessoryExtensions.constructActiveMenuFactory(menu, player);
+            extension = new WrappedAccessoryMenuExtension<>(AccessoryExtensions.constructActiveMenuExtension(menu, player));
         } else {
-            extension = new ServerAccessoryMenuExtension(menu, player);
+            extension = new WrappedAccessoryMenuExtension<>(new ServerAccessoryMenuExtension(menu, player));
         }
 
         accessoryMenu.setAccessoryExtension(extension);
@@ -76,7 +76,7 @@ public final class AccessoryMenus {
      * @apiNote Called by {@link #onConstruct(AbstractContainerMenu, Player)} and will usually not need to be invoked manually
      */
     public static ArrayList<@NonNull AccessorySlot> createSlots(@NonNull AbstractContainerMenu menu, @NonNull Player player,
-                                                                @NonNull AccessoryMenuExtension menuExtension) {
+                                                                @NonNull WrappedAccessoryMenuExtension<?> menuExtension) {
         AccessoryData data = OhmegaDataAttachments.getData(player);
         int requiredCount = data.size();
         ArrayList<@NonNull AccessorySlot> slots = new ArrayList<>(requiredCount);
@@ -108,7 +108,7 @@ public final class AccessoryMenus {
      * @apiNote Ohmega calls this in another place internally, do not replicate. It is to fix an annoying edge case
      */
     public static void onConstruct(@NonNull AbstractContainerMenu menu, @NonNull Player player) {
-        AccessoryMenuExtension extension = attachExtension(menu, player, assertImplementation(menu));
+        WrappedAccessoryMenuExtension<?> extension = attachExtension(menu, player, assertImplementation(menu));
 
         extension.setSlots(createSlots(menu, player, extension));
     }
@@ -160,7 +160,7 @@ public final class AccessoryMenus {
             }
         }
 
-        AccessoryMenuExtension extension = accessoryMenu.getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> extension = accessoryMenu.getAccessoryExtension();
 
         if (extension != null) {
             extension.setSlots(createSlots(menu, player, extension));
@@ -271,7 +271,7 @@ public final class AccessoryMenus {
     /**
      * Attempts to re-build the accessory slots for the {@link InventoryMenu} and the currently opened menu
      * if the passed {@code entity} is a {@link Player}
-     * @param entity owner of the menu(s),this takes in a {@link LivingEntity}, as to reduce code verbosity
+     * @param entity owner of the menu(s), this takes in a {@link LivingEntity}, as to reduce code verbosity
      *               by eliminating the need to assert the entity is a {@link Player} on every invocation
      * @apiNote If successful and on the client, this will also call {@link AccessoryScreens#onRebuildSlots(IAccessoryMenu)}
      */

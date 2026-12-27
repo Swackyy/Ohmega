@@ -31,7 +31,7 @@ import net.novatores.ohmega.api.client.screen.SnapLine;
 import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.widget.IEditUiElement;
 import net.novatores.ohmega.api.common.Ohmega;
-import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import net.novatores.ohmega.api.common.util.struct.IntLazySavedValue;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.NonNull;
@@ -50,7 +50,7 @@ public final class EditUiScreen extends Screen implements IEmbeddingScreen {
     private final Screen parentScreen;
     private final AbstractContainerScreen<?> embeddedScreen;
     private final WrappedAccessoryScreenExtension<?> screenExtension;
-    private final AccessoryMenuExtension menuExtension;
+    private final WrappedAccessoryMenuExtension<?> menuExtension;
     private final boolean originalVisibility;
     private final long startMillis;
     private final Set<IEditUiElement> mutatedElements = new HashSet<>();

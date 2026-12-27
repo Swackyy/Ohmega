@@ -5,13 +5,14 @@ import it.unimi.dsi.fastutil.booleans.BooleanBooleanPair;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.novatores.ohmega.api.client.event.AccessoryLayerRenderEvent;
-import net.novatores.ohmega.api.client.event.AccessoryRenderEvent;
+import net.novatores.ohmega.api.client.event.AccessoryLayerSubmitEvent;
+import net.novatores.ohmega.api.client.event.AccessoryRendererSubmitEvent;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderContext;
-import net.novatores.ohmega.api.common.event.AccessoryEquipEvent;
+import net.novatores.ohmega.api.client.renderer.IAccessoryRenderer;
+import net.novatores.ohmega.api.common.event.AccessoryOnEquipEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnKeybindUseEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnUnequipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryTickEvent;
-import net.novatores.ohmega.api.common.event.AccessoryUnequipEvent;
-import net.novatores.ohmega.api.common.event.AccessoryUseEvent;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.compat.figura.client.api.event.OhmegaFiguraClientEventsAPI;
 import net.novatores.ohmega.compat.figura.client.api.item.AccessoryContextAPI;
@@ -19,6 +20,7 @@ import org.figuramc.figura.avatar.Avatar;
 import org.figuramc.figura.avatar.AvatarManager;
 import org.figuramc.figura.lua.api.entity.LivingEntityAPI;
 import org.figuramc.figura.lua.api.world.ItemStackAPI;
+import org.jspecify.annotations.NonNull;
 
 public final class OhmegaFiguraClientEvents {
     private static boolean bootstrapped = false;
@@ -35,22 +37,22 @@ public final class OhmegaFiguraClientEvents {
             bootstrapped = true;
 
             // Client
-            AccessoryLayerRenderEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryLayerRender);
-            AccessoryRenderEvent.Post.EVENT.register(OhmegaFiguraClientEvents::onAccessoryRenderPost);
-            AccessoryRenderEvent.Pre.EVENT.register(OhmegaFiguraClientEvents::onAccessoryRenderPre);
+            AccessoryLayerSubmitEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryLayerSubmit);
+            AccessoryRendererSubmitEvent.Post.EVENT.register(OhmegaFiguraClientEvents::onAccessoryRendererSubmitPost);
+            AccessoryRendererSubmitEvent.Pre.EVENT.register(OhmegaFiguraClientEvents::onAccessoryRendererSubmitPre);
 
             // Common (in spirit, just to keep the ordering)
-            AccessoryEquipEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryEquip);
+            AccessoryOnEquipEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnEquip);
             AccessoryTickEvent.Post.EVENT.register(OhmegaFiguraClientEvents::onAccessoryTickPost);
             AccessoryTickEvent.Pre.EVENT.register(OhmegaFiguraClientEvents::onAccessoryTickPre);
-            AccessoryUnequipEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryUnequip);
-            AccessoryUseEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryUse);
+            AccessoryOnUnequipEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnUnequip);
+            AccessoryOnKeybindUseEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnKeybindUse);
         } else {
             throw new IllegalStateException("Attempted to bootstrap " + OhmegaFiguraClientEvents.class + " multiple times");
         }
     }
 
-    private static boolean onAccessoryLayerRender(LivingEntityRenderState state, PoseStack stack) {
+    private static boolean onAccessoryLayerSubmit(@NonNull LivingEntityRenderState state, @NonNull PoseStack stack) {
         Avatar avatar = AvatarManager.getAvatar(state);
 
         if (avatar != null) {
@@ -62,7 +64,7 @@ public final class OhmegaFiguraClientEvents {
         return false;
     }
 
-    private static void onAccessoryRenderPost(AccessoryRenderContext context) {
+    private static void onAccessoryRendererSubmitPost(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
         Avatar avatar = AvatarManager.getAvatar(context.state());
 
         if (avatar != null) {
@@ -73,7 +75,7 @@ public final class OhmegaFiguraClientEvents {
         }
     }
 
-    private static boolean onAccessoryRenderPre(AccessoryRenderContext context) {
+    private static boolean onAccessoryRendererSubmitPre(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
         Avatar avatar = AvatarManager.getAvatar(context.state());
 
         if (avatar != null) {
@@ -86,71 +88,71 @@ public final class OhmegaFiguraClientEvents {
         return false;
     }
 
-    private static boolean onAccessoryEquip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
+    private static boolean onAccessoryOnEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_EQUIP,
                     ACCESSORY_EQUIP_INST,
-                    LivingEntityAPI.wrap(entity),
                     ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity),
                     new AccessoryContextAPI(context)));
         }
 
         return false;
     }
 
-    private static void onAccessoryTickPost(LivingEntity entity, ItemStack stack) {
+    private static void onAccessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_TICK_POST,
                     ACCESSORY_TICK_INST.post(),
-                    LivingEntityAPI.wrap(entity),
-                    ItemStackAPI.verify(stack));
+                    ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity));
         }
     }
 
-    private static boolean onAccessoryTickPre(LivingEntity entity, ItemStack stack) {
+    private static boolean onAccessoryTickPre(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_TICK_PRE,
                     ACCESSORY_TICK_INST,
-                    LivingEntityAPI.wrap(entity),
-                    ItemStackAPI.verify(stack)));
+                    ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity)));
         }
 
         return false;
     }
 
-    private static boolean onAccessoryUnequip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
+    private static boolean onAccessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_UNEQUIP,
                     ACCESSORY_UNEQUIP_INST,
-                    LivingEntityAPI.wrap(entity),
                     ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity),
                     new AccessoryContextAPI(context)));
         }
 
         return false;
     }
 
-    private static BooleanBooleanPair onAccessoryUse(LivingEntity entity, ItemStack stack) {
+    private static BooleanBooleanPair onAccessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             return BooleanBooleanPair.of(OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
                     OhmegaFiguraClientEventsAPI.ACCESSORY_USE,
                     ACCESSORY_USE_INST,
-                    LivingEntityAPI.wrap(entity),
-                    ItemStackAPI.verify(stack))
+                    ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity))
             ), false);
         }
 

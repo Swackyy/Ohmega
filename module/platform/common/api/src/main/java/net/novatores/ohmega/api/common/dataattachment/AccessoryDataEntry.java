@@ -118,7 +118,7 @@ public final class AccessoryDataEntry {
             Accessory accessory = Accessories.get(item);
 
             if (accessory != null && (OhmegaDataAttachments.getData(entity).compatibleWith(stack) || ItemStack.isSameItem(this.stack, stack))) {
-                return Accessories.getType(entity, item).equals(type) && accessory.canEquip(entity, stack, context);
+                return Accessories.getType(entity, item).equals(type) && accessory.canEquip(stack, entity, context);
             }
 
             return false;
@@ -221,7 +221,7 @@ public final class AccessoryDataEntry {
             if (accessory != null) {
                 stack.remove(OhmegaDataComponents.getSlotIndex());
                 AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), false);
-                accessory.onUnequip(entity, stack, context);
+                accessory.onUnequip(stack, entity, context);
             }
         }
     }
@@ -260,7 +260,7 @@ public final class AccessoryDataEntry {
                 stack.set(OhmegaDataComponents.getSlotIndex(), index);
                 AccessoryData.changeModifiers(entity, getType().getAttributeModifiers().getPassive(), true);
                 AccessoryData.changeModifiers(entity, stack.get(DataComponents.ATTRIBUTE_MODIFIERS), true);
-                accessory.onEquip(entity, stack, context);
+                accessory.onEquip(stack, entity, context);
 
                 if (context == AccessoryContext.USE_HELD) {
                     SoundData data = accessory.getEquipSound(stack);
@@ -324,7 +324,7 @@ public final class AccessoryDataEntry {
      * @param index the slot index of this data entry
      * @param context the context surrounding this invocation
      * @param bypassValidation {@code true} will not check {@link #isItemValid(LivingEntity, ItemStack, AccessoryContext)} before setting
-     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(LivingEntity, ItemStack, AccessoryContext)} should be force-called, {@code false} otherwise
+     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(ItemStack, LivingEntity, AccessoryContext)} should be force-called, {@code false} otherwise
      * @return {@code true} if successful ({@link #isItemValid(LivingEntity, ItemStack, AccessoryContext)}
      * result if {@code bypassValidation} is {@code false}
      */

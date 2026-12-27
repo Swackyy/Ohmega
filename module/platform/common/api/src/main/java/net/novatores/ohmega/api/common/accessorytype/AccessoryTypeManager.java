@@ -80,7 +80,7 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
 
     @ApiStatus.Internal
     public static void postOverrideTypes() {
-        accessoryTypeOverrides = OhmegaHooks.overrideTypes();
+        accessoryTypeOverrides = OhmegaHooks.accessoriesOverrideTypes();
     }
 
     @Override
@@ -151,7 +151,11 @@ public final class AccessoryTypeManager extends SimplePreparableReloadListener<M
         TYPES.clear();
         TYPES.put(AccessoryType.NONE.getId(), AccessoryType.NONE);
         TYPES.putAll(types);
-        TYPES.putAll(OhmegaHooks.registerAccessoryTypes());
+
+        for (AccessoryType type : OhmegaHooks.accessoriesRegisterTypes()) {
+            TYPES.put(type.getId(), type);
+        }
+
         TYPES_LIST.clear();
         TYPES_LIST.addAll(TYPES.values());
 

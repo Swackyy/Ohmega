@@ -21,7 +21,7 @@ import java.util.Optional;
  * @param action the action to use for applying changes
  * @param data general integer data, usage depends on the given {@code action}
  * @param accessoryType general {@link AccessoryType}, or {@link Optional#empty()} if unneeded for the passed {@code action}
- * @param context context surrounding the slot synchronisation
+ * @param context information surrounding the slot synchronisation
  */
 public record SyncSlotsPacket(int entityId, Action action, int[] data, Optional<AccessoryType> accessoryType, AccessoryContext context) implements
         CustomPacketPayload {

@@ -2,7 +2,6 @@ package net.novatores.ohmega.api.common.event;
 
 import it.unimi.dsi.fastutil.booleans.BooleanBooleanPair;
 import it.unimi.dsi.fastutil.booleans.BooleanObjectPair;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -13,11 +12,15 @@ import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.api.common.item.SoundData;
-import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
+import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
+import net.novatores.ohmega.api.common.menu.AccessorySlot;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import net.novatores.ohmega.api.common.util.LoaderService;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Map;
 
 /**
@@ -33,144 +36,169 @@ public final class OhmegaHooks {
     @ApiStatus.Internal
     public static void bootstrap() {}
 
-    public static void accessoryBind() {
-        IMPL.accessoryBind();
+    public static void accessoriesBind() {
+        IMPL.accessoriesBind();
     }
 
-    public static void accessoryTickPost(LivingEntity entity, ItemStack stack) {
-        IMPL.accessoryTickPost(entity, stack);
+    public static @NonNull Map<@NonNull Item, @NonNull BooleanObjectPair<@NonNull AccessoryType>> accessoriesOverrideTypes() {
+        return IMPL.accessoriesOverrideTypes();
     }
 
-    public static boolean accessoryTickPre(LivingEntity entity, ItemStack stack) {
-        return IMPL.accessoryTickPre(entity, stack);
+    public static @NonNull ArrayList<@NonNull AccessoryType> accessoriesRegisterTypes() {
+        return IMPL.accessoriesRegisterTypes();
     }
 
-    public static boolean allowWalkOnPowderSnow(ItemStack stack, boolean original) {
-        return IMPL.allowWalkOnPowderSnow(stack, original);
+    public static boolean accessoryAllowWalkOnPowderSnow(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryAllowWalkOnPowderSnow(stack, original);
     }
 
-    public static void attachData(AccessoryData data, LivingEntity entity) {
-        IMPL.attachData(data, entity);
+    public static boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryShouldAutoSync(stack, original);
     }
 
-    public static boolean autoSync(ItemStack stack, boolean original) {
-        return IMPL.autoSync(stack, original);
+    public static byte accessoryAutoSyncTickInterval(@NonNull ItemStack stack, byte original) {
+        return IMPL.accessoryAutoSyncTickInterval(stack, original);
     }
 
-    public static byte autoSyncModulo(ItemStack stack, byte original) {
-        return IMPL.autoSyncModulo(stack, original);
+    public static boolean accessoryCanEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original) {
+        return IMPL.accessoryCanEquip(stack, entity, context, original);
     }
 
-    public static boolean canEquip(LivingEntity entity, ItemStack stack, AccessoryContext context, boolean original) {
-        return IMPL.canEquip(entity, stack, context, original);
+    public static boolean accessoryCanUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context,
+                                              boolean original) {
+        return IMPL.accessoryCanUnequip(stack, entity, context, original);
     }
 
-    public static boolean canUnequip(LivingEntity entity, ItemStack stack, boolean original) {
-        return IMPL.canUnequip(entity, stack, original);
+    public static boolean accessoryCompatibleWith(@NonNull ItemStack stack, @NonNull ItemStack other, boolean original) {
+        return IMPL.accessoryCompatibleWith(stack, other, original);
     }
 
-    public static boolean compatibleWith(ItemStack stack, ItemStack other, boolean original) {
-        return IMPL.compatibleWith(stack, other, original);
+    public static @Nullable SoundData accessoryGetEquipSound(@NonNull ItemStack stack, @Nullable SoundData original) {
+        return IMPL.accessoryGetEquipSound(stack, original);
     }
 
-    public static boolean equip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
-        return IMPL.equip(entity, stack, context);
+    public static double accessoryGetMobVisibilityMultiplier(@NonNull ItemStack stack, @Nullable Entity targetingEntity, double original) {
+        return IMPL.accessoryGetMobVisibilityMultiplier(stack, targetingEntity, original);
     }
 
-    public static SoundData equipSound(ItemStack stack, SoundData original) {
-        return IMPL.equipSound(stack, original);
+    public static boolean accessoryIsPiglinSafe(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryIsPiglinSafe(stack, original);
     }
 
-    public static boolean isPiglinSafe(ItemStack stack, boolean original) {
-        return IMPL.isPiglinSafe(stack, original);
+    public static boolean accessoryOnEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return IMPL.accessoryOnEquip(stack, entity, context);
     }
 
-    public static BooleanBooleanPair keybindUse(Player player, ItemStack stack) {
-        return IMPL.keybindUse(player, stack);
+    public static @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
+        return IMPL.accessoryOnKeybindUse(stack, player);
     }
 
-    public static double mobVisibility(ItemStack stack, Entity targetingEntity, double original) {
-        return IMPL.mobVisibility(stack, targetingEntity, original);
+    public static boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return IMPL.accessoryOnUnequip(stack, entity, context);
     }
 
-    public static Map<Item, BooleanObjectPair<AccessoryType>> overrideTypes() {
-        return IMPL.overrideTypes();
+    public static boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryPreferInventoryTick(stack, original);
     }
 
-    public static boolean preferInventoryTick(ItemStack stack, boolean original) {
-        return IMPL.preferInventoryTick(stack, original);
+    public static boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryPreferVanillaUse(stack, original);
     }
 
-    public static boolean preferVanillaUse(ItemStack stack, boolean original) {
-        return IMPL.preferVanillaUse(stack, original);
+    public static boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
+        return IMPL.accessoryShouldDropOnDeath(stack, entity, original);
     }
 
-    public static Map<Identifier, AccessoryType> registerAccessoryTypes() {
-        return IMPL.registerAccessoryTypes();
+    public static void accessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        IMPL.accessoryTickPost(stack, entity);
     }
 
-    public static boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
-        return IMPL.shouldDropOnDeath(stack, entity, original);
+    public static boolean accessoryTickPre(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        return IMPL.accessoryTickPre(stack, entity);
     }
 
-    public static void toggleExtensionEventPost(@NonNull IAccessoryMenu accessoryMenu, boolean value) {
-        IMPL.toggleExtensionEventPost(accessoryMenu, value);
+    public static void entityAttachAccessoryData(@NonNull AccessoryData data, @NonNull LivingEntity entity) {
+        IMPL.entityAttachAccessoryData(data, entity);
     }
 
-    public static boolean toggleExtensionEventPre(@NonNull IAccessoryMenu accessoryMenu, boolean value) {
-        return IMPL.toggleExtensionEventPre(accessoryMenu, value);
+    public static void menuExtensionAddSlotsPost(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                                                   @NonNull AccessoryData data) {
+        IMPL.menuExtensionAddSlotsPost(extension, adder, data);
     }
 
-    public static boolean unequip(LivingEntity entity, ItemStack stack, AccessoryContext context) {
-        return IMPL.unequip(entity, stack, context);
+    public static boolean menuExtensionAddSlotsPre(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                               @NonNull AccessoryData data) {
+        return IMPL.menuExtensionAddSlotsPre(extension, adder, data);
+    }
+
+    public static @NonNull AccessorySlot menuExtensionCreateSlot(@NonNull WrappedAccessoryMenuExtension<?> extension, int index, int x, int y,
+                                                                 @NonNull AccessorySlot original) {
+        return IMPL.menuExtensionCreateSlot(extension, index, x, y, original);
+    }
+
+    public static boolean menuExtensionIsVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original) {
+        return IMPL.menuExtensionIsVisible(extension, original);
+    }
+
+    public static boolean menuExtensionSetVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original) {
+        return IMPL.menuExtensionSetVisible(extension, original);
     }
 
     @LoaderService
     public interface Service {
-        void accessoryBind();
+        void accessoriesBind();
 
-        void accessoryTickPost(LivingEntity entity, ItemStack stack);
+        @NonNull Map<@NonNull Item, @NonNull BooleanObjectPair<@NonNull AccessoryType>> accessoriesOverrideTypes();
 
-        boolean accessoryTickPre(LivingEntity entity, ItemStack stack);
+        @NonNull ArrayList<@NonNull AccessoryType> accessoriesRegisterTypes();
 
-        boolean allowWalkOnPowderSnow(ItemStack stack, boolean original);
+        boolean accessoryAllowWalkOnPowderSnow(@NonNull ItemStack stack, boolean original);
 
-        void attachData(AccessoryData data, LivingEntity entity);
+        byte accessoryAutoSyncTickInterval(@NonNull ItemStack stack, byte original);
 
-        boolean autoSync(ItemStack stack, boolean original);
+        boolean accessoryCanEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original);
 
-        byte autoSyncModulo(ItemStack stack, byte original);
+        boolean accessoryCanUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original);
 
-        boolean canEquip(LivingEntity entity, ItemStack stack, AccessoryContext context, boolean original);
+        boolean accessoryCompatibleWith(@NonNull ItemStack stack, @NonNull ItemStack other, boolean original);
 
-        boolean canUnequip(LivingEntity entity, ItemStack stack, boolean original);
+        @Nullable SoundData accessoryGetEquipSound(@NonNull ItemStack stack, @Nullable SoundData original);
 
-        boolean compatibleWith(ItemStack stack, ItemStack other, boolean original);
+        double accessoryGetMobVisibilityMultiplier(@NonNull ItemStack stack, @Nullable Entity targetingEntity, double original);
 
-        boolean equip(LivingEntity entity, ItemStack stack, AccessoryContext context);
+        boolean accessoryIsPiglinSafe(@NonNull ItemStack stack, boolean original);
 
-        SoundData equipSound(ItemStack stack, SoundData original);
+        boolean accessoryOnEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context);
 
-        boolean isPiglinSafe(ItemStack stack, boolean original);
+        @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player);
 
-        BooleanBooleanPair keybindUse(Player player, ItemStack stack);
+        boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context);
 
-        double mobVisibility(ItemStack stack, Entity targetingEntity, double original);
+        boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original);
 
-        Map<Item, BooleanObjectPair<AccessoryType>> overrideTypes();
+        boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original);
 
-        boolean preferInventoryTick(ItemStack stack, boolean original);
+        boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original);
 
-        boolean preferVanillaUse(ItemStack stack, boolean original);
+        boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original);
 
-        Map<Identifier, AccessoryType> registerAccessoryTypes();
+        void accessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity);
 
-        boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original);
+        boolean accessoryTickPre(@NonNull ItemStack stack, @NonNull LivingEntity entity);
 
-        void toggleExtensionEventPost(@NonNull IAccessoryMenu accessoryMenu, boolean value);
+        void entityAttachAccessoryData(@NonNull AccessoryData data, @NonNull LivingEntity entity);
 
-        boolean toggleExtensionEventPre(@NonNull IAccessoryMenu accessoryMenu, boolean value);
+        void menuExtensionAddSlotsPost(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                                         @NonNull AccessoryData data);
 
-        boolean unequip(LivingEntity entity, ItemStack stack, AccessoryContext context);
+        boolean menuExtensionAddSlotsPre(@NonNull WrappedAccessoryMenuExtension<?> extension, AccessoryMenuExtension.@NonNull SlotAdder adder,
+                                         @NonNull AccessoryData data);
+
+        @NonNull AccessorySlot menuExtensionCreateSlot(@NonNull WrappedAccessoryMenuExtension<?> extension, int index, int x, int y,
+                                                       @NonNull AccessorySlot original);
+
+        boolean menuExtensionIsVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original);
+
+        boolean menuExtensionSetVisible(@NonNull WrappedAccessoryMenuExtension<?> extension, boolean original);
     }
 }

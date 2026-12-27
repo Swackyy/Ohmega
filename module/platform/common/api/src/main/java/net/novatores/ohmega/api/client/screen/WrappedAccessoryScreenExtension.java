@@ -40,41 +40,41 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
     }
 
     @Override
-    public @NonNull LazyPosition getElementPosition() { // done
-        return inner.getElementPosition();
+    public @NonNull LazyPosition getElementPosition() {
+        return OhmegaClientHooks.screenExtensionGetElementPosition(this, inner.getElementPosition());
     }
 
     @Override
     public boolean isActive() {
-        return OhmegaClientHooks.extensionIsActive(this, inner.isActive());
+        return OhmegaClientHooks.screenExtensionIsActive(this, inner.isActive());
     }
 
     @Override
     public void initExtension(@NonNull WidgetAdder adder) {
-        if (!OhmegaClientHooks.extensionInitPre(this, adder)) {
+        if (!OhmegaClientHooks.screenExtensionInitPre(this, adder)) {
             inner.initExtension(adder);
 
             for (AbstractWidget widget : getOverlayWidgets()) {
                 screen.addWidget(widget);
             }
 
-            OhmegaClientHooks.extensionInitPost(this, adder);
+            OhmegaClientHooks.screenExtensionInitPost(this, adder);
         }
     }
 
     @Override
     public int getWidth() {
-        return OhmegaClientHooks.extensionGetWidth(this, inner.getWidth());
+        return OhmegaClientHooks.screenExtensionGetWidth(this, inner.getWidth());
     }
 
     @Override
-    public int getHeight() { // done
-        return inner.getHeight();
+    public int getHeight() {
+        return OhmegaClientHooks.screenExtensionGetHeight(this, inner.getHeight());
     }
 
     @Override
     public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        if (isActive() && !OhmegaClientHooks.extensionExtractPre(this, gui)) {
+        if (isActive() && !OhmegaClientHooks.screenExtensionExtractPre(this, gui, mx, my, partialTicks)) {
 
             Matrix3x2fStack pose = gui.pose();
 
@@ -84,24 +84,24 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
 
             pose.translate(position.x().get() + screen.leftPos, position.y().get() + screen.topPos);
             inner.extractRenderState(gui, mx, my, partialTicks);
-            OhmegaClientHooks.extensionExtractPost(this, gui);
+            OhmegaClientHooks.screenExtensionExtractPost(this, gui, mx, my, partialTicks);
             pose.popMatrix();
         }
     }
 
     @Override
-    public boolean hasClickedOutside(double mx, double my) { // done
-        return inner.hasClickedOutside(mx, my);
+    public boolean hasClickedOutside(double mx, double my) {
+        return OhmegaClientHooks.screenExtensionHasClickedOutside(this, mx, my, inner.hasClickedOutside(mx, my));
     }
 
     @Override
     public void setVisible(boolean value) {
-        inner.setVisible(OhmegaClientHooks.extensionSetVisible(this, value));
+        inner.setVisible(OhmegaClientHooks.screenExtensionSetVisible(this, value));
     }
 
     @Override
     public boolean areWidgetsVisible() {
-        return OhmegaClientHooks.extensionAreWidgetsVisible(this, inner.areWidgetsVisible());
+        return OhmegaClientHooks.screenExtensionAreWidgetsVisible(this, inner.areWidgetsVisible());
     }
 
     @Override
@@ -186,12 +186,12 @@ public final class WrappedAccessoryScreenExtension<T extends AccessoryMenuExtens
 
     @Override
     public @NonNull ArrayList<@NonNull Rect2i> getRects() {
-        return OhmegaClientHooks.extensionGetRects(this, inner.getRects());
+        return OhmegaClientHooks.screenExtensionGetRects(this, inner.getRects());
     }
 
     @Override
     public @NonNull ArrayList<@NonNull SnapLine> getSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension) {
-        return OhmegaClientHooks.extensionGetSnapLines(this, inner.getSnapLines(extension));
+        return OhmegaClientHooks.screenExtensionGetSnapLines(this, inner.getSnapLines(extension));
     }
 
     /**

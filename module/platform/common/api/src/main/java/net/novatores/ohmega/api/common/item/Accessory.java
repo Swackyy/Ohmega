@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.novatores.ohmega.api.common.event.OhmegaHooks;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -18,101 +19,102 @@ import org.jspecify.annotations.Nullable;
 public final class Accessory implements IAccessory {
     private final @NonNull IAccessory inner;
 
-    Accessory(@NonNull IAccessory inner) {
+    @ApiStatus.Internal
+    public Accessory(@NonNull IAccessory inner) {
         this.inner = inner;
     }
 
     @Override
-    public void accessoryTick(@NonNull LivingEntity entity, @NonNull ItemStack stack) {
-        if (!OhmegaHooks.accessoryTickPre(entity, stack)) {
-            inner.accessoryTick(entity, stack);
-            OhmegaHooks.accessoryTickPost(entity, stack);
+    public void accessoryTick(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        if (!OhmegaHooks.accessoryTickPre(stack, entity)) {
+            inner.accessoryTick(stack, entity);
+            OhmegaHooks.accessoryTickPost(stack, entity);
         }
     }
 
     @Override
-    public boolean preferInventoryTick(@NonNull ItemStack stack) {
-        return OhmegaHooks.preferInventoryTick(stack, inner.preferInventoryTick(stack));
+    public boolean allowWalkOnPowderSnow(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryAllowWalkOnPowderSnow(stack, inner.allowWalkOnPowderSnow(stack));
     }
 
     @Override
-    public void onEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
-        if (!OhmegaHooks.equip(entity, stack, context)) {
-            inner.onEquip(entity, stack, context);
-        }
+    public byte autoSyncTickInterval(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryAutoSyncTickInterval(stack, inner.autoSyncTickInterval(stack));
     }
 
     @Override
-    public void onUnequip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
-        if (!OhmegaHooks.unequip(entity, stack, context)) {
-            inner.onUnequip(entity, stack, context);
-        }
+    public boolean canEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return OhmegaHooks.accessoryCanEquip(stack, entity, context, inner.canEquip(stack, entity, context));
     }
 
     @Override
-    public boolean canEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack, @NonNull AccessoryContext context) {
-        return OhmegaHooks.canEquip(entity, stack, context, inner.canEquip(entity, stack, context));
-    }
-
-    @Override
-    public boolean canUnequip(@NonNull LivingEntity entity, @NonNull ItemStack stack) {
-        return OhmegaHooks.canUnequip(entity, stack, inner.canUnequip(entity, stack));
+    public boolean canUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        return OhmegaHooks.accessoryCanUnequip(stack, entity, context, inner.canUnequip(stack, entity, context));
     }
 
     @Override
     public boolean compatibleWith(@NonNull ItemStack stack, @NonNull ItemStack other) {
-        return OhmegaHooks.compatibleWith(stack, other, inner.compatibleWith(stack, other));
+        return OhmegaHooks.accessoryCompatibleWith(stack, other, inner.compatibleWith(stack, other));
     }
 
     @Override
-    public boolean onKeybindUse(@NonNull Player player, @NonNull ItemStack stack) {
-        BooleanBooleanPair pair = OhmegaHooks.keybindUse(player, stack);
+    public @Nullable SoundData getEquipSound(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryGetEquipSound(stack, inner.getEquipSound(stack));
+    }
+
+    @Override
+    public double getMobVisibilityMultiplier(@NonNull ItemStack stack, @Nullable Entity targetingEntity) {
+        return OhmegaHooks.accessoryGetMobVisibilityMultiplier(stack, targetingEntity, inner.getMobVisibilityMultiplier(stack, targetingEntity));
+    }
+
+    @Override
+    public boolean isPiglinSafe(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryIsPiglinSafe(stack, inner.isPiglinSafe(stack));
+    }
+
+    @Override
+    public void onEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        if (!OhmegaHooks.accessoryOnEquip(stack, entity, context)) {
+            inner.onEquip(stack, entity, context);
+        }
+    }
+
+    @Override
+    public boolean onKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
+        BooleanBooleanPair pair = OhmegaHooks.accessoryOnKeybindUse(stack, player);
 
         if (!pair.firstBoolean()) {
-            return inner.onKeybindUse(player, stack);
+            return inner.onKeybindUse(stack, player);
         }
 
         return pair.secondBoolean();
     }
 
     @Override
-    public boolean autoSync(@NonNull ItemStack stack) {
-        return OhmegaHooks.autoSync(stack, inner.autoSync(stack));
+    public void onUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
+        if (!OhmegaHooks.accessoryOnUnequip(stack, entity, context)) {
+            inner.onUnequip(stack, entity, context);
+        }
     }
 
     @Override
-    public byte autoSyncModulo(@NonNull ItemStack stack) {
-        return OhmegaHooks.autoSyncModulo(stack, inner.autoSyncModulo(stack));
+    public boolean preferInventoryTick(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryPreferInventoryTick(stack, inner.preferInventoryTick(stack));
     }
 
     @Override
     public boolean preferVanillaUse(@NonNull ItemStack stack) {
-        return OhmegaHooks.preferVanillaUse(stack, inner.preferVanillaUse(stack));
+        return OhmegaHooks.accessoryPreferVanillaUse(stack, inner.preferVanillaUse(stack));
     }
 
     @Override
-    public @Nullable SoundData getEquipSound(@NonNull ItemStack stack) {
-        return OhmegaHooks.equipSound(stack, inner.getEquipSound(stack));
+    public boolean shouldAutoSync(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryShouldAutoSync(stack, inner.shouldAutoSync(stack));
     }
 
     @Override
     public boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
-        return OhmegaHooks.shouldDropOnDeath(stack, entity, inner.shouldDropOnDeath(stack, entity));
-    }
-
-    @Override
-    public boolean allowWalkOnPowderSnow(@NonNull ItemStack stack) {
-        return OhmegaHooks.allowWalkOnPowderSnow(stack, inner.allowWalkOnPowderSnow(stack));
-    }
-
-    @Override
-    public double getMobVisibilityMultiplier(@NonNull ItemStack stack, @Nullable Entity targetingEntity) {
-        return OhmegaHooks.mobVisibility(stack, targetingEntity, inner.getMobVisibilityMultiplier(stack, targetingEntity));
-    }
-
-    @Override
-    public boolean isPiglinSafe(@NonNull ItemStack stack) {
-        return OhmegaHooks.isPiglinSafe(stack, inner.isPiglinSafe(stack));
+        return OhmegaHooks.accessoryShouldDropOnDeath(stack, entity, inner.shouldDropOnDeath(stack, entity));
     }
 
     /**

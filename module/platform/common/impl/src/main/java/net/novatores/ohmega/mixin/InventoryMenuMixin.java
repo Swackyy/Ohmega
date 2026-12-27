@@ -6,9 +6,9 @@ import net.minecraft.world.inventory.AbstractCraftingMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
 import net.novatores.ohmega.api.common.menu.IMixinAccessoryMenu;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(InventoryMenu.class)
 abstract class InventoryMenuMixin extends AbstractCraftingMenu implements IMixinAccessoryMenu {
     @Unique
-    private @Nullable AccessoryMenuExtension ohmega$extension = null;
+    private @Nullable WrappedAccessoryMenuExtension<?> ohmega$extension = null;
 
     private InventoryMenuMixin(MenuType<?> type, int id, int width, int height) {
         super(type, id, width, height);
@@ -29,13 +29,13 @@ abstract class InventoryMenuMixin extends AbstractCraftingMenu implements IMixin
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable AccessoryMenuExtension getAccessoryExtension() {
+    public @Nullable WrappedAccessoryMenuExtension<?> getAccessoryExtension() {
         return ohmega$extension;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void setAccessoryExtension(@NonNull AccessoryMenuExtension extension) {
+    public void setAccessoryExtension(@NonNull WrappedAccessoryMenuExtension<?> extension) {
         ohmega$extension = extension;
     }
 

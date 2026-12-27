@@ -3,11 +3,17 @@ package net.novatores.ohmega.api.common.event;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.world.item.ItemStack;
+import net.novatores.ohmega.api.common.item.IAccessory;
+import org.jspecify.annotations.NonNull;
 
+/**
+ * Event that is invoked for each call to {@link IAccessory#preferVanillaUse(ItemStack)}
+ */
+@FunctionalInterface
 public interface AccessoryPreferVanillaUseEvent {
-    Event<AccessoryPreferVanillaUseEvent> EVENT = EventFactory.createArrayBacked(AccessoryPreferVanillaUseEvent.class,
+    @NonNull Event<@NonNull AccessoryPreferVanillaUseEvent> EVENT = EventFactory.createArrayBacked(AccessoryPreferVanillaUseEvent.class,
         listeners -> (stack, returnValue) -> {
-            for (AccessoryPreferVanillaUseEvent listener : listeners) {
+            for (@NonNull AccessoryPreferVanillaUseEvent listener : listeners) {
                 returnValue = listener.process(stack, returnValue);
             }
 
@@ -15,5 +21,11 @@ public interface AccessoryPreferVanillaUseEvent {
         }
     );
 
-    boolean process(ItemStack stack, boolean original);
+    /**
+     * Event callback
+     * @param stack the {@link ItemStack} of the worn accessory
+     * @param original the value obtained via the original call to {@link IAccessory#preferVanillaUse(ItemStack)}
+     * @return the new value to supply as the returned result
+     */
+    boolean process(@NonNull ItemStack stack, boolean original);
 }

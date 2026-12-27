@@ -224,7 +224,7 @@ public final class ClientCallbacks {
                                 Accessory accessory = Accessories.get(stack.getItem());
 
                                 if (accessory != null) {
-                                    boolean shouldNotifyServer = accessory.onKeybindUse(player, stack);
+                                    boolean shouldNotifyServer = accessory.onKeybindUse(stack, player);
 
                                     if (shouldNotifyServer) {
                                         OhmegaClientNetworking.sendC2S(new KeybindUsePacket(j));

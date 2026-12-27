@@ -7,7 +7,7 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
- * A dummy extension used purely on the server side to ensure behaviour is kept consistent across clients and the server
+ * A dummy extension used purely on the server side
  */
 @ApiStatus.Internal
 public final class ServerAccessoryMenuExtension extends AccessoryMenuExtension {

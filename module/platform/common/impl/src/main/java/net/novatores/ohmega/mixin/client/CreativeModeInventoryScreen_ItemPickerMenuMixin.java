@@ -4,11 +4,11 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
 import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
 import net.novatores.ohmega.api.common.menu.IMixinAccessoryMenu;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -24,7 +24,7 @@ import java.util.ArrayList;
 @Mixin(CreativeModeInventoryScreen.ItemPickerMenu.class)
 abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractContainerMenu implements IMixinAccessoryMenu {
     @Unique
-    private @Nullable AccessoryMenuExtension ohmega$extension = null;
+    private @Nullable WrappedAccessoryMenuExtension<?> ohmega$extension = null;
 
     @Shadow
     @Final
@@ -36,13 +36,13 @@ abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractC
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public @Nullable AccessoryMenuExtension getAccessoryExtension() {
+    public @Nullable WrappedAccessoryMenuExtension<?> getAccessoryExtension() {
         return ohmega$extension;
     }
 
     @SuppressWarnings("AddedMixinMembersNamePattern")
     @Override
-    public void setAccessoryExtension(@NonNull AccessoryMenuExtension extension) {
+    public void setAccessoryExtension(@NonNull WrappedAccessoryMenuExtension<?> extension) {
         ohmega$extension = extension;
     }
 

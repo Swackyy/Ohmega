@@ -27,7 +27,7 @@ public final class OhmegaPacketHandlers {
                 Accessory accessory = Accessories.get(stack.getItem());
 
                 if (accessory != null) {
-                    accessory.onKeybindUse(player, stack);
+                    accessory.onKeybindUse(stack, player);
                 }
 
                 for (ServerPlayer receiver : player.level().getPlayers(player0 -> player0 != player)) {

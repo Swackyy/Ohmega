@@ -331,7 +331,7 @@ public final class AccessoryData {
             OhmegaNetworking.sendS2C(player, new SyncDataPacket(player.getId(), this, startIndex));
         }
 
-        OhmegaHooks.attachData(this, entity);
+        OhmegaHooks.entityAttachAccessoryData(this, entity);
     }
 
     /**
@@ -366,13 +366,13 @@ public final class AccessoryData {
                                 item.inventoryTick(stack, level, entity, null);
                             }
                         } else {
-                            accessory.accessoryTick(entity, stack);
+                            accessory.accessoryTick(stack, entity);
                         }
 
-                        if (level != null && accessory.autoSync(stack) && tickIndex > 0) {
-                            byte operand = accessory.autoSyncModulo(stack);
+                        if (level != null && accessory.shouldAutoSync(stack) && tickIndex > 0) {
+                            byte interval = accessory.autoSyncTickInterval(stack);
 
-                            if (operand != 0 && tickIndex % operand == 0) {
+                            if (interval != 0 && tickIndex % interval == 0) {
                                 if (indexes == null) {
                                     indexes = new IntArrayList(size);
                                     stacks = new ArrayList<>(size);
@@ -414,7 +414,7 @@ public final class AccessoryData {
      * @param indexes slot indexes relative to the accessory extension to set in
      * @param stacks the {@link ItemStack}s to set as matching the provided slot indexes
      * @param context the context surrounding this set invocation
-     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(LivingEntity, ItemStack, AccessoryContext)} should be force-called, {@code false} otherwise
+     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(ItemStack, LivingEntity, AccessoryContext)} should be force-called, {@code false} otherwise
      */
     public void setStacks(@NonNull LivingEntity entity, int[] indexes, @NonNull List<ItemStack> stacks, @NonNull AccessoryContext context, boolean forceOnEquip) {
         int size = indexes.length;
@@ -437,7 +437,7 @@ public final class AccessoryData {
      * @param maxIndex maximum index to set in, exclusive
      * @param allStacks the stacks corresponding to the index range to set as
      * @param context the context surrounding this set invocation
-     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(LivingEntity, ItemStack, AccessoryContext)} should be force-called, {@code false} otherwise
+     * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(ItemStack, LivingEntity, AccessoryContext)} should be force-called, {@code false} otherwise
      */
     public void setStacksRange(@NonNull LivingEntity entity, int minIndex, int maxIndex, @NonNull List<ItemStack> allStacks, @NonNull AccessoryContext context, boolean forceOnEquip) {
         int size = maxIndex - minIndex;

@@ -39,7 +39,7 @@ public final class AccessoryRenderLayer<T extends LivingEntityRenderState, U ext
         if (OhmegaClientConfig.getData().renderAccessories().get()) {
             AccessoryRenderStateData data = AccessoryRenderStateData.getData(state);
 
-            if (data != null && !OhmegaClientHooks.renderAccessoryLayer(state, poseStack)) {
+            if (data != null && !OhmegaClientHooks.accessoryLayerSubmit(state, poseStack)) {
                 SubmitNodeCollectorWrapper wrapper = new SubmitNodeCollectorWrapper(collector);
                 ArrayList<AccessoryDataEntry> entries = data.entries();
                 boolean flag = OhmegaServerConfig.isLoaded() && OhmegaServerConfig.getData().allowHideAccessories().get();
@@ -53,6 +53,7 @@ public final class AccessoryRenderLayer<T extends LivingEntityRenderState, U ext
                         IAccessoryRenderer.Factory factory = AccessoryRenderers.getFactory(item);
 
                         if (factory != null) {
+                            IAccessoryRenderer renderer = factory.construct(providerContext);
                             AccessoryRenderContext context = new AccessoryRenderContext(
                                     poseStack,
                                     wrapper,
@@ -62,9 +63,9 @@ public final class AccessoryRenderLayer<T extends LivingEntityRenderState, U ext
                                     Minecraft.getInstance().getModelManager(),
                                     packedLight);
 
-                            if (!OhmegaClientHooks.renderAccessoryPre(context)) {
-                                factory.construct(providerContext).submit(context);
-                                OhmegaClientHooks.renderAccessoryPost(context);
+                            if (!OhmegaClientHooks.accessoryRendererSubmitPre(renderer, context)) {
+                                renderer.submit(context);
+                                OhmegaClientHooks.accessoryRendererSubmitPost(renderer, context);
                             }
                         }
                     }

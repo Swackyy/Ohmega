@@ -19,6 +19,7 @@ import net.novatores.ohmega.api.client.ui.AccessoryExtensions;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.menu.AccessoryMenuExtension;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
+import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ import java.util.function.Consumer;
 public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension> implements GuiEventListener, IEditUiElement, NarratableEntry, Renderable {
     protected final @NonNull AbstractContainerScreen<?> screen;
     protected final @NonNull IAccessoryScreen accessoryScreen;
-    protected final @NonNull T menuExtension;
+    protected final @NonNull WrappedAccessoryMenuExtension<T> menuExtension;
     private final @NonNull ArrayList<@NonNull AbstractWidget> overlayWidgets = new ArrayList<>();
 
     /**
@@ -43,7 +44,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * @param screen the parent screen
      * @param menuExtension the corresponding parent menu's {@link AccessoryMenuExtension}
      */
-    public AccessoryScreenExtension(@NonNull AbstractContainerScreen<?> screen, @NonNull T menuExtension) {
+    public AccessoryScreenExtension(@NonNull AbstractContainerScreen<?> screen, @NonNull WrappedAccessoryMenuExtension<T> menuExtension) {
         this.screen = screen;
         this.accessoryScreen = (IAccessoryScreen) screen;
         this.menuExtension = menuExtension;
@@ -101,7 +102,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
      * Get the corresponding parent screen's menu extension
      * @return the parent menu's {@link AccessoryScreenExtension}
      */
-    public @NonNull AccessoryMenuExtension getMenuExtension() {
+    public @NonNull WrappedAccessoryMenuExtension<T> getMenuExtension() {
         return menuExtension;
     }
 
@@ -116,7 +117,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
 
     /**
      * Used to add widgets or execute other setup code for the screen, equivalent to {@link AbstractContainerScreen#init()}
-     * @param adder a utility to add widgets to the GUI
+     * @param adder an abstracted helper to add widgets to the GUI
      * @apiNote You should set all variables dependent on the number of accessory slots here,
      * as Ohmega will reinvoke this method when the accessory extension's slots are mutated
      */
@@ -355,6 +356,7 @@ public abstract class AccessoryScreenExtension<T extends AccessoryMenuExtension>
 
     @FunctionalInterface
     public interface Factory<T extends AccessoryMenuExtension> {
-        @NonNull AccessoryScreenExtension<T> construct(@NonNull AbstractContainerScreen<?> screen, @NonNull T menuExtension);
+        @NonNull AccessoryScreenExtension<T> construct(@NonNull AbstractContainerScreen<?> screen,
+                                                       @NonNull WrappedAccessoryMenuExtension<T> menuExtension);
     }
 }

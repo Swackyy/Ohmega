@@ -99,7 +99,7 @@ public class AccessorySlot extends Slot implements IAccessorySlotProvider {
                 Accessory accessory = Accessories.get(stack.getItem());
 
                 if (accessory != null) {
-                    return accessory.canUnequip(player, getItem());
+                    return accessory.canUnequip(getItem(), player, AccessoryContext.SLOT);
                 }
 
                 return super.mayPickup(player);

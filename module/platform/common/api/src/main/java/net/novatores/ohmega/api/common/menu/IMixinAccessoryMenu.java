@@ -13,12 +13,12 @@ import org.jspecify.annotations.Nullable;
 public interface IMixinAccessoryMenu extends IAccessoryMenu {
     @Override
     @Nullable
-    default AccessoryMenuExtension getAccessoryExtension() {
+    default WrappedAccessoryMenuExtension<?> getAccessoryExtension() {
         throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 
     @Override
-    default void setAccessoryExtension(@NonNull AccessoryMenuExtension extension) {
+    default void setAccessoryExtension(@NonNull WrappedAccessoryMenuExtension<?> extension) {
         throw new IllegalStateException(Ohmega.EXCEPTION_MESSAGE_UNIMPLEMENTED_DUCK);
     }
 }

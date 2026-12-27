@@ -4,14 +4,21 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.Event;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
+import net.novatores.ohmega.api.common.item.IAccessory;
+import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.NonNull;
 
+/**
+ * Event that is invoked for each call to {@link IAccessory#canEquip(ItemStack, LivingEntity, AccessoryContext)}
+ */
 public final class AccessoryCanEquipEvent extends Event {
-    public final LivingEntity entity;
-    public final ItemStack stack;
-    public final AccessoryContext context;
+    public final @NonNull ItemStack stack;
+    public final @NonNull LivingEntity entity;
+    public final @NonNull AccessoryContext context;
     public boolean returnValue;
 
-    public AccessoryCanEquipEvent(LivingEntity entity, ItemStack stack, AccessoryContext context, boolean original) {
+    @ApiStatus.Internal
+    public AccessoryCanEquipEvent(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context, boolean original) {
         this.entity = entity;
         this.stack = stack;
         this.context = context;

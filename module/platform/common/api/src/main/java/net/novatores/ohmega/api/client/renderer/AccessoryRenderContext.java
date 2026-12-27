@@ -29,8 +29,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Some common variables you can use in your renderers.
- * Also contains a few shortcuts to the most common methods to reduce verbosity
+ * Bundles some common fields you can use in your renderers.
+ * Also contains a few shortcuts/helpers for common methods to reduce verbosity
  */
 public record AccessoryRenderContext(
         @NonNull PoseStack poseStack,

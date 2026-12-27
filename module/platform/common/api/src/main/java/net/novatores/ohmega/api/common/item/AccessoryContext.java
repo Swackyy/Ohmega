@@ -41,16 +41,16 @@ public enum AccessoryContext implements StringRepresentable {
         this.mutateSafe = mutateSafe;
     }
 
+    @Override
+    public @NonNull String getSerializedName() {
+        return name;
+    }
+
     /**
      * Whether modification of changes with this context is safe
      * @return {@code true} if modifying changes with this context is probably safe, {@code false} otherwise
      */
     public boolean isMutateSafe() {
         return mutateSafe;
-    }
-
-    @Override
-    public @NonNull String getSerializedName() {
-        return name;
     }
 }

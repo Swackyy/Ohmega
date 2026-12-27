@@ -4,7 +4,6 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.novatores.ohmega.api.common.event.OhmegaHooks;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -24,19 +23,20 @@ import java.util.ArrayList;
  * failing to call them may cause your menu to not have an extension applied
  */
 public interface IAccessoryMenu {
+    // todo: or throw version
     /**
      * Retrieve the accessory extension bound to this menu.
      * If using this, you should almost always check for nullability
      * @return bound accessory extension
      */
-    @Nullable AccessoryMenuExtension getAccessoryExtension();
+    @Nullable WrappedAccessoryMenuExtension<?> getAccessoryExtension();
 
     /**
      * Set the accessory extension bound to this menu.
      * This is called in {@link AccessoryMenus#onConstruct(AbstractContainerMenu, Player)} (which you should be calling) for you
      * @param extension accessory extension to set to
      */
-    void setAccessoryExtension(@NonNull AccessoryMenuExtension extension);
+    void setAccessoryExtension(@NonNull WrappedAccessoryMenuExtension<?> extension);
 
     /**
      * Get a list of the accessory slots added to the extension's parent menu.
@@ -44,7 +44,7 @@ public interface IAccessoryMenu {
      * @return a list of strictly {@link AccessorySlot}s added with the accessory extension
      */
     default @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
-        AccessoryMenuExtension extension = getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension.getSlots();
@@ -58,7 +58,7 @@ public interface IAccessoryMenu {
      * @return {@code true} if the accessory extension should be shown, {@code false} otherwise
      */
     default boolean isAccessoryExtensionVisible() {
-        AccessoryMenuExtension extension = getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
 
         if (extension != null) {
             return extension.isVisible();
@@ -72,14 +72,10 @@ public interface IAccessoryMenu {
      * @param value {@code true} to make the extension visible, {@code false} to hide it
      */
     default void setAccessoryExtensionVisible(boolean value) {
-        if (!OhmegaHooks.toggleExtensionEventPre(this, value)) {
-            AccessoryMenuExtension extension = getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
 
-            if (extension != null) {
-                extension.setVisible(value);
-            }
-
-            OhmegaHooks.toggleExtensionEventPost(this, value);
+        if (extension != null) {
+            extension.setVisible(value);
         }
     }
 }

@@ -46,7 +46,7 @@ platform-neoforge-mdg        = { id = "net.neoforged.moddev", version.ref = "plu
 platform-common-utility-spark            = "1.10.199"
 
 ## Fabric
-platform-fabric-utility-hotwire          = "dzKi0Piv"
+platform-fabric-utility-hotwire          = "Xdin8DZI"
 platform-fabric-utility-modMenu          = "20.0.5"
 platform-fabric-utility-modMenuBadgesLib = "6EtkI8pO"
 
@@ -54,7 +54,7 @@ platform-fabric-utility-modMenuBadgesLib = "6EtkI8pO"
 # Compat
 compat-figura       = "0.1.6.10-26.2"
 compat-figura-luaj  = "3.0.8-figura"
-compat-jei          = "30.14.0.89"
+compat-jei          = "30.48.0.244"
 compat-polymer      = "0.17.5+26.2"
 compat-polymer-sgui = "2.1.0+26.2"
 compat-rei          = "26.2.820"
@@ -68,7 +68,7 @@ configuration-java = "25"
 
 # Platform
 ## Fabric
-platform-fabric-dependency-fabricApi                = "0.161.1+26.2"
+platform-fabric-dependency-fabricApi                = "0.161.2+26.2"
 platform-fabric-dependency-forgeConfigApiPort       = "26.2.1"
 platform-fabric-dependency-forgeConfigApiPort-range = ">=26.2"
 platform-fabric                                     = "0.20.1"
@@ -98,5 +98,5 @@ mod = "1.6.0-beta.20"
 # Plugin
 plugin-common-fabricLoom            = "1.20-SNAPSHOT"
 plugin-common-utility-modPublish    = "2.2.1"
-plugin-platform-forge-fg            = "7.0.41"
-plugin-platform-neoforge-mdg        = "2.0.148"
+plugin-platform-forge-fg            = "7.0.42"
+plugin-platform-neoforge-mdg        = "2.0.152"

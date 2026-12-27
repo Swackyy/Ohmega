@@ -19,7 +19,7 @@ import java.util.List;
  * @param entityId the entity holding the data to synchronise
  * @param indexes the indexes to synchronise
  * @param stacks the {@link ItemStack}s to synchronise with, matching order with {@code indexes}
- * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(LivingEntity, ItemStack, AccessoryContext)} should always be called,
+ * @param forceOnEquip {@code true} if {@link IAccessory#onEquip(ItemStack, LivingEntity, AccessoryContext)} should always be called,
  *                                 regardless of other information, {@code false} otherwise
  */
 // todo: forceOnEquip is always true, probably related to the todo fix in AccessoryData

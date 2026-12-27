@@ -2,12 +2,19 @@ package net.novatores.ohmega.api.common.event;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.Event;
+import net.novatores.ohmega.api.common.item.IAccessory;
+import org.jetbrains.annotations.ApiStatus;
+import org.jspecify.annotations.NonNull;
 
+/**
+ * Event that is invoked for each call to {@link IAccessory#preferVanillaUse(ItemStack)}
+ */
 public final class AccessoryPreferVanillaUseEvent extends Event {
-    public final ItemStack stack;
+    public final @NonNull ItemStack stack;
     public boolean returnValue;
 
-    public AccessoryPreferVanillaUseEvent(ItemStack stack, boolean original) {
+    @ApiStatus.Internal
+    public AccessoryPreferVanillaUseEvent(@NonNull ItemStack stack, boolean original) {
         this.stack = stack;
         this.returnValue = original;
     }

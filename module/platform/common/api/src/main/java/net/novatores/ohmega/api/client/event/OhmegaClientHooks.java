@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.novatores.ohmega.api.client.OhmegaClient;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderContext;
+import net.novatores.ohmega.api.client.renderer.IAccessoryRenderer;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
@@ -28,105 +29,109 @@ public final class OhmegaClientHooks {
     @ApiStatus.Internal
     public static void bootstrap() {}
 
-    public static boolean extensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return IMPL.extensionAreWidgetsVisible(extension, original);
+    public static boolean accessoryLayerSubmit(@NonNull LivingEntityRenderState state, @NonNull PoseStack stack) {
+        return IMPL.accessoryLayerSubmit(state, stack);
     }
 
-    public static void extensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        IMPL.extensionExtractPost(extension, gui);
+    public static void accessoryRendererSubmitPost(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        IMPL.accessoryRendererSubmitPost(renderer, context);
     }
 
-    public static boolean extensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        return IMPL.extensionExtractPre(extension, gui);
+    public static boolean accessoryRendererSubmitPre(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        return IMPL.accessoryRendererSubmitPre(renderer, context);
     }
 
-    public static int extensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return IMPL.extensionGetHeight(extension, original);
+    public static boolean screenExtensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return IMPL.screenExtensionAreWidgetsVisible(extension, original);
     }
 
-    public static @NonNull LazyPosition extensionGetPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
-        return IMPL.extensionGetPosition(extension, original);
+    public static void screenExtensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                                  float partialTicks) {
+        IMPL.screenExtensionExtractPost(extension, gui, mx, my, partialTicks);
     }
 
-    public static @NonNull ArrayList<@NonNull Rect2i> extensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                                        @NonNull ArrayList<@NonNull Rect2i> original) {
-        return IMPL.extensionGetRects(extension, original);
+    public static boolean screenExtensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx,
+                                                    int my, float partialTicks) {
+        return IMPL.screenExtensionExtractPre(extension, gui, mx, my, partialTicks);
     }
 
-    public static @NonNull ArrayList<@NonNull SnapLine> extensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                                              @NonNull ArrayList<@NonNull SnapLine> original) {
-        return IMPL.extensionGetSnapLines(extension, original);
+    public static @NonNull LazyPosition screenExtensionGetElementPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
+        return IMPL.screenExtensionGetElementPosition(extension, original);
     }
 
-    public static int extensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return IMPL.extensionGetWidth(extension, original);
+    public static int screenExtensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return IMPL.screenExtensionGetHeight(extension, original);
     }
 
-    public static boolean extensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
-        return IMPL.extensionHasClickedOutside(extension, mx, my, original);
+    public static @NonNull ArrayList<@NonNull Rect2i> screenExtensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                              @NonNull ArrayList<@NonNull Rect2i> original) {
+        return IMPL.screenExtensionGetRects(extension, original);
     }
 
-    public static void extensionInitPost(WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
-        IMPL.extensionInitPost(extension, adder);
+    public static @NonNull ArrayList<@NonNull SnapLine> screenExtensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                                    @NonNull ArrayList<@NonNull SnapLine> original) {
+        return IMPL.screenExtensionGetSnapLines(extension, original);
     }
 
-    public static boolean extensionInitPre(WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
-        return IMPL.extensionInitPre(extension, adder);
+    public static int screenExtensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return IMPL.screenExtensionGetWidth(extension, original);
     }
 
-    public static boolean extensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return IMPL.extensionIsActive(extension, original);
+    public static boolean screenExtensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
+        return IMPL.screenExtensionHasClickedOutside(extension, mx, my, original);
     }
 
-    public static boolean extensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return IMPL.extensionSetVisible(extension, original);
+    public static void screenExtensionInitPost(WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
+        IMPL.screenExtensionInitPost(extension, adder);
     }
 
-    public static boolean renderAccessoryLayer(LivingEntityRenderState state, PoseStack stack) {
-        return IMPL.renderAccessoryLayer(state, stack);
+    public static boolean screenExtensionInitPre(WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.WidgetAdder adder) {
+        return IMPL.screenExtensionInitPre(extension, adder);
     }
 
-    public static void renderAccessoryPost(AccessoryRenderContext context) {
-        IMPL.renderAccessoryPost(context);
+    public static boolean screenExtensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return IMPL.screenExtensionIsActive(extension, original);
     }
 
-    public static boolean renderAccessoryPre(AccessoryRenderContext context) {
-        return IMPL.renderAccessoryPre(context);
+    public static boolean screenExtensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return IMPL.screenExtensionSetVisible(extension, original);
     }
 
     public interface Service {
-        boolean extensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
+        boolean accessoryLayerSubmit(@NonNull LivingEntityRenderState state, @NonNull PoseStack stack);
 
-        void extensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui);
+        void accessoryRendererSubmitPost(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context);
 
-        boolean extensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui);
+        boolean accessoryRendererSubmitPre(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context);
 
-        int extensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original);
+        boolean screenExtensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
 
-        @NonNull LazyPosition extensionGetPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original);
+        void screenExtensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                        float partialTicks);
 
-        @NonNull ArrayList<@NonNull Rect2i> extensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                              @NonNull ArrayList<@NonNull Rect2i> original);
+        boolean screenExtensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                          float partialTicks);
 
-        @NonNull ArrayList<@NonNull SnapLine> extensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
-                                                                    @NonNull ArrayList<@NonNull SnapLine> original);
+        @NonNull LazyPosition screenExtensionGetElementPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original);
 
-        int extensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original);
+        int screenExtensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original);
 
-        boolean extensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original);
+        @NonNull ArrayList<@NonNull Rect2i> screenExtensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                    @NonNull ArrayList<@NonNull Rect2i> original);
 
-        void extensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        @NonNull ArrayList<@NonNull SnapLine> screenExtensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                          @NonNull ArrayList<@NonNull SnapLine> original);
 
-        boolean extensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
+        int screenExtensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original);
 
-        boolean extensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
+        boolean screenExtensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original);
 
-        boolean extensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
+        void screenExtensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
 
-        boolean renderAccessoryLayer(@NonNull LivingEntityRenderState state, PoseStack stack);
+        boolean screenExtensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder);
 
-        void renderAccessoryPost(@NonNull AccessoryRenderContext context);
+        boolean screenExtensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
 
-        boolean renderAccessoryPre(@NonNull AccessoryRenderContext context);
+        boolean screenExtensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original);
     }
 }

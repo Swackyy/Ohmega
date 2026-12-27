@@ -145,7 +145,7 @@ public final class CommonCallbacks {
 
     public static void onSetupAccessoryTypeManager() {
         AccessoryTypeManager.unlockEvents();
-        OhmegaHooks.accessoryBind();
+        OhmegaHooks.accessoriesBind();
         AccessoryTypeManager.postOverrideTypes();
     }
 }

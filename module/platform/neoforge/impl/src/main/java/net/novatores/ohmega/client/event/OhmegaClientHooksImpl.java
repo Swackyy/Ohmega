@@ -5,12 +5,22 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.neoforged.neoforge.common.NeoForge;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionExtractEvent;
-import net.novatores.ohmega.api.client.event.AccessoryExtensionInitEvent;
-import net.novatores.ohmega.api.client.event.AccessoryLayerRenderEvent;
-import net.novatores.ohmega.api.client.event.AccessoryRenderEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionAreWidgetsVisibleEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionExtractEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionInitEvent;
+import net.novatores.ohmega.api.client.event.AccessoryLayerSubmitEvent;
+import net.novatores.ohmega.api.client.event.AccessoryRendererSubmitEvent;
 import net.novatores.ohmega.api.client.event.OhmegaClientHooks;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetElementPositionEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetHeightEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetRectsEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetSnapLinesEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionGetWidthEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionHasClickedOutsideEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionIsActiveEvent;
+import net.novatores.ohmega.api.client.event.ScreenExtensionSetVisibleEvent;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderContext;
+import net.novatores.ohmega.api.client.renderer.IAccessoryRenderer;
 import net.novatores.ohmega.api.client.screen.AccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.LazyPosition;
 import net.novatores.ohmega.api.client.screen.SnapLine;
@@ -22,82 +32,86 @@ import java.util.ArrayList;
 @SuppressWarnings("unused")
 public final class OhmegaClientHooksImpl implements OhmegaClientHooks.Service {
     @Override
-    public boolean extensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return false;
+    public boolean accessoryLayerSubmit(@NonNull LivingEntityRenderState state, @NonNull PoseStack stack) {
+        return NeoForge.EVENT_BUS.post(new AccessoryLayerSubmitEvent(state, stack)).isCanceled();
     }
 
     @Override
-    public void extensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        NeoForge.EVENT_BUS.post(new AccessoryExtensionExtractEvent.Post(extension, gui));
+    public void accessoryRendererSubmitPost(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        NeoForge.EVENT_BUS.post(new AccessoryRendererSubmitEvent.Post(renderer, context));
     }
 
     @Override
-    public boolean extensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui) {
-        return NeoForge.EVENT_BUS.post(new AccessoryExtensionExtractEvent.Pre(extension, gui)).isCanceled();
+    public boolean accessoryRendererSubmitPre(@NonNull IAccessoryRenderer renderer, @NonNull AccessoryRenderContext context) {
+        return NeoForge.EVENT_BUS.post(new AccessoryRendererSubmitEvent.Pre(renderer, context)).isCanceled();
     }
 
     @Override
-    public int extensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return 0;
+    public boolean screenExtensionAreWidgetsVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionAreWidgetsVisibleEvent(extension, original)).returnValue;
     }
 
     @Override
-    public @NonNull LazyPosition extensionGetPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
-        return null;
+    public void screenExtensionExtractPost(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                           float partialTicks) {
+        NeoForge.EVENT_BUS.post(new ScreenExtensionExtractEvent.Post(extension, gui, mx, my, partialTicks));
     }
 
     @Override
-    public @NonNull ArrayList<@NonNull Rect2i> extensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull ArrayList<@NonNull Rect2i> original) {
-        return null;
+    public boolean screenExtensionExtractPre(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull GuiGraphicsExtractor gui, int mx, int my,
+                                             float partialTicks) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionExtractEvent.Pre(extension, gui, mx, my, partialTicks)).isCanceled();
     }
 
     @Override
-    public @NonNull ArrayList<@NonNull SnapLine> extensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull ArrayList<@NonNull SnapLine> original) {
-        return null;
+    public @NonNull LazyPosition screenExtensionGetElementPosition(@NonNull WrappedAccessoryScreenExtension<?> extension, @NonNull LazyPosition original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionGetElementPositionEvent(extension, original)).position;
     }
 
     @Override
-    public int extensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
-        return 0;
+    public int screenExtensionGetHeight(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionGetHeightEvent(extension, original)).returnValue;
     }
 
     @Override
-    public boolean extensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
-        return false;
+    public @NonNull ArrayList<@NonNull Rect2i> screenExtensionGetRects(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                       @NonNull ArrayList<@NonNull Rect2i> original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionGetRectsEvent(extension, original)).rects;
     }
 
     @Override
-    public void extensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
-        NeoForge.EVENT_BUS.post(new AccessoryExtensionInitEvent.Post(extension, adder));
+    public @NonNull ArrayList<@NonNull SnapLine> screenExtensionGetSnapLines(@NonNull WrappedAccessoryScreenExtension<?> extension,
+                                                                             @NonNull ArrayList<@NonNull SnapLine> original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionGetSnapLinesEvent(extension, original)).snapLines;
     }
 
     @Override
-    public boolean extensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
-        return NeoForge.EVENT_BUS.post(new AccessoryExtensionInitEvent.Pre(extension, adder)).isCanceled();
+    public int screenExtensionGetWidth(@NonNull WrappedAccessoryScreenExtension<?> extension, int original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionGetWidthEvent(extension, original)).returnValue;
     }
 
     @Override
-    public boolean extensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return false;
+    public boolean screenExtensionHasClickedOutside(@NonNull WrappedAccessoryScreenExtension<?> extension, double mx, double my, boolean original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionHasClickedOutsideEvent(extension, mx, my, original)).returnValue;
     }
 
     @Override
-    public boolean extensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
-        return false;
+    public void screenExtensionInitPost(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+        NeoForge.EVENT_BUS.post(new ScreenExtensionInitEvent.Post(extension, adder));
     }
 
     @Override
-    public boolean renderAccessoryLayer(@NonNull LivingEntityRenderState state, PoseStack stack) {
-        return NeoForge.EVENT_BUS.post(new AccessoryLayerRenderEvent(state, stack)).isCanceled();
+    public boolean screenExtensionInitPre(@NonNull WrappedAccessoryScreenExtension<?> extension, AccessoryScreenExtension.@NonNull WidgetAdder adder) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionInitEvent.Pre(extension, adder)).isCanceled();
     }
 
     @Override
-    public void renderAccessoryPost(@NonNull AccessoryRenderContext context) {
-        NeoForge.EVENT_BUS.post(new AccessoryRenderEvent.Post(context));
+    public boolean screenExtensionIsActive(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionIsActiveEvent(extension, original)).returnValue;
     }
 
     @Override
-    public boolean renderAccessoryPre(@NonNull AccessoryRenderContext context) {
-        return NeoForge.EVENT_BUS.post(new AccessoryRenderEvent.Pre(context)).isCanceled();
+    public boolean screenExtensionSetVisible(@NonNull WrappedAccessoryScreenExtension<?> extension, boolean original) {
+        return NeoForge.EVENT_BUS.post(new ScreenExtensionSetVisibleEvent(extension, original)).returnValue;
     }
 }
