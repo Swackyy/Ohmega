@@ -32,6 +32,7 @@ public final class OhmegaBootstrap {
             Ohmega.bootstrap();
 
             // Bootstrap services
+            OhmegaCommandNodes.bootstrap();
             OhmegaCriteriaTriggers.bootstrap();
             OhmegaDataAttachments.bootstrap();
             OhmegaDataComponents.bootstrap();

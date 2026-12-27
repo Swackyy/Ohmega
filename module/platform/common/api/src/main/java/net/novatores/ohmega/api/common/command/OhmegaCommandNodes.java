@@ -6,7 +6,6 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
-import net.novatores.ohmega.api.client.OhmegaClient;
 import net.novatores.ohmega.api.client.command.OhmegaClientCommandNodes;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.command.node.CommandNodeConfigurer;
@@ -24,7 +23,7 @@ import java.util.Map;
  * @apiNote Custom commands should most likely only be used if you are creating an addon for the mod itself, or if you are me :p
  */
 public final class OhmegaCommandNodes {
-    private static final @NonNull Service IMPL = OhmegaClient.loadService(Service.class);
+    private static final @NonNull Service IMPL = Ohmega.loadService(Service.class);
     private static final @NonNull ArrayList<@NonNull Builder> BUILDERS = new ArrayList<>();
     private static final @NonNull ArrayList<@NonNull Pair<@NonNull String, @Nullable String>> HELP_NODES = new ArrayList<>();
 
