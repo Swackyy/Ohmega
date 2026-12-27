@@ -49,7 +49,7 @@
   "accessWidener": "aw.accesswidener",
   "depends": {
     "fabricloader": "${platformFabricVersionRange}",
-    "minecraft": "~${minecraftVersionRangeMin}",
+    "minecraft": ">=${minecraftVersionRangeMin} <=${minecraftVersionRangeMax}",
     "java": ">=${configurationJavaVersion}",
     "fabric-api": "*",
     "forgeconfigapiport": "${platformFabricDependencyForgeConfigApiPortVersionRange}"
