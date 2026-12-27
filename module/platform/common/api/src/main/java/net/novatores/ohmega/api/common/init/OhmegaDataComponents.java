@@ -63,7 +63,6 @@ public final class OhmegaDataComponents {
         return DataComponentType.<Boolean>builder()
                 .persistent(Codec.BOOL)
                 .networkSynchronized(ByteBufCodecs.BOOL)
-                .cacheEncoding()
                 .build();
     }
 
@@ -81,7 +80,6 @@ public final class OhmegaDataComponents {
         return DataComponentType.<Integer>builder()
                 .persistent(Codec.INT)
                 .networkSynchronized(ByteBufCodecs.VAR_INT)
-                .cacheEncoding()
                 .build();
     }
 
