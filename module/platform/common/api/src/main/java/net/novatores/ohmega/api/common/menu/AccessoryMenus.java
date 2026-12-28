@@ -331,7 +331,7 @@ public final class AccessoryMenus {
                         return ItemStack.EMPTY;
                     }
                 } else {
-                    if (index > 45 && index < 52) { // Accessory -> inventory
+                    if (slot instanceof IAccessorySlotProvider) { // Accessory -> inventory
                         ItemStack stack1 = tryMoveItemStackTo(player, menu, stack, 9, 45, false);
 
                         if (!stack1.isEmpty()) {
