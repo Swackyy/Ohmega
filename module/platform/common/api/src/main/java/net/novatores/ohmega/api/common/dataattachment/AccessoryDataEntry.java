@@ -104,7 +104,6 @@ public final class AccessoryDataEntry {
         return context;
     }
 
-    // todo: allow forwards simulation for removal of a type
     /**
      * Predicate function to assert validity of an {@link ItemStack} candidate to place it in a slot
      * @param entity the entity attempting to equip this item / this call is relevant towards

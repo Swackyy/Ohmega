@@ -9,7 +9,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 
-// todo: clear added slots and replace with new ones on config change
 /**
  * Implemented by {@link AbstractContainerMenu}s to allow them to have an accessory extension.
  * See {@link AccessoryMenus} for crucial implementation details
@@ -23,13 +22,26 @@ import java.util.ArrayList;
  * failing to call them may cause your menu to not have an extension applied
  */
 public interface IAccessoryMenu {
-    // todo: or throw version
     /**
-     * Retrieve the accessory extension bound to this menu.
-     * If using this, you should almost always check for nullability
+     * Retrieve the accessory extension bound to this menu
      * @return bound accessory extension
+     * @apiNote If using this, you should almost always check for nullability
      */
     @Nullable WrappedAccessoryMenuExtension<?> getAccessoryExtension();
+
+    /**
+     * Retrieve the (non-null) accessory extension bound to this menu or throws if {@code null}
+     * @return bound accessory extension
+     */
+    default @NonNull WrappedAccessoryMenuExtension<?> getAccessoryExtensionOrThrow() {
+        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
+
+        if (extension != null) {
+            return extension;
+        }
+
+        throw new NullPointerException("Accessory menu extension should not be null");
+    }
 
     /**
      * Set the accessory extension bound to this menu.
@@ -44,13 +56,8 @@ public interface IAccessoryMenu {
      * @return a list of strictly {@link AccessorySlot}s added with the accessory extension
      */
     default @Nullable ArrayList<@NonNull AccessorySlot> getSlots() {
-        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
+        return getAccessoryExtensionOrThrow().getSlots();
 
-        if (extension != null) {
-            return extension.getSlots();
-        }
-
-        return null;
     }
 
     /**
@@ -58,13 +65,8 @@ public interface IAccessoryMenu {
      * @return {@code true} if the accessory extension should be shown, {@code false} otherwise
      */
     default boolean isAccessoryExtensionVisible() {
-        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
+        return getAccessoryExtensionOrThrow().isVisible();
 
-        if (extension != null) {
-            return extension.isVisible();
-        }
-
-        return false;
     }
 
     /**
@@ -72,10 +74,6 @@ public interface IAccessoryMenu {
      * @param value {@code true} to make the extension visible, {@code false} to hide it
      */
     default void setAccessoryExtensionVisible(boolean value) {
-        WrappedAccessoryMenuExtension<?> extension = getAccessoryExtension();
-
-        if (extension != null) {
-            extension.setVisible(value);
-        }
+        getAccessoryExtensionOrThrow().setVisible(value);
     }
 }

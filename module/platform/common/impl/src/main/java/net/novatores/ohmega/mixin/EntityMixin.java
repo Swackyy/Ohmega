@@ -20,11 +20,9 @@ abstract class EntityMixin {
     private void load(ValueInput input, CallbackInfo ci) {
         if ((Object) this instanceof ServerPlayer player) {
             InventoryMenu menu = player.inventoryMenu;
-            WrappedAccessoryMenuExtension<?> extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtension();
+            WrappedAccessoryMenuExtension<?> extension = AccessoryMenus.assertImplementation(menu).getAccessoryExtensionOrThrow();
 
-            if (extension != null) {
-                extension.setSlots(AccessoryMenus.createSlots(menu, player, extension));
-            }
+            extension.setSlots(AccessoryMenus.createSlots(menu, player, extension));
         }
     }
 }

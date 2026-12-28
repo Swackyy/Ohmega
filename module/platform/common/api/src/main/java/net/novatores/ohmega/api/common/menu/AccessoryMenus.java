@@ -33,7 +33,7 @@ public final class AccessoryMenus {
     private AccessoryMenus() {}
 
     /**
-     * Asserts that the passed {@link AbstractContainerMenu} implements {@link IAccessoryMenu}, otherwise {@code throw}s
+     * Asserts that the passed {@link AbstractContainerMenu} implements {@link IAccessoryMenu} and returns it, otherwise {@code throw}s
      * @param menu vanilla menu instance to assert
      * @return the cast {@link IAccessoryMenu}
      */
@@ -160,11 +160,9 @@ public final class AccessoryMenus {
             }
         }
 
-        WrappedAccessoryMenuExtension<?> extension = accessoryMenu.getAccessoryExtension();
+        WrappedAccessoryMenuExtension<?> extension = accessoryMenu.getAccessoryExtensionOrThrow();
 
-        if (extension != null) {
-            extension.setSlots(createSlots(menu, player, extension));
-        }
+        extension.setSlots(createSlots(menu, player, extension));
     }
 
     /**

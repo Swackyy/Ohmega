@@ -74,7 +74,7 @@ public final class AccessoryScreens {
     }
 
     /**
-     * Asserts that the passed {@link AbstractContainerScreen} implements {@link IAccessoryScreen}, otherwise {@code throw}s
+     * Asserts that the passed {@link AbstractContainerScreen} implements {@link IAccessoryScreen} and returns it, otherwise {@code throw}s
      * @param screen vanilla screen instance to assert
      * @return the cast {@link IAccessoryScreen}
      */
@@ -174,17 +174,14 @@ public final class AccessoryScreens {
     public static void onConstruct(@NonNull AbstractContainerScreen<?> screen) {
         IAccessoryMenu accessoryMenu = AccessoryMenus.assertImplementation(screen.getMenu());
         IAccessoryScreen accessoryScreen = assertImplementation(screen);
-        WrappedAccessoryMenuExtension<?> menuExtension = accessoryMenu.getAccessoryExtension();
 
-        if (menuExtension != null) {
-            applySlotOffsets(accessoryMenu, accessoryScreen);
+        applySlotOffsets(accessoryMenu, accessoryScreen);
 
-            WrappedAccessoryScreenExtension<?> extension = attachExtension(screen, menuExtension, accessoryScreen);
+        WrappedAccessoryScreenExtension<?> extension = attachExtension(screen, accessoryMenu.getAccessoryExtensionOrThrow(), accessoryScreen);
 
-            if (OhmegaClientConfig.getData().compatibilityMode().get() && accessoryScreen.isAccessoryExtensionVisible()) {
-                screen.imageWidth += extension.getExtraWidth();
-                screen.imageHeight += extension.getExtraHeight();
-            }
+        if (OhmegaClientConfig.getData().compatibilityMode().get() && accessoryScreen.isAccessoryExtensionVisible()) {
+            screen.imageWidth += extension.getExtraWidth();
+            screen.imageHeight += extension.getExtraHeight();
         }
     }
 
