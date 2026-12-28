@@ -27,7 +27,7 @@ abstract class NeoForge_AbstractContainerScreenMixin<T extends AbstractContainer
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/KeyMapping;isActiveAndMatches(Lcom/mojang/blaze3d/platform/InputConstants$Key;)Z",
                     ordinal = 0))
-    private boolean keyPressed(KeyMapping instance, InputConstants.Key key, Operation<Boolean> handle, @Local(argsOnly = true) KeyEvent event) {
+    private boolean keyPressed(KeyMapping instance, InputConstants.Key key, Operation<Boolean> handle, KeyEvent event) {
         if (ClientCallbacks.onKeyPressedInMenu((AbstractContainerScreen<?>) (Object) this, event)) {
             return true;
         }

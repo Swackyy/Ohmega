@@ -43,7 +43,7 @@ abstract class LivingEntityMixin extends Entity implements Attackable, WaypointT
             method = "getVisibilityPercent",
             at = @At(
                     value = "RETURN"))
-    private double getVisibilityPercent(double original, @Local(argsOnly = true) Entity targetingEntity) {
+    private double getVisibilityPercent(double original, Entity targetingEntity) {
         return CommonCallbacks.getVisibilityPercentModifier((LivingEntity) (Object) this, targetingEntity);
     }
 

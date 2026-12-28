@@ -23,7 +23,7 @@ abstract class InventoryChangeTrigger_TriggerInstanceMixin implements SimpleCrit
                     value = "INVOKE",
                     target = "Ljava/util/List;isEmpty()Z",
                     ordinal = 1))
-    private boolean matches(List<ItemPredicate> list, Operation<Boolean> handle, @Local(argsOnly = true) Inventory inventory) {
+    private boolean matches(List<ItemPredicate> list, Operation<Boolean> handle, Inventory inventory) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(inventory.player).getEntries()) {
             if (list.isEmpty()) {
                 return true;

@@ -19,7 +19,7 @@ abstract class PiglinAiMixin {
             at = @At(
                     value = "RETURN",
                     ordinal = 1))
-    private static boolean isWearingSafeArmor(boolean original, @Local(argsOnly = true) LivingEntity entity) {
+    private static boolean isWearingSafeArmor(boolean original, LivingEntity entity) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(entity).getEntries()) {
             ItemStack stack = entry.getStack();
 

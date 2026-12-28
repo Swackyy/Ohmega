@@ -40,7 +40,7 @@ abstract class InventoryMixin {
             method = "clearOrCountMatchingItems",
             at = @At(
                     value = "RETURN"))
-    private int clearOrCountMatchingItems(int original, @Local(argsOnly = true) Predicate<ItemStack> filter, @Local(argsOnly = true) int max) {
+    private int clearOrCountMatchingItems(int original, Predicate<ItemStack> filter, int max) {
         if (OhmegaServerConfig.getData().injectVanillaClear().get()) {
             original += OhmegaDataAttachments.getData(player).clearMatchingItems(player, filter, max, AccessoryContext.UNKNOWN);
         }
@@ -53,7 +53,7 @@ abstract class InventoryMixin {
             at = @At(
                     value = "RETURN",
                     ordinal = 1))
-    private boolean contains(boolean original, @Local(argsOnly = true) ItemStack searchStack) {
+    private boolean contains(boolean original, ItemStack searchStack) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(player).getEntries()) {
             ItemStack stack = entry.getStack();
 
@@ -70,7 +70,7 @@ abstract class InventoryMixin {
             at = @At(
                     value = "RETURN",
                     ordinal = 1))
-    private boolean contains(boolean original, @Local(argsOnly = true) TagKey<Item> tag) {
+    private boolean contains(boolean original, TagKey<Item> tag) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(player).getEntries()) {
             ItemStack stack = entry.getStack();
 
@@ -87,7 +87,7 @@ abstract class InventoryMixin {
             at = @At(
                     value = "RETURN",
                     ordinal = 1))
-    private boolean contains(boolean original, @Local(argsOnly = true) Predicate<ItemStack> filter) {
+    private boolean contains(boolean original, Predicate<ItemStack> filter) {
         for (AccessoryDataEntry entry : OhmegaDataAttachments.getData(player).getEntries()) {
             if (filter.test(entry.getStack())) {
                 return true;
