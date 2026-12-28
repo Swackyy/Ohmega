@@ -23,14 +23,10 @@ import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
-import net.novatores.ohmega.api.common.menu.AccessorySlot;
-import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
 import net.novatores.ohmega.api.common.network.OhmegaNetworking;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncDataPacket;
 import net.novatores.ohmega.common.command.OhmegaRootCommand;
-import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
 import java.util.Collection;
 
 public final class CommonCallbacks {
@@ -108,21 +104,6 @@ public final class CommonCallbacks {
 
     public static void onLivingTrack(ServerPlayer tracker, LivingEntity tracked) {
         OhmegaNetworking.sendS2C(tracker, new SyncDataPacket(tracked.getId(), OhmegaDataAttachments.getData(tracked), -1));
-    }
-
-    public static void onPlayerChangeDimension(ServerPlayer player) {
-        if (player.inventoryMenu instanceof IAccessoryMenu accessoryMenu) {
-            ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
-            int startIndex;
-
-            if (slots != null && !slots.isEmpty()) {
-                startIndex = slots.getFirst().index;
-            } else {
-                startIndex = 0;
-            }
-
-            OhmegaNetworking.sendS2C(player, new SyncDataPacket(player.getId(), OhmegaDataAttachments.getData(player), startIndex));
-        }
     }
 
     public static <T extends SharedSuggestionProvider> void onRegisterCommonCommands(

@@ -93,13 +93,6 @@ public final class CommonEvents {
     }
 
     @SubscribeEvent
-    public static void onPlayerChangeDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            CommonCallbacks.onPlayerChangeDimension(player);
-        }
-    }
-
-    @SubscribeEvent
     public static void onPlayerTrack(PlayerEvent.StartTracking event) {
         if (event.getEntity() instanceof ServerPlayer tracker && event.getTarget() instanceof LivingEntity tracked) {
             CommonCallbacks.onLivingTrack(tracker, tracked);

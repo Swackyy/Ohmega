@@ -9,7 +9,7 @@ import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Synchronises the attached accessory data for an entity with a client
+ * Synchronises the attached accessory data for an entity with a client and sets the client's slots
  * @param entityId the entity of which the accessory data is attached
  * @param data the attached {@link AccessoryData} instance
  * @param startIndex the start index of which to synchronise entries

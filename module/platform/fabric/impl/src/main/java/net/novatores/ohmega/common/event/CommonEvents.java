@@ -5,7 +5,6 @@ import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -59,7 +58,6 @@ public final class CommonEvents {
             ServerEntityEvents.ENTITY_UNLOAD.register(CommonEvents::onEntityUnload);
             EntityTrackingEvents.START_TRACKING.register(CommonEvents::onLivingTrack);
             CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.OP_BLOCKS).register(CommonEvents::onModifyCreativeOpBlocksTab);
-            ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(CommonEvents::onPlayerChangeDimension);
             CommandRegistrationCallback.EVENT.register(CommonEvents::onRegisterCommands);
             ServerLifecycleEvents.SERVER_STARTING.register(CommonEvents::onServerStarting);
             ItemEvents.USE.register(CommonEvents::onUseItem);
@@ -110,10 +108,6 @@ public final class CommonEvents {
         if (output.shouldShowOpRestrictedItems()) {
             output.accept(OhmegaItems.getAngelRing());
         }
-    }
-
-    private static void onPlayerChangeDimension(ServerPlayer player, ServerLevel from, ServerLevel to) {
-        CommonCallbacks.onPlayerChangeDimension(player);
     }
 
     private static void onRegisterCommands(
