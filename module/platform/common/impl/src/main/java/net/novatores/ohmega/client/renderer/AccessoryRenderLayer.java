@@ -23,7 +23,6 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 
-// todo: cache renderer entries if possible
 public final class AccessoryRenderLayer<T extends LivingEntityRenderState, U extends EntityModel<? super T>> extends RenderLayer<T, U> {
     private final EntityRendererProvider.Context providerContext;
 

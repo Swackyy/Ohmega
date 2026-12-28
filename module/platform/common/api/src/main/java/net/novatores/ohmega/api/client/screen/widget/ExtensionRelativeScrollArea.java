@@ -125,7 +125,6 @@ public class ExtensionRelativeScrollArea extends AbstractScrollArea {
         return contentHeight;
     }
 
-    // todo: remove the access widener entries for this (scrollbarSettings & scrolling)
     @Override
     protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
         extractScrollbar(gui, mx, my);
