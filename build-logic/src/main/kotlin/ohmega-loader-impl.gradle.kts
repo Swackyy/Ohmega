@@ -92,7 +92,33 @@ if (rootProject.file("secrets.properties").exists()) {
 
             modLoaders.add(project.name)
 
-            // todo: see if i can add sgui as bundled dep on fabric when polymer compat is on, and other optional deps
+            var optionalDependencies: MutableList<String> = mutableListOf()
+
+            if (project.name == "fabric") {
+                if (compatFiguraEnabled.toBoolean()) {
+                    // Use upstream Figura if applicable, else the/a fork
+                    optionalDependencies.add("nofigura")
+                }
+
+                if (compatPolymerEnabled.toBoolean()) {
+                    optionalDependencies.add("polymer")
+                }
+            }
+
+            if (project.name != "forge") {
+                if (compatJeiEnabled.toBoolean()) {
+                    optionalDependencies.add("jei")
+                }
+
+                if (compatReiEnabled.toBoolean()) {
+                    optionalDependencies.add("rei")
+                }
+
+                if (compatRrvEnabled.toBoolean()) {
+                    optionalDependencies.add("rrv")
+                }
+            }
+
             curseforge {
                 accessToken.set(findProperty("secretsCurseForgeToken").toString())
                 client = true
@@ -109,10 +135,13 @@ if (rootProject.file("secrets.properties").exists()) {
                 if (project.name == "fabric") {
                     requires("fabric-api")
                     requires("forge-config-api-port")
+
+                    for (optionalDependency: String in optionalDependencies) {
+                        optional(optionalDependency)
+                    }
                 }
             }
 
-            // todo: see if i can add sgui as bundled dep on fabric when polymer compat is on, and other optional deps
             modrinth {
                 accessToken.set(findProperty("secretsModrinthToken").toString())
                 projectId = "scvT0o5w"
@@ -126,6 +155,10 @@ if (rootProject.file("secrets.properties").exists()) {
                 if (project.name == "fabric") {
                     requires("fabric-api")
                     requires("forge-config-api-port")
+
+                    for (optionalDependency: String in optionalDependencies) {
+                        optional(optionalDependency)
+                    }
                 }
             }
         }
