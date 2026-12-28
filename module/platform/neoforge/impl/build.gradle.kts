@@ -78,11 +78,11 @@ dependencies {
         compatModuleDependency(this, "rei:rei-neoforge")
 
         if (compatReiEnabledRuntime.toBoolean()) {
-            runtimeOnly(libs.platform.neoforge.compat.rei)
-
-            constraints {
-                runtimeOnly("dev.architectury:architectury-neoforge:21.0.7")
+            runtimeOnly(libs.platform.neoforge.compat.rei) {
+                exclude("dev.architectury", "architectury-neoforge")
             }
+
+            runtimeOnly("dev.architectury:architectury-neoforge:21.0.7")
         }
     }
 

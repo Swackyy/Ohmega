@@ -137,18 +137,20 @@ if (rootDir.resolve("secrets.properties").exists()) {
                             }
                         }
 
-                        // todo: check removals, testing with all compats enabled
                         withXml {
                             (asNode().get("dependencies") as NodeList?)?.getAt("dependency")?.filterIsInstance<Node>()?.forEach { dep ->
                                 val groupId: String = (dep.get("groupId") as NodeList).text()
                                 val artifactId: String = (dep.get("artifactId") as NodeList).text()
 
                                 if (
+                                    artifactId.contains("architectury")           ||
                                     artifactId.contains("asm")                    ||
                                     groupId.contains("fabricmc")                  ||
+                                    artifactId.contains("figura")                 ||
                                     artifactId.contains("jei")                    ||
                                     groupId.contains("minecraftforge")            ||
                                     artifactId.contains("modmenu")                ||
+                                    artifactId.contains("nofigura")               ||
                                     artifactId.contains("polymer")                ||
                                     artifactId.contains("reliable-recipe-viewer") ||
                                     artifactId.contains("RoughlyEnoughItems")     ||
