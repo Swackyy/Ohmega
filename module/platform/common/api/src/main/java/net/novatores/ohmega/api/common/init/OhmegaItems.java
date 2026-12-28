@@ -53,6 +53,6 @@ public final class OhmegaItems {
 
     @LoaderService
     public interface Service {
-        Item getAngelRing();
+        @NonNull Item getAngelRing();
     }
 }

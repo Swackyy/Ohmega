@@ -11,12 +11,12 @@ import org.jspecify.annotations.NonNull;
 @SuppressWarnings("unused")
 public final class OhmegaKeyMappingsImpl implements OhmegaKeyMappings.Service {
     @Override
-    public KeyMapping createMapping(String name, int key) {
+    public @NonNull KeyMapping createMapping(@NonNull String name, int key) {
         return new OhmegaKeyMapping(name, key);
     }
 
     @Override
-    public boolean isInstance(KeyMapping other) {
+    public boolean isInstance(@NonNull KeyMapping other) {
         return other instanceof OhmegaKeyMapping;
     }
 

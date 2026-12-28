@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
 import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
 
@@ -21,12 +22,12 @@ public final class OhmegaDataAttachmentsImpl implements OhmegaDataAttachments.Se
     public static void init() {}
 
     @Override
-    public AccessoryData getData(LivingEntity entity) {
+    public @NonNull AccessoryData getData(@NonNull LivingEntity entity) {
         return entity.getAttachedOrCreate(ACCESSORY);
     }
 
     @Override
-    public void setData(LivingEntity entity, AccessoryData data) {
+    public void setData(@NonNull LivingEntity entity, @NonNull AccessoryData data) {
         entity.setAttached(ACCESSORY, data);
     }
 }

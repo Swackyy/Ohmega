@@ -29,7 +29,7 @@ public final class OhmegaItemsImpl implements OhmegaItems.Service {
     }
 
     @Override
-    public Item getAngelRing() {
+    public @NonNull Item getAngelRing() {
         return ANGEL_RING.value();
     }
 }

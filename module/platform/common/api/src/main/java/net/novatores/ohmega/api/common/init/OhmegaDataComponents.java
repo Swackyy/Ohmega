@@ -121,17 +121,17 @@ public final class OhmegaDataComponents {
 
     @LoaderService
     public interface Service {
-        String ACCESSORY_ACTIVE_MODIFIERS_KEY = "accessory_active_modifiers";
-        String ACTIVE_KEY = "active";
-        String SLOT_INDEX_KEY = "slot_index";
-        String SLOT_ACTIVE_MODIFIERS_KEY = "slot_active_modifiers";
+        @NonNull String ACCESSORY_ACTIVE_MODIFIERS_KEY = "accessory_active_modifiers";
+        @NonNull String ACTIVE_KEY = "active";
+        @NonNull String SLOT_INDEX_KEY = "slot_index";
+        @NonNull String SLOT_ACTIVE_MODIFIERS_KEY = "slot_active_modifiers";
 
-        DataComponentType<ItemAttributeModifiers> getAccessoryActiveModifiers();
+        @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getAccessoryActiveModifiers();
 
-        DataComponentType<Boolean> getActive();
+        @NonNull DataComponentType<@NonNull Boolean> getActive();
 
-        DataComponentType<Integer> getSlotIndex();
+        @NonNull DataComponentType<@NonNull Integer> getSlotIndex();
 
-        DataComponentType<ItemAttributeModifiers> getSlotActiveModifiers();
+        @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getSlotActiveModifiers();
     }
 }

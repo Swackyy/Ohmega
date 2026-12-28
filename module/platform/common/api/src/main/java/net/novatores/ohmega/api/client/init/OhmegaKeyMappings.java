@@ -170,8 +170,8 @@ public final class OhmegaKeyMappings {
 
     @LoaderService
     public interface Service {
-        KeyMapping createMapping(String name, int key);
+        @NonNull KeyMapping createMapping(@NonNull String name, int key);
 
-        boolean isInstance(KeyMapping other);
+        boolean isInstance(@NonNull KeyMapping other);
     }
 }

@@ -8,6 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.init.OhmegaDataComponents;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Supplier;
 
@@ -28,22 +29,22 @@ public final class OhmegaDataComponentsImpl implements OhmegaDataComponents.Serv
     }
 
     @Override
-    public DataComponentType<ItemAttributeModifiers> getAccessoryActiveModifiers() {
+    public @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getAccessoryActiveModifiers() {
         return ACCESSORY_ACTIVE_MODIFIERS.get();
     }
 
     @Override
-    public DataComponentType<Boolean> getActive() {
+    public @NonNull DataComponentType<@NonNull Boolean> getActive() {
         return ACTIVE.get();
     }
 
     @Override
-    public DataComponentType<Integer> getSlotIndex() {
+    public @NonNull DataComponentType<@NonNull Integer> getSlotIndex() {
         return SLOT_INDEX.get();
     }
 
     @Override
-    public DataComponentType<ItemAttributeModifiers> getSlotActiveModifiers() {
+    public @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getSlotActiveModifiers() {
         return SLOT_ACTIVE_MODIFIERS.get();
     }
 }

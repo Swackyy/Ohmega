@@ -28,6 +28,6 @@ public final class OhmegaClientNetworking {
 
     @LoaderService
     public interface Service {
-        void sendC2S(CustomPacketPayload packet);
+        void sendC2S(@NonNull CustomPacketPayload packet);
     }
 }

@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.novatores.ohmega.api.common.init.OhmegaItemKeys;
 import net.novatores.ohmega.api.common.init.OhmegaItems;
 import net.novatores.ohmega.common.item.AngelRing;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
 
@@ -22,7 +23,7 @@ public final class OhmegaItemsImpl implements OhmegaItems.Service {
     }
 
     @Override
-    public Item getAngelRing() {
+    public @NonNull Item getAngelRing() {
         return ANGEL_RING;
     }
 }

@@ -27,8 +27,8 @@ public final class OhmegaCriteriaTriggers {
 
     @LoaderService
     public interface Service {
-        String ACCESSORY_CHANGE_KEY = "accessory_change";
+        @NonNull String ACCESSORY_CHANGE_KEY = "accessory_change";
 
-        AccessoryChangeTrigger getAccessoryChange();
+        @NonNull AccessoryChangeTrigger getAccessoryChange();
     }
 }

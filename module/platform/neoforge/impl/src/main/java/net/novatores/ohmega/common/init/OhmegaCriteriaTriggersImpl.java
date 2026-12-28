@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.advancement.trigger.AccessoryChangeTrigger;
 import net.novatores.ohmega.api.common.init.OhmegaCriteriaTriggers;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.Supplier;
 
@@ -26,7 +27,7 @@ public final class OhmegaCriteriaTriggersImpl implements OhmegaCriteriaTriggers.
     }
 
     @Override
-    public AccessoryChangeTrigger getAccessoryChange() {
+    public @NonNull AccessoryChangeTrigger getAccessoryChange() {
         return ACCESSORY_CHANGE.get();
     }
 }

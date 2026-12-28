@@ -36,7 +36,7 @@ public record AccessoryRenderStateData(ArrayList<AccessoryDataEntry> entries) {
 
     @LoaderService
     public interface Service {
-        Identifier ID = Ohmega.id("accessory_data");
+        @NonNull Identifier ID = Ohmega.id("accessory_data");
 
         @Nullable AccessoryRenderStateData getData(@NonNull LivingEntityRenderState state);
     }

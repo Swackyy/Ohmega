@@ -29,6 +29,6 @@ public final class OhmegaNetworking {
 
     @LoaderService
     public interface Service {
-        void sendS2C(ServerPlayer receiver, CustomPacketPayload packet);
+        void sendS2C(@NonNull ServerPlayer receiver, @NonNull CustomPacketPayload packet);
     }
 }

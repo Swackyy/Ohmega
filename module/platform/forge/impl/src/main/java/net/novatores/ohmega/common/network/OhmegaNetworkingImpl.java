@@ -19,6 +19,7 @@ import net.novatores.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
 import net.novatores.ohmega.client.network.OhmegaClientPacketHandlers;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 
@@ -27,7 +28,7 @@ public final class OhmegaNetworkingImpl implements OhmegaNetworking.Service {
     public static SimpleChannel channel;
 
     @Override
-    public void sendS2C(ServerPlayer receiver, CustomPacketPayload packet) {
+    public void sendS2C(@NonNull ServerPlayer receiver, @NonNull CustomPacketPayload packet) {
         channel.send(packet, PacketDistributor.PLAYER.with(receiver));
     }
 

@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.init.OhmegaDataComponents;
+import org.jspecify.annotations.NonNull;
 
 @SuppressWarnings("unused")
 public final class OhmegaDataComponentsImpl implements OhmegaDataComponents.Service {
@@ -19,22 +20,22 @@ public final class OhmegaDataComponentsImpl implements OhmegaDataComponents.Serv
     }
 
     @Override
-    public DataComponentType<ItemAttributeModifiers> getAccessoryActiveModifiers() {
+    public @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getAccessoryActiveModifiers() {
         return ACCESSORY_ACTIVE_MODIFIERS;
     }
 
     @Override
-    public DataComponentType<Boolean> getActive() {
+    public @NonNull DataComponentType<@NonNull Boolean> getActive() {
         return ACTIVE;
     }
 
     @Override
-    public DataComponentType<Integer> getSlotIndex() {
+    public @NonNull DataComponentType<@NonNull Integer> getSlotIndex() {
         return SLOT_INDEX;
     }
 
     @Override
-    public DataComponentType<ItemAttributeModifiers> getSlotActiveModifiers() {
+    public @NonNull DataComponentType<@NonNull ItemAttributeModifiers> getSlotActiveModifiers() {
         return SLOT_ACTIVE_MODIFIERS;
     }
 }

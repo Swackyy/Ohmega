@@ -40,8 +40,8 @@ public final class OhmegaDataAttachments {
 
     @LoaderService
     public interface Service {
-        AccessoryData getData(LivingEntity entity);
+        @NonNull AccessoryData getData(@NonNull LivingEntity entity);
 
-        void setData(LivingEntity entity, AccessoryData data);
+        void setData(@NonNull LivingEntity entity, @NonNull AccessoryData data);
     }
 }
