@@ -1,4 +1,4 @@
-package net.novatores.ohmega.api.common.network.packet.s2c;
+package net.novatores.ohmega.common.network.packet.s2c;
 
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
@@ -11,12 +11,6 @@ import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import org.jspecify.annotations.NonNull;
 
-/**
- * Synchronises the registered {@link AccessoryType}s with a client.
- * <p>
- * There are some obvious shenanigans going on here, please ignore them
- * @param data raw {@code byte} encoded data of the accessory types to synchronise
- */
 public record SyncTypesPacket(byte[] data) implements CustomPacketPayload {
     public static final Type<@NonNull SyncTypesPacket> TYPE = new Type<>(Ohmega.id("sync_types"));
     public static final StreamCodec<FriendlyByteBuf, SyncTypesPacket> CODEC = CustomPacketPayload.codec(

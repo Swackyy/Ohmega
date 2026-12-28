@@ -9,20 +9,12 @@ import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.api.common.util.codec.OhmegaByteBufCodecs;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
-/**
- * Synchronises the provided slots to a client.
- * Contains some additional logic which is bundled into the chosen {@link Action}.
- * Depending on the {@code action}, only specific fields may be required
- * @param entityId the entity holding the slots to synchronise
- * @param action the action to use for applying changes
- * @param data general integer data, usage depends on the given {@code action}
- * @param accessoryType general {@link AccessoryType}, or {@link Optional#empty()} if unneeded for the passed {@code action}
- * @param context information surrounding the slot synchronisation
- */
+@ApiStatus.Internal
 public record SyncSlotsPacket(int entityId, Action action, int[] data, Optional<AccessoryType> accessoryType, AccessoryContext context) implements
         CustomPacketPayload {
     public static final Type<@NonNull SyncSlotsPacket> TYPE = new Type<>(Ohmega.id("sync_slots"));

@@ -9,11 +9,11 @@ import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
 import net.novatores.ohmega.api.common.network.OhmegaNetworking;
-import net.novatores.ohmega.api.common.network.packet.c2s.KeybindUsePacket;
 import net.novatores.ohmega.api.common.network.packet.c2s.SetExtensionVisiblePacket;
 import net.novatores.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
 
 public final class OhmegaPacketHandlers {
     public static void handleKeybindUse(KeybindUsePacket packet, ServerPlayer player) {

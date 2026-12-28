@@ -36,8 +36,8 @@ import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
 import net.novatores.ohmega.api.common.init.OhmegaItems;
 import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
 import net.novatores.ohmega.common.config.OhmegaServerConfigImpl;
+import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 

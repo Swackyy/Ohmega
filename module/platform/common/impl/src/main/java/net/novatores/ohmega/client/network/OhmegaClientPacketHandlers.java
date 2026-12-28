@@ -22,11 +22,11 @@ import net.novatores.ohmega.api.common.item.AccessoryContext;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
 import net.novatores.ohmega.api.common.menu.WrappedAccessoryMenuExtension;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncDataPacket;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncKeybindUsePacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
-import net.novatores.ohmega.api.common.network.packet.s2c.SyncTypesPacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 
 public final class OhmegaClientPacketHandlers {
     public static void handleSyncData(SyncDataPacket packet) {
