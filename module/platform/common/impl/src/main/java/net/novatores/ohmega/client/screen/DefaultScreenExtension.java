@@ -103,7 +103,7 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                     screen,
                     new LazyPosition(scrollAreaX, 5),
                     3,
-                    mostRenderedRows * 18 - 2,
+                    mostRenderedRows * 18,
                     (width, scrollRate) -> new AbstractScrollArea.ScrollbarSettings(
                             ExtensionRelativeScrollArea.DEFAULT_SCROLLER_SPRITE,
                             scrollerDisabledSprite,
@@ -114,7 +114,6 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
                             true),
                     18,
                     mostRows * 18,
-                    true,
                     indexOffset -> applySlotActiveAndOffset(mostRows, indexOffset, maxRenderedRows));
 
             adder.addOverlay(scrollArea);
@@ -181,9 +180,12 @@ public final class DefaultScreenExtension extends AccessoryScreenExtension<Defau
         gui.blit(RenderPipelines.GUI_TEXTURED, SLOT_LOCATION, x, y, u, v, width, height, 26, 26);
     }
 
+    // todo: take into account the config option for the scroll-bar always rendering
     @Override
     public void extractRenderState(@NonNull GuiGraphicsExtractor gui, int mx, int my, float partialTicks) {
-        scrollArea.extractOutlinedBackground(gui, accessoryScreen.getAccessoryExtensionOrThrow());
+        if (scrollArea.isActive()) {
+            scrollArea.extractOutlinedBackground(gui, accessoryScreen.getAccessoryExtensionOrThrow());
+        }
 
         if (size > 0) {
             boolean fillLeft = OhmegaClientConfig.getData().fillDirection().getObject() == HorizontalSide.LEFT;

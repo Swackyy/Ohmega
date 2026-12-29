@@ -57,7 +57,7 @@ public final class AccessoryChangeTrigger extends SimpleCriterionTrigger<Accesso
             }
         }
 
-        this.trigger(player, instance -> instance.matches(entries, changed, slotsFull[0], slotsEmpty[0], slotsOccupied[0]));
+        trigger(player, instance -> instance.matches(entries, changed, slotsFull[0], slotsEmpty[0], slotsOccupied[0]));
     }
 
     @Override
@@ -93,12 +93,12 @@ public final class AccessoryChangeTrigger extends SimpleCriterionTrigger<Accesso
         }
 
         public boolean matches(ArrayList<AccessoryDataEntry> entries, ItemStack changed, int slotsFull, int slotsEmpty, int slotsOccupied) {
-            if (!this.slots.matches(slotsFull, slotsEmpty, slotsOccupied)) {
+            if (!slots.matches(slotsFull, slotsEmpty, slotsOccupied)) {
                 return false;
-            } else if (this.items.isEmpty()) {
+            } else if (items.isEmpty()) {
                 return true;
-            } else if (this.items.size() != 1) {
-                List<ItemPredicate> predicates = new ObjectArrayList<>(this.items);
+            } else if (items.size() != 1) {
+                List<ItemPredicate> predicates = new ObjectArrayList<>(items);
 
                 for (AccessoryDataEntry entry : entries) {
                     if (predicates.isEmpty()) {
@@ -114,7 +114,7 @@ public final class AccessoryChangeTrigger extends SimpleCriterionTrigger<Accesso
 
                 return predicates.isEmpty();
             } else {
-                return !changed.isEmpty() && this.items.getFirst().test(changed);
+                return !changed.isEmpty() && items.getFirst().test(changed);
             }
         }
     }

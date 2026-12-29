@@ -327,7 +327,7 @@ public final class AccessoryDataEntry {
      * @return {@code true} if successful ({@link #isItemValid(LivingEntity, ItemStack, AccessoryContext)}
      * result if {@code bypassValidation} is {@code false}
      */
-    // todo fix: Syncing with this is bugged as it will always call Accessory#onEquip afaik
+    // todo: fix Syncing with this is bugged as it will always call Accessory#onEquip afaik
     // todo update: confirmed, this happens because forceOnEquip = true from AccessorySlot#set, but its effects are only visible on Forge for some reason
     public boolean setStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean bypassValidation, boolean forceOnEquip) {
         if (bypassValidation || isItemValid(entity, stack, context)) {
