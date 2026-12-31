@@ -8,6 +8,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.novatores.ohmega.api.client.accessorytype.AccessorySlotKeyMapping;
 import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
@@ -19,6 +20,7 @@ import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.api.datagen.client.OhmegaLangHelper;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 public final class OhmegaClientUtil {
@@ -38,51 +40,33 @@ public final class OhmegaClientUtil {
         Player player = Minecraft.getInstance().player;
 
         if (player != null) {
-            int slot = OhmegaDataComponents.getSlotIndex(stack);
-            AccessoryData data = OhmegaDataAttachments.getData(player);
-            AccessoryType type;
+            int index = OhmegaDataComponents.getSlotIndex(stack);
 
-            if (slot < 0 || slot >= data.size()) {
-                type = null;
-            } else {
-                type = data.getEntry(slot).getType();
-            }
+            if (index >= 0) {
+                AccessoryData data = OhmegaDataAttachments.getData(player);
 
-            int typeIndex = 0;
+                if (index < data.size()) {
+                    Accessory accessory = Accessories.get(stack.getItem());
+                    boolean flag = false;
 
-            if (type != null) {
-                for (int i = 0; i < slot; i++) {
-                    if (data.getEntry(i).getType().equals(type)) {
-                        typeIndex++;
+                    if (accessory != null) {
+                        for (AccessoryType keyboundType : OhmegaServerConfig.getKeyboundSlotTypes()) {
+                            if (data.getTypes().contains(keyboundType)) {
+                                flag = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (flag && index < data.size()) {
+                        AccessorySlotKeyMapping mapping = OhmegaKeyMappings.getSlotMapping(index);
+
+                        if (mapping != null) {
+                            return Component.translatable(bindKey, mapping.getTranslatedKeyMessage()).withStyle(ChatFormatting.GRAY);
+                        }
                     }
                 }
             }
-
-            Accessory accessory = Accessories.get(stack.getItem());
-            boolean flag = false;
-
-            if (accessory != null) {
-                for (AccessoryType keyboundType : OhmegaServerConfig.getKeyboundSlotTypes()) {
-                    if (data.getTypes().contains(keyboundType)) {
-                        flag = true;
-                        break;
-                    }
-                }
-            }
-
-            KeyMapping mapping;
-
-            if (type == null) {
-                mapping = null;
-            } else {
-                mapping = OhmegaKeyMappings.getMapping(type, typeIndex);
-            }
-
-            if (slot < 0 || !flag || mapping == null) {
-                return Component.translatable(nonBindKey).withStyle(ChatFormatting.GRAY);
-            }
-
-            return Component.translatable(bindKey, mapping.getTranslatedKeyMessage()).withStyle(ChatFormatting.GRAY);
         }
 
         return Component.translatable(nonBindKey).withStyle(ChatFormatting.GRAY);
@@ -98,6 +82,17 @@ public final class OhmegaClientUtil {
         String id = stack.getItem().getDescriptionId();
 
         return getBindTooltip(stack, id + ".tooltip.keybind", id + ".tooltip");
+    }
+
+    /**
+     * Retrieves the possibly {@code null} {@link KeyMapping} instance associated with the slot index of an accessory item's {@link ItemStack}
+     * @param stack {@link ItemStack} instance of an accessory
+     * @return the key-mapping instance corresponding to the slot index
+     */
+    public static @Nullable KeyMapping getKeyMapping(@NonNull ItemStack stack) {
+
+
+        return null;
     }
 
     /**

@@ -9,15 +9,15 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Event that is invoked for each call to {@link IAccessory#onKeybindUse(ItemStack, Player)}
+ * Event that is invoked for each call to {@link IAccessory#onKeybindPress(ItemStack, Player)}
  */
-public final class AccessoryOnKeybindUseEvent extends Event implements ICancellableEvent {
+public final class AccessoryOnKeybindPressEvent extends Event implements ICancellableEvent {
     public final @NonNull ItemStack stack;
     public final @NonNull Player player;
     public boolean shouldNotifyServer = false;
 
     @ApiStatus.Internal
-    public AccessoryOnKeybindUseEvent(@NonNull ItemStack stack, @NonNull Player player) {
+    public AccessoryOnKeybindPressEvent(@NonNull ItemStack stack, @NonNull Player player) {
         this.stack = stack;
         this.player = player;
     }

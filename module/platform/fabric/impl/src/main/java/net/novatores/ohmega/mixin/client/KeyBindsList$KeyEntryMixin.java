@@ -3,7 +3,7 @@ package net.novatores.ohmega.mixin.client;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsList;
 import net.minecraft.network.chat.Component;
-import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
+import net.novatores.ohmega.api.client.accessorytype.AccessorySlotKeyMapping;
 import net.novatores.ohmega.api.common.Ohmega;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +25,7 @@ abstract class KeyBindsList$KeyEntryMixin extends KeyBindsList.Entry {
             at = @At(
                     value = "RETURN"))
     private void KeyMapping(KeyBindsList list, KeyMapping mapping, Component name, CallbackInfo ci) {
-        if (OhmegaKeyMappings.isInstance(mapping)) {
+        if (mapping instanceof AccessorySlotKeyMapping) {
             String key = mapping.getName();
             int index = key.lastIndexOf('_');
             this.name = Component.translatable(

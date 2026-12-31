@@ -413,7 +413,7 @@ public final class OhmegaEnPtProvider extends OhmegaLangProvider {
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
         internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmega - Doubloon Types");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS, "Ohmega - Doubloon Slots");
         internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Draft UI Spookies");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Draft UI Nudge off th' Plank");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Draft UI Nudge Port");

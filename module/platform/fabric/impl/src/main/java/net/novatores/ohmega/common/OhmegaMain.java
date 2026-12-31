@@ -32,9 +32,9 @@ import net.novatores.ohmega.common.config.OhmegaServerConfigImpl;
 import net.novatores.ohmega.common.event.CommonEvents;
 import net.novatores.ohmega.common.init.OhmegaDataAttachmentsImpl;
 import net.novatores.ohmega.common.network.OhmegaPacketHandlers;
-import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.c2s.SlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -60,7 +60,7 @@ public final class OhmegaMain implements ModInitializer {
         // C2S
         networkRegistry = PayloadTypeRegistry.serverboundPlay();
 
-        networkRegistry.register(KeybindUsePacket.TYPE, KeybindUsePacket.CODEC);
+        networkRegistry.register(SlotKeybindInvokePacket.TYPE, SlotKeybindInvokePacket.CODEC);
         networkRegistry.register(SetExtensionVisiblePacket.TYPE, SetExtensionVisiblePacket.CODEC);
         networkRegistry.register(SetHiddenPacket.TYPE, SetHiddenPacket.CODEC);
         // S2C
@@ -68,13 +68,13 @@ public final class OhmegaMain implements ModInitializer {
 
         networkRegistry.register(SyncDataPacket.TYPE, SyncDataPacket.CODEC);
         networkRegistry.register(SyncHiddenPacket.TYPE, SyncHiddenPacket.CODEC);
-        networkRegistry.register(SyncKeybindUsePacket.TYPE, SyncKeybindUsePacket.CODEC);
+        networkRegistry.register(SyncSlotKeybindInvokePacket.TYPE, SyncSlotKeybindInvokePacket.CODEC);
         networkRegistry.register(SyncSlotsPacket.TYPE, SyncSlotsPacket.CODEC);
         networkRegistry.register(SyncStacksPacket.TYPE, SyncStacksPacket.CODEC);
         PayloadTypeRegistry.clientboundConfiguration().register(SyncTypesPacket.TYPE, SyncTypesPacket.CODEC);
         // Receive
-        ServerPlayNetworking.registerGlobalReceiver(KeybindUsePacket.TYPE, (packet, context) ->
-                OhmegaPacketHandlers.handleKeybindUse(packet, context.player()));
+        ServerPlayNetworking.registerGlobalReceiver(SlotKeybindInvokePacket.TYPE, (packet, context) ->
+                OhmegaPacketHandlers.handleSlotKeybindInvoke(packet, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SetExtensionVisiblePacket.TYPE, (packet, context) ->
                 OhmegaPacketHandlers.handleSetExtensionVisible(packet, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SetHiddenPacket.TYPE, (packet, context) ->

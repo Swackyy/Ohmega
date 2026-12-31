@@ -15,9 +15,9 @@ import net.novatores.ohmega.api.common.network.packet.s2c.SyncDataPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import net.novatores.ohmega.client.network.OhmegaClientPacketHandlers;
-import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.c2s.SlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import org.jspecify.annotations.NonNull;
 
@@ -41,8 +41,8 @@ public final class OhmegaNetworkingImpl implements OhmegaNetworking.Service {
                 .simpleChannel();
 
         // C2S
-        net.play().serverbound().addMain(KeybindUsePacket.class, KeybindUsePacket.CODEC, (packet, context) ->
-                OhmegaPacketHandlers.handleKeybindUse(packet, Objects.requireNonNull(context.getSender())));
+        net.play().serverbound().addMain(SlotKeybindInvokePacket.class, SlotKeybindInvokePacket.CODEC, (packet, context) ->
+                OhmegaPacketHandlers.handleSlotKeybindInvoke(packet, Objects.requireNonNull(context.getSender())));
         net.play().serverbound().addMain(SetExtensionVisiblePacket.class, SetExtensionVisiblePacket.CODEC, (packet, context) ->
                 OhmegaPacketHandlers.handleSetExtensionVisible(packet, Objects.requireNonNull(context.getSender())));
         net.play().serverbound().addMain(SetHiddenPacket.class, SetHiddenPacket.CODEC, (packet, context) ->
@@ -53,8 +53,8 @@ public final class OhmegaNetworkingImpl implements OhmegaNetworking.Service {
                 OhmegaClientPacketHandlers.handleSyncData(packet));
         net.play().clientbound().addMain(SyncHiddenPacket.class, SyncHiddenPacket.CODEC, (packet, _) ->
                 OhmegaClientPacketHandlers.handleSyncHidden(packet));
-        net.play().clientbound().addMain(SyncKeybindUsePacket.class, SyncKeybindUsePacket.CODEC, (packet, _) ->
-                OhmegaClientPacketHandlers.handleSyncKeybindUse(packet));
+        net.play().clientbound().addMain(SyncSlotKeybindInvokePacket.class, SyncSlotKeybindInvokePacket.CODEC, (packet, _) ->
+                OhmegaClientPacketHandlers.handleSyncSlotKeybindInvoke(packet));
         net.play().clientbound().addMain(SyncSlotsPacket.class, SyncSlotsPacket.CODEC, (packet, _) ->
                 OhmegaClientPacketHandlers.handleSyncSlots(packet));
         net.play().clientbound().addMain(SyncStacksPacket.class, SyncStacksPacket.CODEC, (packet, _) ->

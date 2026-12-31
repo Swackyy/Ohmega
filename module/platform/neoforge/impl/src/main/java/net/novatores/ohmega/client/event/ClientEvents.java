@@ -125,7 +125,7 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onKeybindRegistration(RegisterKeyMappingsEvent event) {
         event.registerCategory(OhmegaKeyMappings.CATEGORY_MAIN);
-        event.registerCategory(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES);
+        event.registerCategory(OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS);
         event.register(OhmegaKeyMappings.EDIT_MAGNETICS);
         event.register(OhmegaKeyMappings.EDIT_NUDGE_DOWN);
         event.register(OhmegaKeyMappings.EDIT_NUDGE_LEFT);
@@ -140,7 +140,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
-        ClientCallbacks.onKeyInput(event.getKeyEvent());
+        ClientCallbacks.onKeyInput(event.getKeyEvent(), event.getAction());
     }
 
     @SubscribeEvent

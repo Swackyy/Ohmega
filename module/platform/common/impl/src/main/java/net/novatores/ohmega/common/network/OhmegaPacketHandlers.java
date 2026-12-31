@@ -11,12 +11,12 @@ import net.novatores.ohmega.api.common.menu.IAccessoryMenu;
 import net.novatores.ohmega.api.common.network.OhmegaNetworking;
 import net.novatores.ohmega.api.common.network.packet.c2s.SetExtensionVisiblePacket;
 import net.novatores.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
-import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.c2s.SlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 
 public final class OhmegaPacketHandlers {
-    public static void handleKeybindUse(KeybindUsePacket packet, ServerPlayer player) {
+    public static void handleSlotKeybindInvoke(SlotKeybindInvokePacket packet, ServerPlayer player) {
         int index = packet.index();
         AccessoryData data = OhmegaDataAttachments.getData(player);
 
@@ -25,13 +25,18 @@ public final class OhmegaPacketHandlers {
 
             if (!stack.isEmpty()) {
                 Accessory accessory = Accessories.get(stack.getItem());
+                boolean down = packet.down();
 
                 if (accessory != null) {
-                    accessory.onKeybindUse(stack, player);
+                    if (down) {
+                        accessory.onKeybindPress(stack, player);
+                    } else {
+                        accessory.onKeybindRelease(stack, player);
+                    }
                 }
 
                 for (ServerPlayer receiver : player.level().getPlayers(player0 -> player0 != player)) {
-                    OhmegaNetworking.sendS2C(receiver, new SyncKeybindUsePacket(player.getId(), index));
+                    OhmegaNetworking.sendS2C(receiver, new SyncSlotKeybindInvokePacket(player.getId(), index, down));
                 }
             }
         }

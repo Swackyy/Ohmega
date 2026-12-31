@@ -25,7 +25,7 @@ import net.novatores.ohmega.api.common.network.packet.s2c.SyncDataPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncSlotsPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 
 public final class OhmegaClientPacketHandlers {
@@ -73,7 +73,7 @@ public final class OhmegaClientPacketHandlers {
         }
     }
 
-    public static void handleSyncKeybindUse(SyncKeybindUsePacket packet) {
+    public static void handleSyncSlotKeybindInvoke(SyncSlotKeybindInvokePacket packet) {
         ClientLevel level = Minecraft.getInstance().level;
 
         if (level != null && level.getEntity(packet.entityId()) instanceof AbstractClientPlayer player) {
@@ -83,7 +83,11 @@ public final class OhmegaClientPacketHandlers {
                 Accessory accessory = Accessories.get(stack.getItem());
 
                 if (accessory != null) {
-                    accessory.onKeybindUse(stack, player);
+                    if (packet.down()) {
+                        accessory.onKeybindPress(stack, player);
+                    } else {
+                        accessory.onKeybindRelease(stack, player);
+                    }
                 }
             }
         }

@@ -1,5 +1,6 @@
 package net.novatores.ohmega.client.event;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.CommandDispatcher;
 import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.ChatFormatting;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
+import net.novatores.ohmega.api.client.accessorytype.AccessorySlotKeyMapping;
 import net.novatores.ohmega.api.client.config.ButtonStyle;
 import net.novatores.ohmega.api.client.config.OhmegaClientConfig;
 import net.novatores.ohmega.api.client.init.OhmegaKeyMappings;
@@ -40,7 +42,6 @@ import net.novatores.ohmega.api.client.screen.WrappedAccessoryScreenExtension;
 import net.novatores.ohmega.api.client.screen.WrappedEntityRenderingExtension;
 import net.novatores.ohmega.api.client.util.OhmegaClientUtil;
 import net.novatores.ohmega.api.common.Ohmega;
-import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryTypeManager;
 import net.novatores.ohmega.api.common.command.ICommonCommandSource;
 import net.novatores.ohmega.api.common.config.OhmegaServerConfig;
@@ -51,13 +52,13 @@ import net.novatores.ohmega.api.common.item.Accessories;
 import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.api.common.menu.AccessoryMenus;
 import net.novatores.ohmega.api.common.menu.AccessorySlot;
+import net.novatores.ohmega.common.network.packet.c2s.SlotKeybindInvokePacket;
 import net.novatores.ohmega.api.common.util.struct.BooleanLazySavedValue;
 import net.novatores.ohmega.client.command.OhmegaClientRootCommand;
 import net.novatores.ohmega.client.screen.EditUiScreen;
 import net.novatores.ohmega.client.screen.widget.FlipEntityButton;
 import net.novatores.ohmega.client.screen.widget.ToggleExtensionButton;
 import net.novatores.ohmega.common.event.CommonCallbacks;
-import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -65,7 +66,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 import java.util.function.Consumer;
 
 public final class ClientCallbacks {
@@ -88,6 +88,41 @@ public final class ClientCallbacks {
         AccessoryData data = OhmegaDataAttachments.getData(entity);
 
         return new AccessoryRenderStateData(data.getEntries());
+    }
+
+    public static void onChangeAccessorySlotKeyMappingState(KeyEvent event, boolean down) {
+        for (AccessorySlotKeyMapping mapping : OhmegaKeyMappings.getSlotMappings()) {
+            if (mapping.matches(event)) {
+                LocalPlayer player = Minecraft.getInstance().player;
+
+                if (player != null) {
+                    AccessoryData data = OhmegaDataAttachments.getData(player);
+                    int index = mapping.getIndex();
+
+                    if (!data.isEmpty() && index < data.size()) {
+                        ItemStack stack = data.getEntry(index).getStack();
+
+                        if (!stack.isEmpty()) {
+                            Accessory accessory = Accessories.get(stack.getItem());
+
+                            if (accessory != null) {
+                                boolean shouldNotifyServer;
+
+                                if (down) {
+                                    shouldNotifyServer = accessory.onKeybindPress(stack, player);
+                                } else {
+                                    shouldNotifyServer = accessory.onKeybindRelease(stack, player);
+                                }
+
+                                if (shouldNotifyServer) {
+                                    OhmegaClientNetworking.sendC2S(new SlotKeybindInvokePacket(index, down));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     public static void onClientConfigReload() {
@@ -164,7 +199,7 @@ public final class ClientCallbacks {
     }
 
     @SuppressWarnings("ConstantValue")
-    public static void onKeyInput(KeyEvent event) {
+    public static void onKeyInput(KeyEvent event, int action) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
 
@@ -173,66 +208,33 @@ public final class ClientCallbacks {
             Screen screen = gui.screen();
 
             if (screen == null) {
-                if (OhmegaKeyMappings.OPEN_EDIT_UI.consumeClick()) {
+                while (OhmegaKeyMappings.OPEN_EDIT_UI.consumeClick()) {
                     gui.setScreen(new EditUiScreen(null, player));
                 }
 
-                while (OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY.consumeClick() && (player.portalProcess == null || !player.portalProcess.isInsidePortalThisTick())) {
-                    if (mc.gameMode != null && mc.gameMode.isServerControlledInventory()) {
-                        player.sendOpenInventory();
-                    } else {
-                        if (player.hasInfiniteMaterials()) {
-                            screen = new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), mc.options.operatorItemsTab().get());
+                if (player.portalProcess == null || !player.portalProcess.isInsidePortalThisTick()) {
+                    while (OhmegaKeyMappings.OPEN_ACCESSORY_INVENTORY.consumeClick()) {
+                        if (mc.gameMode != null && mc.gameMode.isServerControlledInventory()) {
+                            player.sendOpenInventory();
                         } else {
-                            screen = new InventoryScreen(player);
-                        }
+                            if (player.hasInfiniteMaterials()) {
+                                screen = new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(), mc.options.operatorItemsTab().get());
+                            } else {
+                                screen = new InventoryScreen(player);
+                            }
 
-                        gui.setScreen(screen);
+                            gui.setScreen(screen);
 
-                        if (screen instanceof IAccessoryScreen accessoryScreen) {
-                            accessoryScreen.getAccessoryExtensionOrThrow().setVisible(true);
+                            if (screen instanceof IAccessoryScreen accessoryScreen) {
+                                accessoryScreen.getAccessoryExtensionOrThrow().setVisible(true);
+                            }
                         }
                     }
                 }
 
-                List<KeyMapping> mappings = OhmegaKeyMappings.getMappings();
-                Set<AccessoryType> keyboundSlotTypes = OhmegaServerConfig.getKeyboundSlotTypes();
-                AccessoryData data = OhmegaDataAttachments.getData(player);
-
-                if (mappings.isEmpty() || keyboundSlotTypes.isEmpty() || data.isEmpty()) {
-                    return;
-                }
-
-                int size = mappings.size();
-
-                // Never ever touch this again; wrote 2 months ago, I now consider it dark magic.
-                for (int i = 0; i < size; i++) {
-                    KeyMapping mapping = mappings.get(i);
-                    int j = 0;
-
-                    if (mapping.consumeClick()) {
-                        for (int k = 1; true; j++) {
-                            if (keyboundSlotTypes.contains(data.getEntry(j).getType()) && k++ > i) {
-                                break;
-                            }
-                        }
-
-                        if (j < data.size()) {
-                            ItemStack stack = data.getEntry(j).getStack();
-
-                            if (!stack.isEmpty()) {
-                                Accessory accessory = Accessories.get(stack.getItem());
-
-                                if (accessory != null) {
-                                    boolean shouldNotifyServer = accessory.onKeybindUse(stack, player);
-
-                                    if (shouldNotifyServer) {
-                                        OhmegaClientNetworking.sendC2S(new KeybindUsePacket(j));
-                                    }
-                                }
-                            }
-                        }
-                    }
+                // Release is handled via a Mixin
+                if (action == InputConstants.PRESS) {
+                    onChangeAccessorySlotKeyMappingState(event, true);
                 }
             } else {
                 if (screen instanceof IAccessoryScreen && OhmegaKeyMappings.OPEN_EDIT_UI.matches(event) && !(screen.getFocused() instanceof EditBox)) {
@@ -310,7 +312,7 @@ public final class ClientCallbacks {
         AccessoryTypeManager.clear();
 
         Options options = Minecraft.getInstance().options;
-        options.keyMappings = Arrays.stream(options.keyMappings).filter(v -> !OhmegaKeyMappings.isInstance(v)).toList().toArray(new KeyMapping[0]);
+        options.keyMappings = Arrays.stream(options.keyMappings).filter(v -> !(v instanceof AccessorySlotKeyMapping)).toList().toArray(new KeyMapping[0]);
 
         loadFunction.run();
     }

@@ -1,31 +1,34 @@
 package net.novatores.ohmega.api.client.init;
 
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.blaze3d.platform.InputConstants;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectCollection;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.novatores.ohmega.api.client.OhmegaClient;
+import net.novatores.ohmega.api.client.accessorytype.AccessorySlotKeyMapping;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.accessorytype.AccessoryType;
 import net.novatores.ohmega.api.common.config.OhmegaServerConfig;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
 import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
 import net.novatores.ohmega.api.common.util.LoaderService;
+import net.novatores.ohmega.api.common.util.struct.OhmegaHashStrategies;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Holds and dynamically registers accessory slot key-mappings, as well as common, {@code static} other key-mappings used by Ohmega
@@ -38,13 +41,8 @@ public final class OhmegaKeyMappings {
     @ApiStatus.Internal
     public static void bootstrap() {}
 
-    @ApiStatus.Internal
-    public static boolean isInstance(@NonNull KeyMapping other) {
-        return IMPL.isInstance(other);
-    }
-
     public static final KeyMapping.@NonNull Category CATEGORY_MAIN = KeyMapping.Category.register(Ohmega.id("main"));
-    public static final KeyMapping.@NonNull Category CATEGORY_ACCESSORY_TYPES = KeyMapping.Category.register(Ohmega.id("accessory_types"));
+    public static final KeyMapping.@NonNull Category CATEGORY_ACCESSORY_SLOTS = KeyMapping.Category.register(Ohmega.id("accessory_slots"));
 
     public static final @NonNull KeyMapping EDIT_MAGNETICS = key("edit_magnetics", GLFW.GLFW_KEY_LEFT_CONTROL);
     public static final @NonNull KeyMapping EDIT_NUDGE_DOWN = key("edit_nudge_down", GLFW.GLFW_KEY_DOWN);
@@ -57,56 +55,54 @@ public final class OhmegaKeyMappings {
     public static final @NonNull KeyMapping OPEN_ACCESSORY_INVENTORY = key("open_accessory_inventory", GLFW.GLFW_KEY_UNKNOWN);
     public static final @NonNull KeyMapping OPEN_EDIT_UI = key("open_edit_ui", GLFW.GLFW_KEY_LEFT_BRACKET);
 
-    private static @NonNull Map<@NonNull AccessoryType, @NonNull ArrayList<@NonNull KeyMapping>> mappedSlotMappings = Map.of();
-    private static @NonNull List<@NonNull KeyMapping> orderedSlotMappings = List.of();
+    private static @NonNull Int2ObjectMap<@NonNull AccessorySlotKeyMapping> accessorySlotKeyMappings = Int2ObjectMaps.emptyMap();
 
     private static KeyMapping key(String key, int defaultKey) {
         return new KeyMapping("key." + Ohmega.MODID + '.' + key, InputConstants.Type.KEYSYM, defaultKey, CATEGORY_MAIN);
     }
 
-    private static void addMapping(AccessoryType type, int index, int key) {
+    private static void addAccessoryTypeMapping(AccessoryType type, int index, int ordinal, int key) {
         Identifier id = type.getId();
-        KeyMapping mapping = IMPL.createMapping("key." + id.getNamespace() + "." + id.getPath() + "_" + index, key);
-
-        mappedSlotMappings.computeIfAbsent(type, _ -> new ArrayList<>()).add(mapping);
-        orderedSlotMappings.add(mapping);
+        accessorySlotKeyMappings.put(index, IMPL.createSlotMapping("key." + id.getNamespace() + "." + id.getPath() + "_" + ordinal, key, index));
     }
 
     @ApiStatus.Internal
     public static void reloadRegisteredKeybinds(Runnable loadFunction) {
-        ArrayList<KeyMapping> list = new ArrayList<>();
-
         LocalPlayer player = Minecraft.getInstance().player;
 
         if (player != null) {
-            ImmutableSet<AccessoryType> keyBoundSlotTypes = OhmegaServerConfig.getKeyboundSlotTypes();
-            int keyboundSize = keyBoundSlotTypes.size();
-            mappedSlotMappings = new HashMap<>(keyboundSize);
-            IdentityHashMap<AccessoryType, Integer> typeCountMap = new IdentityHashMap<>(keyboundSize);
             AccessoryData data = OhmegaDataAttachments.getData(player);
             int slotsSize = data.size();
-            orderedSlotMappings = new ArrayList<>(slotsSize);
+            accessorySlotKeyMappings = new Int2ObjectOpenHashMap<>();
 
             if (OhmegaServerConfig.getData().disableAccessoryTypes().get()) {
                 for (int i = 0; i < slotsSize; i++) {
-                    addMapping(AccessoryType.GENERIC.get(), i, GLFW.GLFW_KEY_UNKNOWN);
+                    addAccessoryTypeMapping(AccessoryType.GENERIC.get(), i, i, GLFW.GLFW_KEY_UNKNOWN);
                 }
             } else {
-                for (AccessoryType type : data.getTypes()) {
+                int size = data.size();
+                ImmutableList<AccessoryType> types = data.getTypes();
+                ImmutableSet<AccessoryType> keyBoundSlotTypes = OhmegaServerConfig.getKeyboundSlotTypes();
+                int keyboundSize = keyBoundSlotTypes.size();
+                Object2IntOpenCustomHashMap<AccessoryType> typeCountMap = new Object2IntOpenCustomHashMap<>(keyboundSize, OhmegaHashStrategies.identity());
+
+                for (int i = 0; i < size; i++) {
+                    AccessoryType type = types.get(i);
+
                     if (keyBoundSlotTypes.contains(type)) {
-                        int index = typeCountMap.getOrDefault(type, 0);
+                        int ordinal = typeCountMap.getOrDefault(type, 0);
                         int key;
 
                         if (type.equals(AccessoryType.UTILITY.get())) {
-                            if (index == 0) {
+                            if (ordinal == 0) {
                                 key = GLFW.GLFW_KEY_G;
-                            } else if (index == 1) {
+                            } else if (ordinal == 1) {
                                 key = GLFW.GLFW_KEY_V;
                             } else {
                                 key = GLFW.GLFW_KEY_UNKNOWN;
                             }
                         } else if (type.equals(AccessoryType.SPECIAL.get())) {
-                            if (index == 0) {
+                            if (ordinal == 0) {
                                 key = GLFW.GLFW_KEY_B;
                             } else {
                                 key = GLFW.GLFW_KEY_UNKNOWN;
@@ -115,63 +111,47 @@ public final class OhmegaKeyMappings {
                             key = GLFW.GLFW_KEY_UNKNOWN;
                         }
 
-                        addMapping(type, index, key);
-                        typeCountMap.put(type, index + 1);
+                        addAccessoryTypeMapping(type, i, ordinal, key);
+                        typeCountMap.put(type, ordinal + 1);
                     }
                 }
             }
         }
 
-        for (ArrayList<KeyMapping> bindList : mappedSlotMappings.values()) {
-            list.addAll(bindList);
-        }
-
         Options options = Minecraft.getInstance().options;
+        // todo: dont use stream api bc i no like (this is a project wide request basically)
         options.keyMappings = ArrayUtils.addAll(Arrays
                 .stream(options.keyMappings)
-                .filter(v -> !OhmegaKeyMappings.isInstance(v))
+                .filter(v -> !(v instanceof AccessorySlotKeyMapping))
                 .toList()
-                .toArray(new KeyMapping[0]), list.toArray(new KeyMapping[0]));
+                .toArray(new KeyMapping[0]), accessorySlotKeyMappings.values().toArray(new KeyMapping[0]));
 
         loadFunction.run();
     }
 
     /**
-     * Retrieve the slot mappings, mapped to their respective {@link AccessoryType}s
-     * @return a map of {@link AccessoryType}s to their key-mappings, in order
-     */
-    public static @NonNull Map<@NonNull AccessoryType, @NonNull ArrayList<@NonNull KeyMapping>> getMappedSlotMappings() {
-        return mappedSlotMappings;
-    }
-
-    /**
-     * Get the key-mapping associated with an accessory type at a given index (no throw)
-     * @param type the {@link AccessoryType} from which to get the associated mappings
+     * Get the key-mapping associated with a given accessory slot index
      * @param index the index ordinal
-     * @return the key-mapping associated with the {@code index}-th slot of a given {@link AccessoryType}
+     * @return the key-mapping associated with the {@code index}-th accessory slot
      */
-    public static @Nullable KeyMapping getMapping(@NonNull AccessoryType type, int index) {
-        ArrayList<KeyMapping> list = mappedSlotMappings.get(type);
-
-        if (list != null && list.size() > index) {
-            return list.get(index);
+    public static @Nullable AccessorySlotKeyMapping getSlotMapping(int index) {
+        if (accessorySlotKeyMappings.containsKey(index)) {
+            return accessorySlotKeyMappings.get(index);
         }
 
         return null;
     }
 
     /**
-     * Returns a flat list of the key-mappings, in order of their placement in the {@link AccessoryData}
-     * @return an ordered list of key-mappings associated with accessory slots
+     * Returns a flat list of the key-mappings
+     * @return a list of key-mappings associated with accessory slots
      */
-    public static @NonNull List<@NonNull KeyMapping> getMappings() {
-        return orderedSlotMappings;
+    public static @NonNull ObjectCollection<@NonNull AccessorySlotKeyMapping> getSlotMappings() {
+        return accessorySlotKeyMappings.values();
     }
 
     @LoaderService
     public interface Service {
-        @NonNull KeyMapping createMapping(@NonNull String name, int key);
-
-        boolean isInstance(@NonNull KeyMapping other);
+        @NonNull AccessorySlotKeyMapping createSlotMapping(@NonNull String name, int key, int index);
     }
 }

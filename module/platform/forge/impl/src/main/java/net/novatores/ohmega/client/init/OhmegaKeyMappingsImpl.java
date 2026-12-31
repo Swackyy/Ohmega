@@ -18,7 +18,7 @@ public final class OhmegaKeyMappingsImpl implements OhmegaKeyMappings.Service {
 
     private static class OhmegaKeyMapping extends KeyMapping {
         public OhmegaKeyMapping(String name, int key) {
-            super(name, key, OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES);
+            super(name, key, OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS);
         }
     }
 }

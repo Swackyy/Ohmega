@@ -80,11 +80,22 @@ public final class Accessory implements IAccessory {
     }
 
     @Override
-    public boolean onKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
-        BooleanBooleanPair pair = OhmegaHooks.accessoryOnKeybindUse(stack, player);
+    public boolean onKeybindPress(@NonNull ItemStack stack, @NonNull Player player) {
+        BooleanBooleanPair pair = OhmegaHooks.accessoryOnKeybindPress(stack, player);
 
         if (!pair.firstBoolean()) {
-            return inner.onKeybindUse(stack, player);
+            return inner.onKeybindPress(stack, player);
+        }
+
+        return pair.secondBoolean();
+    }
+
+    @Override
+    public boolean onKeybindRelease(@NonNull ItemStack stack, @NonNull Player player) {
+        BooleanBooleanPair pair = OhmegaHooks.accessoryOnKeybindRelease(stack, player);
+
+        if (!pair.firstBoolean()) {
+            return inner.onKeybindRelease(stack, player);
         }
 
         return pair.secondBoolean();

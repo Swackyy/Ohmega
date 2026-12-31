@@ -143,19 +143,31 @@ public interface IAccessory {
     default void onEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {}
 
     /**
-     * Called when this accessory is worn and its corresponding slot's key-bind is pressed.
-     * <p>
-     * It is recommended that when this is overridden and used, that a tooltip will be provided,
-     * a component for the tooltip can be acquired from {@link OhmegaClientUtil#getBindTooltip(ItemStack)}.
+     * Called when this accessory is worn and its corresponding slot's key-bind is first pressed
      * @param stack the {@link ItemStack} instance of this accessory in the slot corresponding to the pressed key-bind
      * @param player the {@link Player} wearing this accessory
      * @return {@code true} if a packet should be sent to the server requesting this method to be invoked, {@code false} otherwise.
      * Useful for conserving network usage if it is guaranteed nothing will occur on either side.
      * Implementing custom behaviour for this method will likely mean you will have to return {@code true}
-     * @apiNote This will only work for accessories of key-bound types, configurable in the server config.
+     * @apiNote This will only work for accessories of key-bound types, configurable in the server config
+     * <p>
+     * It is recommended that when this is overridden and used, that a tooltip will be provided,
+     * a component for the tooltip can be acquired from {@link OhmegaClientUtil#getBindTooltip(ItemStack)}.
      */
-    // todo: simply supply the KeyMapping and leave how it is consumed up to the developer
-    default boolean onKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
+    default boolean onKeybindPress(@NonNull ItemStack stack, @NonNull Player player) {
+        return false;
+    }
+
+    /**
+     * Called when this accessory is worn and its corresponding slot's key-bind is released
+     * @param stack the {@link ItemStack} instance of this accessory in the slot corresponding to the released key-bind
+     * @param player the {@link Player} wearing this accessory
+     * @return {@code true} if a packet should be sent to the server requesting this method to be invoked, {@code false} otherwise.
+     * Useful for conserving network usage if it is guaranteed nothing will occur on either side.
+     * Implementing custom behaviour for this method will likely mean you will have to return {@code true}
+     * @apiNote This will only work for accessories of key-bound types, configurable in the server config
+     */
+    default boolean onKeybindRelease(@NonNull ItemStack stack, @NonNull Player player) {
         return false;
     }
 

@@ -413,7 +413,7 @@ public final class OhmegaLolUsProvider extends OhmegaLangProvider {
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
         internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmegawd");
-        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmegawd - Kit-cat flavrz");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS, "Ohmegawd - Kit-cat Slotz");
         internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Kit-cat Box Pokinz Fridj");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Kit-cat Box Pokinz Nudge Less Dis Way");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Kit-cat Box Pokinz Nudge Less Dat Way");

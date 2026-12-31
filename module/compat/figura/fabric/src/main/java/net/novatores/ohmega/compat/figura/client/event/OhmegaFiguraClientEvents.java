@@ -10,7 +10,8 @@ import net.novatores.ohmega.api.client.event.AccessoryRendererSubmitEvent;
 import net.novatores.ohmega.api.client.renderer.AccessoryRenderContext;
 import net.novatores.ohmega.api.client.renderer.IAccessoryRenderer;
 import net.novatores.ohmega.api.common.event.AccessoryOnEquipEvent;
-import net.novatores.ohmega.api.common.event.AccessoryOnKeybindUseEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnKeybindPressEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnKeybindReleaseEvent;
 import net.novatores.ohmega.api.common.event.AccessoryOnUnequipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryTickEvent;
 import net.novatores.ohmega.api.common.item.AccessoryContext;
@@ -25,12 +26,13 @@ import org.jspecify.annotations.NonNull;
 public final class OhmegaFiguraClientEvents {
     private static boolean bootstrapped = false;
 
-    private static final Avatar.Instructions ACCESSORY_LAYER_INST = new Avatar.Instructions(Integer.MAX_VALUE);
-    private static final Avatar.Instructions ACCESSORY_RENDER_INST = new Avatar.Instructions(Integer.MAX_VALUE);
-    private static final Avatar.Instructions ACCESSORY_EQUIP_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_LAYER_SUBMIT_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_RENDERER_SUBMIT_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_ON_EQUIP_INST = new Avatar.Instructions(Integer.MAX_VALUE);
     private static final Avatar.Instructions ACCESSORY_TICK_INST = new Avatar.Instructions(Integer.MAX_VALUE);
-    private static final Avatar.Instructions ACCESSORY_UNEQUIP_INST = new Avatar.Instructions(Integer.MAX_VALUE);
-    private static final Avatar.Instructions ACCESSORY_USE_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_ON_UNEQUIP_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_ON_KEYBIND_PRESS_INST = new Avatar.Instructions(Integer.MAX_VALUE);
+    private static final Avatar.Instructions ACCESSORY_ON_KEYBIND_RELEASE_INST = new Avatar.Instructions(Integer.MAX_VALUE);
 
     public static void bootstrap() {
         if (!bootstrapped) {
@@ -46,7 +48,8 @@ public final class OhmegaFiguraClientEvents {
             AccessoryTickEvent.Post.EVENT.register(OhmegaFiguraClientEvents::onAccessoryTickPost);
             AccessoryTickEvent.Pre.EVENT.register(OhmegaFiguraClientEvents::onAccessoryTickPre);
             AccessoryOnUnequipEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnUnequip);
-            AccessoryOnKeybindUseEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnKeybindUse);
+            AccessoryOnKeybindPressEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnKeybindPress);
+            AccessoryOnKeybindReleaseEvent.EVENT.register(OhmegaFiguraClientEvents::onAccessoryOnKeybindRelease);
         } else {
             throw new IllegalStateException("Attempted to bootstrap " + OhmegaFiguraClientEvents.class + " multiple times");
         }
@@ -57,8 +60,8 @@ public final class OhmegaFiguraClientEvents {
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
-                    OhmegaFiguraClientEventsAPI.ACCESSORY_LAYER_RENDER,
-                    ACCESSORY_LAYER_INST));
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_LAYER_SUBMIT,
+                    ACCESSORY_LAYER_SUBMIT_INST));
         }
 
         return false;
@@ -69,8 +72,8 @@ public final class OhmegaFiguraClientEvents {
 
         if (avatar != null) {
             avatar.run(
-                   OhmegaFiguraClientEventsAPI.ACCESSORY_RENDER_POST,
-                   ACCESSORY_RENDER_INST.post(),
+                   OhmegaFiguraClientEventsAPI.ACCESSORY_RENDERER_SUBMIT_POST,
+                   ACCESSORY_RENDERER_SUBMIT_INST.post(),
                    ItemStackAPI.verify(context.stack()));
         }
     }
@@ -80,8 +83,8 @@ public final class OhmegaFiguraClientEvents {
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
-                    OhmegaFiguraClientEventsAPI.ACCESSORY_RENDER_PRE,
-                    ACCESSORY_RENDER_INST,
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_RENDERER_SUBMIT_PRE,
+                    ACCESSORY_RENDERER_SUBMIT_INST,
                     ItemStackAPI.verify(context.stack())));
         }
 
@@ -93,8 +96,8 @@ public final class OhmegaFiguraClientEvents {
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
-                    OhmegaFiguraClientEventsAPI.ACCESSORY_EQUIP,
-                    ACCESSORY_EQUIP_INST,
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_ON_EQUIP,
+                    ACCESSORY_ON_EQUIP_INST,
                     ItemStackAPI.verify(stack),
                     LivingEntityAPI.wrap(entity),
                     new AccessoryContextAPI(context)));
@@ -134,8 +137,8 @@ public final class OhmegaFiguraClientEvents {
 
         if (avatar != null) {
             return OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
-                    OhmegaFiguraClientEventsAPI.ACCESSORY_UNEQUIP,
-                    ACCESSORY_UNEQUIP_INST,
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_ON_UNEQUIP,
+                    ACCESSORY_ON_UNEQUIP_INST,
                     ItemStackAPI.verify(stack),
                     LivingEntityAPI.wrap(entity),
                     new AccessoryContextAPI(context)));
@@ -144,13 +147,28 @@ public final class OhmegaFiguraClientEvents {
         return false;
     }
 
-    private static BooleanBooleanPair onAccessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+    private static BooleanBooleanPair onAccessoryOnKeybindPress(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         Avatar avatar = AvatarManager.getAvatar(entity);
 
         if (avatar != null) {
             return BooleanBooleanPair.of(OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
-                    OhmegaFiguraClientEventsAPI.ACCESSORY_USE,
-                    ACCESSORY_USE_INST,
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_ON_KEYBIND_PRESS,
+                    ACCESSORY_ON_KEYBIND_PRESS_INST,
+                    ItemStackAPI.verify(stack),
+                    LivingEntityAPI.wrap(entity))
+            ), false);
+        }
+
+        return BooleanBooleanPair.of(false, false);
+    }
+
+    private static BooleanBooleanPair onAccessoryOnKeybindRelease(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
+        Avatar avatar = AvatarManager.getAvatar(entity);
+
+        if (avatar != null) {
+            return BooleanBooleanPair.of(OhmegaFiguraClientEventsAPI.isCancelled(avatar.run(
+                    OhmegaFiguraClientEventsAPI.ACCESSORY_ON_KEYBIND_RELEASE,
+                    ACCESSORY_ON_KEYBIND_PRESS_INST,
                     ItemStackAPI.verify(stack),
                     LivingEntityAPI.wrap(entity))
             ), false);

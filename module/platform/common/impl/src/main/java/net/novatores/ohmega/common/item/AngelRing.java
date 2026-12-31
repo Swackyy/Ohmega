@@ -69,7 +69,7 @@ public class AngelRing extends Item implements IAccessory {
 
     // Toggle the accessory being active when the keybind is pressed
     @Override
-    public boolean onKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
+    public boolean onKeybindPress(@NonNull ItemStack stack, @NonNull Player player) {
         OhmegaDataAttachments.getData(player).setActive(player, stack, !OhmegaDataComponents.isActive(stack));
         return true;
     }

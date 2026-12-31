@@ -450,7 +450,7 @@ public final class OhmegaUkUaProvider extends OhmegaLangProvider {
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
         internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmega — Типи аксесуарів");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS, "Ohmega — Типи аксесуарів");
         internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Редагувати інтерфейс Magnetics");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Змістити вниз");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Змістити вліво");

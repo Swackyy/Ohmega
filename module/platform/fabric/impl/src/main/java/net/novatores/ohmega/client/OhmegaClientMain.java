@@ -30,7 +30,7 @@ import net.novatores.ohmega.client.renderer.HaloRenderer;
 import net.novatores.ohmega.client.screen.widget.CrowdinButton;
 import net.novatores.ohmega.common.OhmegaMain;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -59,8 +59,8 @@ public final class OhmegaClientMain implements ClientModInitializer {
                 OhmegaClientPacketHandlers.handleSyncData(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncHiddenPacket.TYPE, (packet, _) ->
                 OhmegaClientPacketHandlers.handleSyncHidden(packet));
-        ClientPlayNetworking.registerGlobalReceiver(SyncKeybindUsePacket.TYPE, (packet, _) ->
-                OhmegaClientPacketHandlers.handleSyncKeybindUse(packet));
+        ClientPlayNetworking.registerGlobalReceiver(SyncSlotKeybindInvokePacket.TYPE, (packet, _) ->
+                OhmegaClientPacketHandlers.handleSyncSlotKeybindInvoke(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncSlotsPacket.TYPE, (packet, _) ->
                 OhmegaClientPacketHandlers.handleSyncSlots(packet));
         ClientPlayNetworking.registerGlobalReceiver(SyncStacksPacket.TYPE, (packet, _) ->

@@ -405,7 +405,7 @@ public final class OhmegaEnUsProvider extends OhmegaLangProvider {
         // Key-binds (type binds handled in OhmegaLangHelper)
         builder.add(KEY_BIND_ACCESSORY_TYPE, "%s %s");
         internalHelper.add(OhmegaKeyMappings.CATEGORY_MAIN, "Ohmega");
-        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_TYPES, "Ohmega - Accessory Types");
+        internalHelper.add(OhmegaKeyMappings.CATEGORY_ACCESSORY_SLOTS, "Ohmega - Accessory Slots");
         internalHelper.add(OhmegaKeyMappings.EDIT_MAGNETICS, "Edit UI Magnetics");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_DOWN, "Edit UI Nudge Down");
         internalHelper.add(OhmegaKeyMappings.EDIT_NUDGE_LEFT, "Edit UI Nudge Left");

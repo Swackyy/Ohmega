@@ -41,9 +41,9 @@ import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
 import net.novatores.ohmega.client.network.OhmegaClientPacketHandlers;
 import net.novatores.ohmega.common.config.OhmegaServerConfigImpl;
 import net.novatores.ohmega.common.network.OhmegaPacketHandlers;
-import net.novatores.ohmega.common.network.packet.c2s.KeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.c2s.SlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncHiddenPacket;
-import net.novatores.ohmega.common.network.packet.s2c.SyncKeybindUsePacket;
+import net.novatores.ohmega.common.network.packet.s2c.SyncSlotKeybindInvokePacket;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -139,10 +139,10 @@ public final class CommonEvents {
         event.registrar("1.0")
                 // C2S
                 .playToServer(
-                        KeybindUsePacket.TYPE,
-                        KeybindUsePacket.CODEC,
+                        SlotKeybindInvokePacket.TYPE,
+                        SlotKeybindInvokePacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, context) ->
-                                OhmegaPacketHandlers.handleKeybindUse(packet, (ServerPlayer) context.player())))
+                                OhmegaPacketHandlers.handleSlotKeybindInvoke(packet, (ServerPlayer) context.player())))
                 .playToServer(
                         SetExtensionVisiblePacket.TYPE,
                         SetExtensionVisiblePacket.CODEC,
@@ -165,10 +165,10 @@ public final class CommonEvents {
                         new MainThreadPayloadHandler<>((packet, _) ->
                                 OhmegaClientPacketHandlers.handleSyncHidden(packet)))
                 .playToClient(
-                        SyncKeybindUsePacket.TYPE,
-                        SyncKeybindUsePacket.CODEC,
+                        SyncSlotKeybindInvokePacket.TYPE,
+                        SyncSlotKeybindInvokePacket.CODEC,
                         new MainThreadPayloadHandler<>((packet, _) ->
-                                OhmegaClientPacketHandlers.handleSyncKeybindUse(packet)))
+                                OhmegaClientPacketHandlers.handleSyncSlotKeybindInvoke(packet)))
                 .playToClient(
                         SyncSlotsPacket.TYPE,
                         SyncSlotsPacket.CODEC,

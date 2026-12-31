@@ -88,7 +88,7 @@ public final class OhmegaDataComponents {
      * @param stack the {@link ItemStack} to fetch the bound data from
      * @return the {@link ItemAttributeModifiers} used as accessory attribute modifiers bound to the passed stack
      */
-    public static ItemAttributeModifiers getAccessoryActiveModifiers(ItemStack stack) {
+    public static @NonNull ItemAttributeModifiers getAccessoryActiveModifiers(ItemStack stack) {
         return stack.getOrDefault(getAccessoryActiveModifiers(), ItemAttributeModifiers.EMPTY);
     }
 
@@ -115,7 +115,7 @@ public final class OhmegaDataComponents {
      * @param stack the {@link ItemStack} to fetch the bound data from
      * @return the {@link ItemAttributeModifiers} used as slot attribute modifiers bound to the passed stack
      */
-    public static ItemAttributeModifiers getSlotActiveModifiers(ItemStack stack) {
+    public static @NonNull ItemAttributeModifiers getSlotActiveModifiers(ItemStack stack) {
         return stack.getOrDefault(getSlotActiveModifiers(), ItemAttributeModifiers.EMPTY);
     }
 

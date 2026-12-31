@@ -1,5 +1,6 @@
 package net.novatores.ohmega.client.event;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -120,7 +121,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
-        ClientCallbacks.onKeyInput(event.getInfo());
+        ClientCallbacks.onKeyInput(event.getInfo(), event.getAction());
     }
 
     @SubscribeEvent

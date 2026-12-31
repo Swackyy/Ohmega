@@ -22,7 +22,7 @@ import net.novatores.ohmega.api.common.event.AccessoryGetEquipSoundEvent;
 import net.novatores.ohmega.api.common.event.AccessoryGetMobVisibilityMultiplierEvent;
 import net.novatores.ohmega.api.common.event.AccessoryIsPiglinSafeEvent;
 import net.novatores.ohmega.api.common.event.AccessoryOnEquipEvent;
-import net.novatores.ohmega.api.common.event.AccessoryOnKeybindUseEvent;
+import net.novatores.ohmega.api.common.event.AccessoryOnKeybindPressEvent;
 import net.novatores.ohmega.api.common.event.AccessoryOnUnequipEvent;
 import net.novatores.ohmega.api.common.event.AccessoryPreferInventoryTickEvent;
 import net.novatores.ohmega.api.common.event.AccessoryPreferVanillaUseEvent;
@@ -111,9 +111,9 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     }
 
     @Override
-    public @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
-        AccessoryOnKeybindUseEvent event = new AccessoryOnKeybindUseEvent(stack, player);
-        return BooleanBooleanPair.of(AccessoryOnKeybindUseEvent.BUS.post(event), event.shouldNotifyServer);
+    public @NonNull BooleanBooleanPair accessoryOnKeybindPress(@NonNull ItemStack stack, @NonNull Player player) {
+        AccessoryOnKeybindPressEvent event = new AccessoryOnKeybindPressEvent(stack, player);
+        return BooleanBooleanPair.of(AccessoryOnKeybindPressEvent.BUS.post(event), event.shouldNotifyServer);
     }
 
     @Override

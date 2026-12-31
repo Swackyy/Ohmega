@@ -89,8 +89,12 @@ public final class OhmegaHooks {
         return IMPL.accessoryOnEquip(stack, entity, context);
     }
 
-    public static @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player) {
-        return IMPL.accessoryOnKeybindUse(stack, player);
+    public static @NonNull BooleanBooleanPair accessoryOnKeybindPress(@NonNull ItemStack stack, @NonNull Player player) {
+        return IMPL.accessoryOnKeybindPress(stack, player);
+    }
+
+    public static @NonNull BooleanBooleanPair accessoryOnKeybindRelease(@NonNull ItemStack stack, @NonNull Player player) {
+        return IMPL.accessoryOnKeybindRelease(stack, player);
     }
 
     public static boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {
@@ -170,7 +174,9 @@ public final class OhmegaHooks {
 
         boolean accessoryOnEquip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context);
 
-        @NonNull BooleanBooleanPair accessoryOnKeybindUse(@NonNull ItemStack stack, @NonNull Player player);
+        @NonNull BooleanBooleanPair accessoryOnKeybindPress(@NonNull ItemStack stack, @NonNull Player player);
+
+        @NonNull BooleanBooleanPair accessoryOnKeybindRelease(@NonNull ItemStack stack, @NonNull Player player);
 
         boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context);
 

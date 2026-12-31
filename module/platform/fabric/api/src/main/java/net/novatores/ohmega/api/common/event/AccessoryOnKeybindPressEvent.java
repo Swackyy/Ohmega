@@ -9,15 +9,15 @@ import net.novatores.ohmega.api.common.item.IAccessory;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Event that is invoked for each call to {@link IAccessory#onKeybindUse(ItemStack, Player)}
+ * Event that is invoked for each call to {@link IAccessory#onKeybindPress(ItemStack, Player)}
  */
 @FunctionalInterface
-public interface AccessoryOnKeybindUseEvent {
-    @NonNull Event<@NonNull AccessoryOnKeybindUseEvent> EVENT = EventFactory.createArrayBacked(AccessoryOnKeybindUseEvent.class,
+public interface AccessoryOnKeybindPressEvent {
+    @NonNull Event<@NonNull AccessoryOnKeybindPressEvent> EVENT = EventFactory.createArrayBacked(AccessoryOnKeybindPressEvent.class,
         listeners -> (player, stack) -> {
             boolean shouldNotifyServer = false;
 
-            for (@NonNull AccessoryOnKeybindUseEvent listener : listeners) {
+            for (@NonNull AccessoryOnKeybindPressEvent listener : listeners) {
                 BooleanBooleanPair pair = listener.process(player, stack);
 
                 if (pair.firstBoolean()) {
