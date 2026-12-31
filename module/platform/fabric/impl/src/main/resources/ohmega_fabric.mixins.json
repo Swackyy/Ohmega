@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "net.novatores.ohmega.mixin",
+  "package": "net.novatores.ohmega.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ItemStackMixin",

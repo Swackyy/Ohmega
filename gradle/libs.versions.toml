@@ -75,7 +75,7 @@ platform-fabric                                     = "0.20.1"
 platform-fabric-range                               = ">=0.20"
 
 ## Forge
-platform-forge                                      = "65.1.10"
+platform-forge                                      = "65.1.11"
 platform-forge-eventbusValidator                    = "7.0.7"
 platform-forge-range                                = "[65,)"
 
