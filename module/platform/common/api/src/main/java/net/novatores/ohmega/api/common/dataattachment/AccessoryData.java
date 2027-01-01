@@ -254,17 +254,17 @@ public final class AccessoryData {
     }
 
     /**
-     * Finds the first open index of
+     * Finds the first open index of the accessory slots
      * @param type {@link AccessoryType} of index to find
      * @return index of the first open index matching the type, or {@code -1} if none is found
      */
-    public int getFirstMatchingSlot(@NonNull AccessoryType type, @NonNull Predicate<ItemStack> filter) {
+    public int getFirstOpenSlot(@NonNull AccessoryType type) {
         int size = size();
 
         for (int i = 0; i < size; i++) {
             AccessoryDataEntry entry = getEntry(i);
 
-            if (entry.getType().equals(type) && filter.test(entry.getStack())) {
+            if (entry.getType().equals(type) && !entry.getStack().isEmpty()) {
                 return i;
             }
         }
@@ -281,18 +281,45 @@ public final class AccessoryData {
      * @apiNote This does not verify that the provided {@link ItemStack} is an accessory, you must do that prior to calling instead
      */
     public @NonNull InteractionResult tryEquipOrSwap(@NonNull Player player, @NonNull ItemStack stack) {
-        int index = getFirstMatchingSlot(Accessories.getType(player, stack.getItem()), stack0 -> stack0.isEmpty() || stack0.getItem() == stack.getItem());
+        int size = size();
+        Item item = stack.getItem();
+        AccessoryType type = Accessories.getType(player, item);
+        int index = -1;
+
+        for (int i = 0; i < size; i++) {
+            AccessoryDataEntry entry = getEntry(i);
+
+            if (entry.getType().equals(type)) {
+                ItemStack entryStack = entry.getStack();
+
+                if (entryStack.isEmpty()) {
+                    index = i;
+                } else {
+                    if (entryStack.is(item)) {
+                        index = i;
+                        break;
+                    }
+
+                    if (index == -1) {
+                        index = i;
+                    }
+                }
+            }
+        }
 
         if (index >= 0) {
             AccessoryDataEntry entry = getEntry(index);
-            ItemStack previousStack = entry.setStack(player, stack.consumeAndReturn(1, player), index, AccessoryContext.USE_HELD);
+            ItemStack previousStack = entry.setStack(player, stack.copyWithCount(1), index, AccessoryContext.USE_HELD);
 
             if (previousStack != null) {
+                int originalCount = stack.getCount();
+                stack.consume(1, player);
+
                 if (!player.level().isClientSide()) {
                     player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
                 }
 
-                if (stack.getCount() <= 1) {
+                if (originalCount <= 1) {
                     return InteractionResult.SUCCESS.heldItemTransformedTo(previousStack);
                 } else {
                     if (!player.getInventory().add(previousStack)) {

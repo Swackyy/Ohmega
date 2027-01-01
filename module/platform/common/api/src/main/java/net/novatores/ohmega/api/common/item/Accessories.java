@@ -39,21 +39,31 @@ public final class Accessories {
      * @param item item to bind
      * @param binding the {@link Accessory} instance to store on the item, determining most accessory behaviour
      * @return {@code true} if successfully bound, {@code false} otherwise for any given reason (subject to change)
+     * @apiNote The binding will fail, and will throw an exception, if either:
+     * <ul>
+     *     <li>The item to bind is air</li>
+     *     <li>The binding to attach is an instance of {@link Accessory}</li>
+     * </ul>
      */
     public static boolean bind(@NonNull Item item, @NonNull IAccessory binding) {
-        if (item instanceof AirItem) {
-            return false;
+        if (!(item instanceof AirItem)) {
+            if (!(binding instanceof Accessory)) {
+
+                BOUND_ACCESSORIES.put(item, new Accessory(binding));
+
+                if (OhmegaServerConfig.isLoaded()) {
+                    BOUND_TYPES.put(item, getEffectiveTypes(item));
+                } else {
+                    TO_TYPE_QUERY.add(item);
+                }
+
+                return true;
+            }
+
+            throw new IllegalStateException("Binding must be an IAccessory, not an Accessory");
         }
 
-        BOUND_ACCESSORIES.put(item, new Accessory(binding));
-
-        if (OhmegaServerConfig.isLoaded()) {
-            BOUND_TYPES.put(item, getEffectiveTypes(item));
-        } else {
-            TO_TYPE_QUERY.add(item);
-        }
-
-        return true;
+        throw new IllegalStateException("Cannot bind air as an accessory item");
     }
 
     /**
