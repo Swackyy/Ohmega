@@ -34,7 +34,7 @@ public final class AccessoryDispenseItemBehaviour extends DefaultDispenseItemBeh
         if (!entities.isEmpty()) {
             for (LivingEntity entity : entities) {
                 AccessoryData data = OhmegaDataAttachments.getData(entity);
-                int index = data.getFirstOpenSlot(Accessories.getType(entity, stack.getItem()));
+                int index = data.getFirstMatchingSlot(Accessories.getType(entity, stack.getItem()), ItemStack::isEmpty);
 
                 if (index >= 0) {
                     AccessoryDataEntry entry = data.getEntry(index);

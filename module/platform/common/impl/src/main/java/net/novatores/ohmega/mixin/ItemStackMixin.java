@@ -34,7 +34,7 @@ abstract class ItemStackMixin {
                     return candidate;
                 }
 
-                candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+                candidate = OhmegaDataAttachments.getData(player).tryEquipOrSwap(player, stack);
 
                 if (candidate.consumesAction()) {
                     return candidate;
@@ -42,7 +42,7 @@ abstract class ItemStackMixin {
 
                 return InteractionResult.PASS;
             } else {
-                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
+                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquipOrSwap(player, stack);
 
                 if (candidate.consumesAction()) {
                     return candidate;

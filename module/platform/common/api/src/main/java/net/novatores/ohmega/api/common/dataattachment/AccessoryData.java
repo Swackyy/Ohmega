@@ -12,10 +12,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -256,13 +258,13 @@ public final class AccessoryData {
      * @param type {@link AccessoryType} of index to find
      * @return index of the first open index matching the type, or {@code -1} if none is found
      */
-    public int getFirstOpenSlot(@NonNull AccessoryType type) {
+    public int getFirstMatchingSlot(@NonNull AccessoryType type, @NonNull Predicate<ItemStack> filter) {
         int size = size();
 
         for (int i = 0; i < size; i++) {
             AccessoryDataEntry entry = getEntry(i);
 
-            if (entry.getType().equals(type) && entry.getStack().isEmpty()) {
+            if (entry.getType().equals(type) && filter.test(entry.getStack())) {
                 return i;
             }
         }
@@ -271,21 +273,34 @@ public final class AccessoryData {
     }
 
     /**
-     * Used when trying to equip an accessory via right-clicking the held item
-     * @param entity {@link LivingEntity} to equip the accessory on
+     * Used when trying to equip an accessory via right-clicking the held item.
+     * This will swap items with another already in an accessory slot if the already equipped item matches the passed {@code stack}'s item
+     * @param player {@link Player} to equip the accessory on
      * @param stack the right-clicked held {@link ItemStack}
      * @return {@link InteractionResult#SUCCESS} if equipped successfully, else {@link InteractionResult#PASS}
      * @apiNote This does not verify that the provided {@link ItemStack} is an accessory, you must do that prior to calling instead
      */
-    public @NonNull InteractionResult tryEquip(@NonNull LivingEntity entity, @NonNull ItemStack stack) {
-        int index = getFirstOpenSlot(Accessories.getType(entity, stack.getItem()));
+    public @NonNull InteractionResult tryEquipOrSwap(@NonNull Player player, @NonNull ItemStack stack) {
+        int index = getFirstMatchingSlot(Accessories.getType(player, stack.getItem()), stack0 -> stack0.isEmpty() || stack0.getItem() == stack.getItem());
 
         if (index >= 0) {
-            ItemStack stack0 = stack.copyWithCount(1);
+            AccessoryDataEntry entry = getEntry(index);
+            ItemStack previousStack = entry.setStack(player, stack.consumeAndReturn(1, player), index, AccessoryContext.USE_HELD);
 
-            if (getEntry(index).setStack(entity, stack0, index, AccessoryContext.USE_HELD)) {
-                stack.consume(1, entity);
-                return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
+            if (previousStack != null) {
+                if (!player.level().isClientSide()) {
+                    player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+                }
+
+                if (stack.getCount() <= 1) {
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(previousStack);
+                } else {
+                    if (!player.getInventory().add(previousStack)) {
+                        player.drop(previousStack, false);
+                    }
+
+                    return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
+                }
             }
         }
 

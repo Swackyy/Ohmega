@@ -324,7 +324,7 @@ public final class AccessoryMenus {
                 }
             } else {
                 Item item = stack.getItem();
-                int openIndex = OhmegaDataAttachments.getData(player).getFirstOpenSlot(Accessories.getType(player, item));
+                int openIndex = OhmegaDataAttachments.getData(player).getFirstMatchingSlot(Accessories.getType(player, item), ItemStack::isEmpty);
 
                 if (Accessories.get(item) != null && index > 8 && index < 45 && openIndex >= 0 && menu.getSlot(46 + openIndex).mayPlace(stack0)) { // Inventory -> accessory
                     if (!menu.moveItemStackTo(stack, 46, 52, false)) {

@@ -28,6 +28,7 @@ import net.novatores.ohmega.api.common.item.SoundData;
 import net.novatores.ohmega.api.common.network.OhmegaNetworking;
 import net.novatores.ohmega.api.common.network.packet.c2s.SetHiddenPacket;
 import net.novatores.ohmega.api.common.network.packet.s2c.SyncStacksPacket;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -291,7 +292,9 @@ public final class AccessoryDataEntry {
         }
     }
 
-    private void doSetStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean forceOnEquip, boolean sync) {
+    private @NonNull ItemStack doSetStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean forceOnEquip, boolean sync) {
+        ItemStack returnValue = this.stack;
+
         if (!ItemStack.matches(this.stack, stack)) {
             doUnequip(entity, context);
 
@@ -314,6 +317,8 @@ public final class AccessoryDataEntry {
                 trySendSync(entity, index, stack);
             }
         }
+
+        return returnValue;
     }
 
     /**
@@ -329,13 +334,12 @@ public final class AccessoryDataEntry {
      */
     // todo: fix Syncing with this is bugged as it will always call Accessory#onEquip afaik
     // todo update: confirmed, this happens because forceOnEquip = true from AccessorySlot#set, but its effects are only visible on Forge for some reason
-    public boolean setStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean bypassValidation, boolean forceOnEquip) {
+    public @Nullable ItemStack setStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context, boolean bypassValidation, boolean forceOnEquip) {
         if (bypassValidation || isItemValid(entity, stack, context)) {
-            doSetStack(entity, stack, index, context, forceOnEquip, true);
-            return true;
+            return doSetStack(entity, stack, index, context, forceOnEquip, true);
         }
 
-        return false;
+        return null;
     }
 
     /**
@@ -345,9 +349,9 @@ public final class AccessoryDataEntry {
      * @param stack the {@link ItemStack} to set as in the provided slot index
      * @param index the slot index of this data entry
      * @param context the context surrounding this invocation
-     * @return the result of {@link #isItemValid(LivingEntity, ItemStack, AccessoryContext)}
+     * @return the previous stack, or {@code null} if it could not be set
      */
-    public boolean setStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context) {
+    public @Nullable ItemStack setStack(@NonNull LivingEntity entity, @NonNull ItemStack stack, int index, @NonNull AccessoryContext context) {
         return setStack(entity, stack, index, context, false, true);
     }
 

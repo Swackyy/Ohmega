@@ -219,7 +219,7 @@ public interface IAccessory {
 
     /**
      * Determines if the vanilla {@link Item#use(Level, Player, InteractionHand)} will be preferred over Ohmega's built-in
-     * right-click to equip behaviour ({@link AccessoryData#tryEquip(LivingEntity, ItemStack)})
+     * right-click to equip behaviour ({@link AccessoryData#tryEquipOrSwap(LivingEntity, ItemStack)})
      * @param stack the {@link ItemStack} of this accessory item which is right-clicked
      * @return
      * <ul>
@@ -229,7 +229,7 @@ public interface IAccessory {
      *     </li>
      *     <li>
      *         {@code false}: Ohmega's right-click to equip behaviour will run first, and will only call {@link Item#use(Level, Player, InteractionHand)}
-     *         if {@link AccessoryData#tryEquip(LivingEntity, ItemStack)} returns a non-consuming {@link InteractionResult}
+     *         if {@link AccessoryData#tryEquipOrSwap(LivingEntity, ItemStack)} returns a non-consuming {@link InteractionResult}
      *     </li>
      * </ul>
      */
