@@ -1,4 +1,4 @@
-package net.novatores.ohmega.fabric.mixin.client;
+package net.novatores.ohmega.neoforge.mixin.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -18,13 +18,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(InventoryScreen.class)
-abstract class Fabric_InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> {
-    public Fabric_InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
+abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> {
+    public InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
         super(menu, recipeBook, inventory, title);
     }
 
     @WrapOperation(
-            method = "extractEntityInInventoryFollowsMouse",
+            method = "renderEntityInInventoryFollowsAngle",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;entity(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Quaternionfc;IIII)V"))

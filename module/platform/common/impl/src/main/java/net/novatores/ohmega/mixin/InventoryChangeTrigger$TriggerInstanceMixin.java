@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
-import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryDataEntry;
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.List;
 
 @Mixin(InventoryChangeTrigger.TriggerInstance.class)
-abstract class InventoryChangeTrigger_TriggerInstanceMixin implements SimpleCriterionTrigger.SimpleInstance {
+abstract class InventoryChangeTrigger$TriggerInstanceMixin {
     @WrapOperation(
             method = "matches",
             at = @At(

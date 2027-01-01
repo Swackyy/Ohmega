@@ -1,13 +1,12 @@
 package net.novatores.ohmega.fabric.mixin;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponentHolder;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -22,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.function.Consumer;
 
 @Mixin(ItemStack.class)
-abstract class ItemStackMixin implements DataComponentHolder, ItemInstance {
+abstract class ItemStackMixin implements DataComponentGetter {
     @Inject(
             method = "addAttributeTooltips",
             at = @At(

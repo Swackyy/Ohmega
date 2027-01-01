@@ -147,7 +147,8 @@ abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<
             at = @At(
                     value = "NEW",
                     target = "(Lnet/minecraft/world/inventory/Slot;III)Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper;"))
-    private CreativeModeInventoryScreen.SlotWrapper selectTab(Slot slot, int index, int x, int y, Operation<CreativeModeInventoryScreen.SlotWrapper> handle) {
+    private CreativeModeInventoryScreen.SlotWrapper selectTab(Slot slot, int index, int x, int y,
+                                                              Operation<CreativeModeInventoryScreen.SlotWrapper> handle) {
         if (menu instanceof IAccessoryMenu accessoryMenu && slot instanceof IAccessorySlotProvider) {
             ArrayList<@NonNull AccessorySlot> slots = accessoryMenu.getSlots();
 

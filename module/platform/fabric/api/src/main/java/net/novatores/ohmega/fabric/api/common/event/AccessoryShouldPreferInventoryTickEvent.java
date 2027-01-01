@@ -7,13 +7,13 @@ import net.novatores.ohmega.api.common.item.IAccessory;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Event that is invoked for each call to {@link IAccessory#preferInventoryTick(ItemStack)}
+ * Event that is invoked for each call to {@link IAccessory#shouldPreferInventoryTick(ItemStack)}
  */
 @FunctionalInterface
-public interface AccessoryPreferInventoryTickEvent {
-    @NonNull Event<@NonNull AccessoryPreferInventoryTickEvent> EVENT = EventFactory.createArrayBacked(AccessoryPreferInventoryTickEvent.class,
+public interface AccessoryShouldPreferInventoryTickEvent {
+    @NonNull Event<@NonNull AccessoryShouldPreferInventoryTickEvent> EVENT = EventFactory.createArrayBacked(AccessoryShouldPreferInventoryTickEvent.class,
         listeners -> (stack, returnValue) -> {
-            for (@NonNull AccessoryPreferInventoryTickEvent listener : listeners) {
+            for (@NonNull AccessoryShouldPreferInventoryTickEvent listener : listeners) {
                 returnValue = listener.process(stack, returnValue);
             }
 
@@ -24,7 +24,7 @@ public interface AccessoryPreferInventoryTickEvent {
     /**
      * Event callback
      * @param stack the {@link ItemStack} of the worn accessory
-     * @param original the value obtained via the original call to {@link IAccessory#preferInventoryTick(ItemStack)}
+     * @param original the value obtained via the original call to {@link IAccessory#shouldPreferInventoryTick(ItemStack)}
      * @return the new value to supply as the returned result
      */
     boolean process(@NonNull ItemStack stack, boolean original);

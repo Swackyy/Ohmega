@@ -52,10 +52,6 @@ public final class OhmegaHooks {
         return IMPL.accessoryAllowWalkOnPowderSnow(stack, original);
     }
 
-    public static boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
-        return IMPL.accessoryShouldAutoSync(stack, original);
-    }
-
     public static byte accessoryAutoSyncTickInterval(@NonNull ItemStack stack, byte original) {
         return IMPL.accessoryAutoSyncTickInterval(stack, original);
     }
@@ -101,16 +97,20 @@ public final class OhmegaHooks {
         return IMPL.accessoryOnUnequip(stack, entity, context);
     }
 
-    public static boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
-        return IMPL.accessoryPreferInventoryTick(stack, original);
-    }
-
-    public static boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
-        return IMPL.accessoryPreferVanillaUse(stack, original);
+    public static boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryShouldAutoSync(stack, original);
     }
 
     public static boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
         return IMPL.accessoryShouldDropOnDeath(stack, entity, original);
+    }
+
+    public static boolean accessoryShouldPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryShouldPreferInventoryTick(stack, original);
+    }
+
+    public static boolean accessoryShouldPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
+        return IMPL.accessoryShouldPreferVanillaUse(stack, original);
     }
 
     public static void accessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
@@ -180,13 +180,13 @@ public final class OhmegaHooks {
 
         boolean accessoryOnUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context);
 
-        boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original);
-
-        boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original);
-
         boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original);
 
         boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original);
+
+        boolean accessoryShouldPreferInventoryTick(@NonNull ItemStack stack, boolean original);
+
+        boolean accessoryShouldPreferVanillaUse(@NonNull ItemStack stack, boolean original);
 
         void accessoryTickPost(@NonNull ItemStack stack, @NonNull LivingEntity entity);
 

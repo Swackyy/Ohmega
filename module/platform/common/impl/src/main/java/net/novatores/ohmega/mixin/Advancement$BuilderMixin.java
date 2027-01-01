@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 
 @Mixin(Advancement.Builder.class)
-abstract class Advancement_BuilderMixin {
+abstract class Advancement$BuilderMixin {
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     @Shadow
-    public Optional<DisplayInfo> display;
+    private Optional<DisplayInfo> display;
 
     @Inject(
             method = "build",

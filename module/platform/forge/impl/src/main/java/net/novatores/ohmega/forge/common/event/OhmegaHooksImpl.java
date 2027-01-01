@@ -25,8 +25,8 @@ import net.novatores.ohmega.forge.api.common.event.AccessoryOnEquipEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryOnKeybindPressEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryOnKeybindReleaseEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryOnUnequipEvent;
-import net.novatores.ohmega.forge.api.common.event.AccessoryPreferInventoryTickEvent;
-import net.novatores.ohmega.forge.api.common.event.AccessoryPreferVanillaUseEvent;
+import net.novatores.ohmega.forge.api.common.event.AccessoryShouldPreferInventoryTickEvent;
+import net.novatores.ohmega.forge.api.common.event.AccessoryShouldPreferVanillaUseEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryShouldAutoSyncEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryShouldDropOnDeathEvent;
 import net.novatores.ohmega.forge.api.common.event.AccessoryTickEvent;
@@ -129,16 +129,6 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     }
 
     @Override
-    public boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
-        return AccessoryPreferInventoryTickEvent.BUS.fire(new AccessoryPreferInventoryTickEvent(stack, original)).returnValue;
-    }
-
-    @Override
-    public boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
-        return AccessoryPreferVanillaUseEvent.BUS.fire(new AccessoryPreferVanillaUseEvent(stack, original)).returnValue;
-    }
-
-    @Override
     public boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
         return AccessoryShouldAutoSyncEvent.BUS.fire(new AccessoryShouldAutoSyncEvent(stack, original)).returnValue;
     }
@@ -146,6 +136,16 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     @Override
     public boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
         return AccessoryShouldDropOnDeathEvent.BUS.fire(new AccessoryShouldDropOnDeathEvent(stack, entity, original)).returnValue;
+    }
+
+    @Override
+    public boolean accessoryShouldPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
+        return AccessoryShouldPreferInventoryTickEvent.BUS.fire(new AccessoryShouldPreferInventoryTickEvent(stack, original)).returnValue;
+    }
+
+    @Override
+    public boolean accessoryShouldPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
+        return AccessoryShouldPreferVanillaUseEvent.BUS.fire(new AccessoryShouldPreferVanillaUseEvent(stack, original)).returnValue;
     }
 
     @Override

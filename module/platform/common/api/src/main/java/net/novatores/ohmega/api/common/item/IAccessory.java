@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  */
 public interface IAccessory {
     /**
-     * Called every tick when equipped in an accessory slot if {@link #preferInventoryTick(ItemStack)} returns {@code false}
+     * Called every tick when equipped in an accessory slot if {@link #shouldPreferInventoryTick(ItemStack)} returns {@code false}
      * Specifically, it is called at the end of {@link LivingEntity#tick()}
      * @param stack the {@link ItemStack} of this worn accessory
      * @param entity the {@link LivingEntity} wearing this accessory
@@ -179,40 +179,6 @@ public interface IAccessory {
      */
     default void onUnequip(@NonNull ItemStack stack, @NonNull LivingEntity entity, @NonNull AccessoryContext context) {}
 
-    /**
-     * Check whether {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} should be called
-     * <strong>instead of</strong> {@link #accessoryTick(ItemStack, LivingEntity)} when equipped in an accessory slot
-     * @param stack the {@link ItemStack} of this worn accessory
-     * @return
-     * <ul>
-     *     <li>{@code true}: only call {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} every tick when equipped</li>
-     *     <li>{@code false}: only call {@link #accessoryTick(ItemStack, LivingEntity)} every tick when equipped</li>
-     * </ul>
-     * @apiNote Take note that {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} is only called on the server side
-     */
-    default boolean preferInventoryTick(@NonNull ItemStack stack) {
-        return false;
-    }
-
-    /**
-     * Determines if the vanilla {@link Item#use(Level, Player, InteractionHand)} will be preferred over Ohmega's built-in
-     * right-click to equip behaviour ({@link AccessoryData#tryEquip(LivingEntity, ItemStack)})
-     * @param stack the {@link ItemStack} of this accessory item which is right-clicked
-     * @return
-     * <ul>
-     *     <li>
-     *         {@code true}: {@link Item#use(Level, Player, InteractionHand)} will run before,
-     *         and if it returns a consuming {@link InteractionResult}, then the accessory will not be right-click-equipped
-     *     </li>
-     *     <li>
-     *         {@code false}: Ohmega's right-click to equip behaviour will run first, and will only call {@link Item#use(Level, Player, InteractionHand)}
-     *         if {@link AccessoryData#tryEquip(LivingEntity, ItemStack)} returns a non-consuming {@link InteractionResult}
-     *     </li>
-     * </ul>
-     */
-    default boolean preferVanillaUse(@NonNull ItemStack stack) {
-        return true;
-    }
 
     /**
      * Dictates whether Ohmega should synchronise the server's {@link ItemStack} instance with each client every tick.
@@ -234,5 +200,40 @@ public interface IAccessory {
      */
     default boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         return !EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP);
+    }
+
+    /**
+     * Check whether {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} should be called
+     * <strong>instead of</strong> {@link #accessoryTick(ItemStack, LivingEntity)} when equipped in an accessory slot
+     * @param stack the {@link ItemStack} of this worn accessory
+     * @return
+     * <ul>
+     *     <li>{@code true}: only call {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} every tick when equipped</li>
+     *     <li>{@code false}: only call {@link #accessoryTick(ItemStack, LivingEntity)} every tick when equipped</li>
+     * </ul>
+     * @apiNote Take note that {@link Item#inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)} is only called on the server side
+     */
+    default boolean shouldPreferInventoryTick(@NonNull ItemStack stack) {
+        return false;
+    }
+
+    /**
+     * Determines if the vanilla {@link Item#use(Level, Player, InteractionHand)} will be preferred over Ohmega's built-in
+     * right-click to equip behaviour ({@link AccessoryData#tryEquip(LivingEntity, ItemStack)})
+     * @param stack the {@link ItemStack} of this accessory item which is right-clicked
+     * @return
+     * <ul>
+     *     <li>
+     *         {@code true}: {@link Item#use(Level, Player, InteractionHand)} will run before,
+     *         and if it returns a consuming {@link InteractionResult}, then the accessory will not be right-click-equipped
+     *     </li>
+     *     <li>
+     *         {@code false}: Ohmega's right-click to equip behaviour will run first, and will only call {@link Item#use(Level, Player, InteractionHand)}
+     *         if {@link AccessoryData#tryEquip(LivingEntity, ItemStack)} returns a non-consuming {@link InteractionResult}
+     *     </li>
+     * </ul>
+     */
+    default boolean shouldPreferVanillaUse(@NonNull ItemStack stack) {
+        return true;
     }
 }

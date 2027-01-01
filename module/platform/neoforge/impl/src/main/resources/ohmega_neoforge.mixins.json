@@ -6,9 +6,9 @@
     "ServerConfigurationPacketListenerImplMixin"
   ],
   "client": [
+    "client.AbstractContainerScreenMixin",
     "client.ClientPacketListenerMixin",
-    "client.NeoForge_AbstractContainerScreenMixin",
-    "client.NeoForge_InventoryScreenMixin"
+    "client.InventoryScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -7,11 +7,11 @@
     "LivingEntityMixin"
   ],
   "client": [
-    "client.Fabric_AbstractContainerScreenMixin",
-    "client.Fabric_InventoryScreenMixin",
-    "client.Fabric_LivingEntityRendererMixin",
-    "client.KeyBindsList$KeyEntryMixin",
-    "client.KeyboardHandlerMixin"
+    "client.AbstractContainerScreenMixin",
+    "client.InventoryScreenMixin",
+    "client.KeyBindsList$EntryMixin",
+    "client.KeyboardHandlerMixin",
+    "client.LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -199,22 +199,4 @@ public final class CommonEvents {
     public static void onServerStarting(ServerStartedEvent event) {
         CommonCallbacks.onSetupAccessoryTypeManager();
     }
-
-    @SubscribeEvent
-    public static void onUseItem(PlayerInteractEvent.RightClickItem event) {
-        Player player = event.getEntity();
-        ItemStack stack = player.getItemInHand(event.getHand());
-
-        if (!stack.isEmpty()) {
-            Accessory accessory = Accessories.get(stack.getItem());
-
-            if (accessory != null && !accessory.preferVanillaUse(stack)) {
-                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
-
-                if (candidate.consumesAction()) {
-                    event.setCancellationResult(candidate);
-                }
-            }
-        }
-    }
 }

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyBindsList.KeyEntry.class)
-abstract class KeyBindsList$KeyEntryMixin extends KeyBindsList.Entry {
+abstract class KeyBindsList$EntryMixin extends KeyBindsList.Entry {
     @Final
     @Mutable
     @Shadow

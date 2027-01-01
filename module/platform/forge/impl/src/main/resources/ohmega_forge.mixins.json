@@ -8,12 +8,12 @@
     "ServerConfigurationPacketListenerImplMixin"
   ],
   "client": [
+    "client.AbstractContainerScreenMixin",
     "client.ClientPacketListenerMixin",
-    "client.Forge_AbstractContainerScreenMixin",
-    "client.Forge_InventoryScreenMixin",
-    "client.Forge_LivingEntityRendererMixin",
+    "client.InventoryScreenMixin",
     "client.KeyBindsList$KeyEntryMixin",
     "client.LayerDefinitionsMixin",
+    "client.LivingEntityRendererMixin",
     "client.LivingEntityRenderStateMixin"
   ],
   "injectors": {

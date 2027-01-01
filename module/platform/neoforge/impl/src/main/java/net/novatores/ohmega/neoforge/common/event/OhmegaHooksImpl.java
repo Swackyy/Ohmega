@@ -32,8 +32,8 @@ import net.novatores.ohmega.neoforge.api.common.event.AccessoryOnEquipEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryOnKeybindPressEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryOnKeybindReleaseEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryOnUnequipEvent;
-import net.novatores.ohmega.neoforge.api.common.event.AccessoryPreferInventoryTickEvent;
-import net.novatores.ohmega.neoforge.api.common.event.AccessoryPreferVanillaUseEvent;
+import net.novatores.ohmega.neoforge.api.common.event.AccessoryShouldPreferInventoryTickEvent;
+import net.novatores.ohmega.neoforge.api.common.event.AccessoryShouldPreferVanillaUseEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryShouldAutoSyncEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryShouldDropOnDeathEvent;
 import net.novatores.ohmega.neoforge.api.common.event.AccessoryTickEvent;
@@ -132,16 +132,6 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     }
 
     @Override
-    public boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
-        return NeoForge.EVENT_BUS.post(new AccessoryPreferInventoryTickEvent(stack, original)).returnValue;
-    }
-
-    @Override
-    public boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
-        return NeoForge.EVENT_BUS.post(new AccessoryPreferVanillaUseEvent(stack, original)).returnValue;
-    }
-
-    @Override
     public boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
         return NeoForge.EVENT_BUS.post(new AccessoryShouldAutoSyncEvent(stack, original)).returnValue;
     }
@@ -149,6 +139,16 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     @Override
     public boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
         return NeoForge.EVENT_BUS.post(new AccessoryShouldDropOnDeathEvent(stack, entity, original)).returnValue;
+    }
+
+    @Override
+    public boolean accessoryShouldPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
+        return NeoForge.EVENT_BUS.post(new AccessoryShouldPreferInventoryTickEvent(stack, original)).returnValue;
+    }
+
+    @Override
+    public boolean accessoryShouldPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
+        return NeoForge.EVENT_BUS.post(new AccessoryShouldPreferVanillaUseEvent(stack, original)).returnValue;
     }
 
     @Override

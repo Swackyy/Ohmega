@@ -24,8 +24,8 @@ import net.novatores.ohmega.fabric.api.common.event.AccessoryOnEquipEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryOnKeybindPressEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryOnKeybindReleaseEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryOnUnequipEvent;
-import net.novatores.ohmega.fabric.api.common.event.AccessoryPreferInventoryTickEvent;
-import net.novatores.ohmega.fabric.api.common.event.AccessoryPreferVanillaUseEvent;
+import net.novatores.ohmega.fabric.api.common.event.AccessoryShouldPreferInventoryTickEvent;
+import net.novatores.ohmega.fabric.api.common.event.AccessoryShouldPreferVanillaUseEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryShouldAutoSyncEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryShouldDropOnDeathEvent;
 import net.novatores.ohmega.fabric.api.common.event.AccessoryTickEvent;
@@ -130,16 +130,6 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     }
 
     @Override
-    public boolean accessoryPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
-        return AccessoryPreferInventoryTickEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
-    public boolean accessoryPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
-        return AccessoryPreferVanillaUseEvent.EVENT.invoker().process(stack, original);
-    }
-
-    @Override
     public boolean accessoryShouldAutoSync(@NonNull ItemStack stack, boolean original) {
         return AccessoryShouldAutoSyncEvent.EVENT.invoker().process(stack, original);
     }
@@ -147,6 +137,16 @@ public final class OhmegaHooksImpl implements OhmegaHooks.Service {
     @Override
     public boolean accessoryShouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity, boolean original) {
         return AccessoryShouldDropOnDeathEvent.EVENT.invoker().process(stack, entity, original);
+    }
+
+    @Override
+    public boolean accessoryShouldPreferInventoryTick(@NonNull ItemStack stack, boolean original) {
+        return AccessoryShouldPreferInventoryTickEvent.EVENT.invoker().process(stack, original);
+    }
+
+    @Override
+    public boolean accessoryShouldPreferVanillaUse(@NonNull ItemStack stack, boolean original) {
+        return AccessoryShouldPreferVanillaUseEvent.EVENT.invoker().process(stack, original);
     }
 
     @Override

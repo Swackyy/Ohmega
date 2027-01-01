@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.ArrayList;
 
 @Mixin(CreativeModeInventoryScreen.ItemPickerMenu.class)
-abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractContainerMenu implements IMixinAccessoryMenu {
+abstract class CreativeModeInventoryScreen$ItemPickerMenuMixin extends AbstractContainerMenu implements IMixinAccessoryMenu {
     @Unique
     private @Nullable WrappedAccessoryMenuExtension<?> ohmega$extension = null;
 
@@ -30,7 +30,7 @@ abstract class CreativeModeInventoryScreen_ItemPickerMenuMixin extends AbstractC
     @Final
     private AbstractContainerMenu inventoryMenu;
 
-    private CreativeModeInventoryScreen_ItemPickerMenuMixin(@Nullable MenuType<?> type, int id) {
+    private CreativeModeInventoryScreen$ItemPickerMenuMixin(@Nullable MenuType<?> type, int id) {
         super(type, id);
     }
 

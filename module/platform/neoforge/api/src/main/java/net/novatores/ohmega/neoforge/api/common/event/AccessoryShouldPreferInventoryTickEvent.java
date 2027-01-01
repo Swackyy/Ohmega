@@ -7,14 +7,14 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Event that is invoked for each call to {@link IAccessory#preferVanillaUse(ItemStack)}
+ * Event that is invoked for each call to {@link IAccessory#shouldPreferInventoryTick(ItemStack)}
  */
-public final class AccessoryPreferVanillaUseEvent extends Event {
+public final class AccessoryShouldPreferInventoryTickEvent extends Event {
     public final @NonNull ItemStack stack;
     public boolean returnValue;
 
     @ApiStatus.Internal
-    public AccessoryPreferVanillaUseEvent(@NonNull ItemStack stack, boolean original) {
+    public AccessoryShouldPreferInventoryTickEvent(@NonNull ItemStack stack, boolean original) {
         this.stack = stack;
         this.returnValue = original;
     }

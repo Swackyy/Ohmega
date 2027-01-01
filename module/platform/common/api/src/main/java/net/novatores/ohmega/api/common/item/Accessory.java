@@ -109,16 +109,6 @@ public final class Accessory implements IAccessory {
     }
 
     @Override
-    public boolean preferInventoryTick(@NonNull ItemStack stack) {
-        return OhmegaHooks.accessoryPreferInventoryTick(stack, inner.preferInventoryTick(stack));
-    }
-
-    @Override
-    public boolean preferVanillaUse(@NonNull ItemStack stack) {
-        return OhmegaHooks.accessoryPreferVanillaUse(stack, inner.preferVanillaUse(stack));
-    }
-
-    @Override
     public boolean shouldAutoSync(@NonNull ItemStack stack) {
         return OhmegaHooks.accessoryShouldAutoSync(stack, inner.shouldAutoSync(stack));
     }
@@ -126,6 +116,16 @@ public final class Accessory implements IAccessory {
     @Override
     public boolean shouldDropOnDeath(@NonNull ItemStack stack, @NonNull LivingEntity entity) {
         return OhmegaHooks.accessoryShouldDropOnDeath(stack, entity, inner.shouldDropOnDeath(stack, entity));
+    }
+
+    @Override
+    public boolean shouldPreferInventoryTick(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryShouldPreferInventoryTick(stack, inner.shouldPreferInventoryTick(stack));
+    }
+
+    @Override
+    public boolean shouldPreferVanillaUse(@NonNull ItemStack stack) {
+        return OhmegaHooks.accessoryShouldPreferVanillaUse(stack, inner.shouldPreferVanillaUse(stack));
     }
 
     /**

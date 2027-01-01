@@ -8,16 +8,17 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Event that is invoked for each call to {@link IAccessory#preferInventoryTick(ItemStack)}
+ * Event that is invoked for each call to {@link IAccessory#shouldPreferInventoryTick(ItemStack)}
  */
-public final class AccessoryPreferInventoryTickEvent extends MutableEvent {
-    public static final @NonNull EventBus<@NonNull AccessoryPreferInventoryTickEvent> BUS = EventBus.create(AccessoryPreferInventoryTickEvent.class);
+public final class AccessoryShouldPreferInventoryTickEvent extends MutableEvent {
+    public static final @NonNull EventBus<@NonNull AccessoryShouldPreferInventoryTickEvent> BUS = EventBus.create(
+            AccessoryShouldPreferInventoryTickEvent.class);
 
     public final @NonNull ItemStack stack;
     public boolean returnValue;
 
     @ApiStatus.Internal
-    public AccessoryPreferInventoryTickEvent(@NonNull ItemStack stack, boolean original) {
+    public AccessoryShouldPreferInventoryTickEvent(@NonNull ItemStack stack, boolean original) {
         this.stack = stack;
         this.returnValue = original;
     }

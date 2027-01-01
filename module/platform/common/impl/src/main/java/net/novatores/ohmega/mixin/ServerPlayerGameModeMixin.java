@@ -8,9 +8,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
-import net.novatores.ohmega.api.common.item.Accessories;
-import net.novatores.ohmega.api.common.item.Accessory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -25,17 +22,17 @@ abstract class ServerPlayerGameModeMixin {
     private InteractionResult useItem(ItemStack stack, Level level, Player player, InteractionHand hand, Operation<InteractionResult> handle) {
         InteractionResult original = handle.call(stack, level, player, hand);
 
-        if (!stack.isEmpty() && !original.consumesAction()) {
+        /*if (!stack.isEmpty() && !original.consumesAction()) {
             Accessory accessory = Accessories.get(stack.getItem());
 
-            if (accessory != null && accessory.preferVanillaUse(stack)) {
+            if (accessory != null && accessory.shouldPreferVanillaUse(stack)) {
                 InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
 
                 if (candidate.consumesAction()) {
                     return candidate;
                 }
             }
-        }
+        }*/
 
         return original;
     }

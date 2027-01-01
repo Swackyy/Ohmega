@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(RecipeBookComponent.class)
-abstract class RecipeBookComponentMixin implements GuiEventListener, Renderable, NarratableEntry {
+abstract class RecipeBookComponentMixin {
     @ModifyReturnValue(
             method = "updateScreenPosition",
             at = @At(

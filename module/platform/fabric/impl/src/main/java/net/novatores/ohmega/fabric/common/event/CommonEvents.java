@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
@@ -20,22 +19,16 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.neoforged.fml.config.ModConfig;
 import net.novatores.ohmega.api.common.Ohmega;
 import net.novatores.ohmega.api.common.command.ICommonCommandSource;
 import net.novatores.ohmega.api.common.dataattachment.AccessoryData;
 import net.novatores.ohmega.api.common.init.OhmegaDataAttachments;
 import net.novatores.ohmega.api.common.init.OhmegaItems;
-import net.novatores.ohmega.api.common.item.Accessories;
-import net.novatores.ohmega.api.common.item.Accessory;
 import net.novatores.ohmega.common.event.CommonCallbacks;
 import net.novatores.ohmega.common.network.packet.s2c.SyncTypesPacket;
 import net.novatores.ohmega.fabric.common.config.OhmegaServerConfigImpl;
@@ -61,7 +54,6 @@ public final class CommonEvents {
             CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.OP_BLOCKS).register(CommonEvents::onModifyCreativeOpBlocksTab);
             CommandRegistrationCallback.EVENT.register(CommonEvents::onRegisterCommands);
             ServerLifecycleEvents.SERVER_STARTING.register(CommonEvents::onServerStarting);
-            ItemEvents.USE.register(CommonEvents::onUseItem);
         } else {
             throw new IllegalStateException("Attempted to bootstrap " + CommonEvents.class + " multiple times");
         }
@@ -134,23 +126,5 @@ public final class CommonEvents {
 
     private static void onServerStarting(MinecraftServer server) {
         CommonCallbacks.onSetupAccessoryTypeManager();
-    }
-
-    private static InteractionResult onUseItem(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-
-        if (!stack.isEmpty()) {
-            Accessory accessory = Accessories.get(stack.getItem());
-
-            if (accessory != null && !accessory.preferVanillaUse(stack)) {
-                InteractionResult candidate = OhmegaDataAttachments.getData(player).tryEquip(player, stack);
-
-                if (candidate.consumesAction()) {
-                    return candidate;
-                }
-            }
-        }
-
-        return null;
     }
 }

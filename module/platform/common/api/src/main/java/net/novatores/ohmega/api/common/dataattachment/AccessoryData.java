@@ -285,7 +285,7 @@ public final class AccessoryData {
 
             if (getEntry(index).setStack(entity, stack0, index, AccessoryContext.USE_HELD)) {
                 stack.consume(1, entity);
-                return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
             }
         }
 
@@ -361,7 +361,7 @@ public final class AccessoryData {
                     Accessory accessory = Accessories.get(item);
 
                     if (accessory != null) {
-                        if (accessory.preferInventoryTick(stack)) {
+                        if (accessory.shouldPreferInventoryTick(stack)) {
                             if (level != null) {
                                 item.inventoryTick(stack, level, entity, null);
                             }

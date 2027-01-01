@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(InventoryScreen.class)
-abstract class Forge_InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> {
-    public Forge_InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
+abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<InventoryMenu> {
+    public InventoryScreenMixin(InventoryMenu menu, RecipeBookComponent<?> recipeBook, Inventory inventory, Component title) {
         super(menu, recipeBook, inventory, title);
     }
 
@@ -28,7 +28,9 @@ abstract class Forge_InventoryScreenMixin extends AbstractRecipeBookScreen<Inven
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;entity(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;FLorg/joml/Vector3fc;Lorg/joml/Quaternionfc;Lorg/joml/Quaternionfc;IIII)V"))
-    private static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor gui, EntityRenderState state, float scale, Vector3fc translation, Quaternionfc rotation, Quaternionfc xRotation, int x0, int y0, int x1, int y1, Operation<Void> handle) {
+    private static void extractEntityInInventoryFollowsMouse(GuiGraphicsExtractor gui, EntityRenderState state, float scale, Vector3fc translation,
+                                                             Quaternionfc rotation, Quaternionfc xRotation, int x0, int y0, int x1, int y1,
+                                                             Operation<Void> handle) {
         ClientCallbacks.applyEntityInInventoryTranslation(state, (Quaternionf) rotation);
         handle.call(gui, state, scale, translation, rotation, xRotation, x0, y0, x1, y1);
     }
